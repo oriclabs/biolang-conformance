@@ -2,7 +2,7 @@
 
 | What | Compared with | Agree | Evidence |
 |---|---|---|---|
-| NIST Statistical Reference Datasets | Certified values | 58 of 58 datasets | [CSV](nist-windows-x86_64.csv), [JSON](nist-windows-x86_64.json) |
+| NIST Statistical Reference Datasets | Certified values | 58 of 58 datasets | Linux [CSV](nist-linux-x86_64.csv), [JSON](nist-linux-x86_64.json); Windows [CSV](nist-windows-x86_64.csv), [JSON](nist-windows-x86_64.json) |
 | Documentation examples | Python and R code | 200 of 201 with each | [Log](release-run-50069917503.txt) |
 | One-line answers | Biopython / Bioconductor | 94 of 94 / 92 of 92 | The same log |
 | Analysis tasks through 5 SDKs | Biopython or Bioconductor | 14 of 14 in each | The same log |

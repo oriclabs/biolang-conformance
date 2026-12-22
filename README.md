@@ -1,8 +1,8 @@
 # BioLang conformance
 
 What [BioLang](https://biolang.dev) answers, compared with answers that do not come from BioLang. This
-repository keeps the test data, the scripts and the results of each release. The page that explains them
-is [biolang.dev/conformance](https://biolang.dev/conformance).
+repository keeps the test data, the scripts and the results of each release. They are
+published at [conformance.biolang.dev](https://conformance.biolang.dev).
 
 We run these tests ourselves. NIST certifies its reference values. It has not reviewed or certified
 BioLang, and neither has anyone else.
@@ -12,7 +12,7 @@ BioLang, and neither has anyone else.
 | `nist/data` | The 58 files of NIST's [Statistical Reference Datasets](https://www.itl.nist.gov/div898/strd/), unchanged, with checksums |
 | `nist/nist.py` | Runs them through an installed `bl` and scores every result |
 | `results/<version>` | The results of each release |
-| `site` | Forwards conformance.biolang.dev to the page |
+| `site` | Builds conformance.biolang.dev from the results: `node site/build.mjs` |
 
 ## Results
 
@@ -30,6 +30,11 @@ python nist/nist.py
 
 It takes under a minute and writes `nist-results.json` and `nist-results.csv`. A result that differs from
 ours is worth [reporting](https://github.com/oriclabs/biolang/issues).
+
+## Add a release
+
+Run the workflow *NIST datasets* with its version, put the files it makes in `results/<version>`, and write its
+`summary.json`. The site gets a new report and keeps the old ones.
 
 ## Planned
 
