@@ -1,11 +1,90 @@
 {
  "released": "2026-12-18",
  "evidence": [
-  {"what": "Documentation examples", "with": "Python and R code for the same task", "agree": "200 of 201 with each", "how": "Built from the release, on Linux, 17 December 2026.", "links": [["release-run-50069917503.txt", "Log"], ["#failure", "The one that failed"]]},
-  {"what": "One-line answers", "with": "Biopython and Bioconductor", "agree": "94 of 94 and 92 of 92", "how": "The same run. Two of the 94 have no R version.", "links": [["release-run-50069917503.txt", "Log"]]},
-  {"what": "Analysis tasks through the SDKs", "with": "Biopython or Bioconductor", "agree": "14 of 14 in each of 5 SDKs", "how": "The same run: Python, R, .NET, Go and Dart.", "links": [["release-run-50069917503.txt", "Log"], ["https://github.com/oriclabs/biolang/tree/v1.9.2/benchmarks/correctness", "Tasks"]]},
-  {"what": "Samples in every language", "with": "Biopython and Bioconductor", "agree": "359 of 359 runs", "how": "45 samples through bl, six SDKs and C, less the few an SDK cannot do, on Windows, 21 December 2026. Two samples have no outside reference, so there the eight are compared with each other.", "links": [["https://biolang.dev/docs/examples/sdk-validation.html", "Every sample"]]}
+  {
+   "what": "Documentation examples",
+   "with": "Python and R code for the same task",
+   "agree": "200 of 201 with each",
+   "how": "Built from the release, on Linux, 17 December 2026.",
+   "links": [
+    [
+     "release-run-50069917503.txt",
+     "Log"
+    ],
+    [
+     "#failure",
+     "The one that failed"
+    ]
+   ]
+  },
+  {
+   "what": "One-line answers",
+   "with": "Biopython and Bioconductor",
+   "agree": "94 of 94 and 92 of 92",
+   "how": "The same run. Two of the 94 have no R version.",
+   "links": [
+    [
+     "release-run-50069917503.txt",
+     "Log"
+    ]
+   ]
+  },
+  {
+   "what": "Analysis tasks through the SDKs",
+   "with": "Biopython or Bioconductor",
+   "agree": "14 of 14 in each of 5 SDKs",
+   "how": "The same run: Python, R, .NET, Go and Dart.",
+   "links": [
+    [
+     "release-run-50069917503.txt",
+     "Log"
+    ],
+    [
+     "https://github.com/oriclabs/biolang/tree/v1.9.2/benchmarks/correctness",
+     "Tasks"
+    ]
+   ]
+  },
+  {
+   "what": "Samples in every language",
+   "with": "Biopython and Bioconductor",
+   "agree": "359 of 359 runs",
+   "how": "45 samples through bl, six SDKs and C, less the few an SDK cannot do, on Windows, 21 December 2026. Two samples have no outside reference, so there the eight are compared with each other.",
+   "links": [
+    [
+     "https://biolang.dev/docs/examples/sdk-validation.html",
+     "Every sample"
+    ]
+   ]
+  },
+  {
+   "what": "Rosalind problems",
+   "with": "Rosalind's published sample answers",
+   "agree": "276 of 276 answers",
+   "how": "278 problems of four tracks ran on Linux, 17 December 2026; two of them have no answer to compare. Rosalind asks that solutions stay private, so you can see the results but not our programs.",
+   "links": [
+    [
+     "rosalind.csv",
+     "Every problem"
+    ],
+    [
+     "https://github.com/oriclabs/biolang/actions/runs/50069917616",
+     "Run"
+    ],
+    [
+     "https://biolang.dev/docs/examples/rosalind.html",
+     "About them"
+    ]
+   ]
+  }
  ],
- "failures": ["The language book's example that turns FASTQ into FASTA gave its records a <code>header</code>, but <code>write_fasta</code> needs an <code>id</code>. BioLang 1.9.2 stopped with &ldquo;record 1 has no id; its fields are header, seq&rdquo; and wrote no FASTA. The mistake was in our example, and it is corrected for the next release of the book."],
- "untested": ["File formats against the test files of htslib and bedtools.", "Variants against Genome in a Bottle.", "The NIST datasets through the SDKs and in the browser.", "The NIST datasets with the released program on macOS."]
+ "failures": [
+  "The language book's example that turns FASTQ into FASTA gave its records a <code>header</code>, but <code>write_fasta</code> needs an <code>id</code>. BioLang 1.9.2 stopped with &ldquo;record 1 has no id; its fields are header, seq&rdquo; and wrote no FASTA. The mistake was in our example, and it is corrected for the next release of the book."
+ ],
+ "untested": [
+  "File formats against the test files of htslib and bedtools.",
+  "Variants against Genome in a Bottle.",
+  "The NIST datasets through the SDKs and in the browser.",
+  "The NIST datasets with the released program on macOS."
+ ]
 }
