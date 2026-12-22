@@ -7,6 +7,7 @@
 | One-line answers | Biopython / Bioconductor | 94 of 94 / 92 of 92 | The same log |
 | Analysis tasks through 5 SDKs | Biopython or Bioconductor | 14 of 14 in each | The same log |
 | Samples in every language | Biopython and Bioconductor | 359 of 359 runs | [Every sample](https://biolang.dev/docs/examples/sdk-validation.html) |
+| Rosalind problems | Rosalind's published sample answers | 276 of 276 answers; 278 problems run | [Every problem](rosalind.csv) |
 
 **The example that failed** gave its records a `header`, but `write_fasta` needs an `id`. BioLang stopped with
 an error that says so. The mistake was in the language book's example.

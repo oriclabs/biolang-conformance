@@ -17,7 +17,13 @@ h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 0.8rem; } h2 { font-size: 
 table { border-collapse: collapse; width: 100%; font-size: 0.94rem; } th { text-align: left; } tbody th { font-weight: 500; }
 th, td { padding: 0.45rem 1.2rem 0.45rem 0; border-bottom: 1px solid var(--bl-border); vertical-align: top; }
 .results th, .results td { white-space: nowrap; } .number { text-align: right; font-variant-numeric: tabular-nums; }
-.agree { font-weight: 700; }
+.agree { font-weight: 700; } .fail { font-weight: 700; color: var(--bl-red); }
+.summary .area th { padding-top: 1.5rem; font-size: 1.08rem; font-weight: 700; }
+.releases { margin: 0 0 1rem; } .releases a, .releases b { margin-left: 0.7rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.4rem; margin: 1.4rem 0; } dt { color: var(--bl-dim); } dd { margin: 0; }
+.find { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; margin: 0.8rem 0; }
+.find input[type="search"] { font: inherit; width: 17rem; max-width: 100%; color: var(--bl-text); background: var(--bl-panel); border: 1px solid var(--bl-border-strong); border-radius: var(--bl-radius); padding: 0.4rem 0.6rem; }
+[hidden] { display: none !important; }
 pre { background: var(--bl-panel); border: 1px solid var(--bl-border); border-radius: var(--bl-radius); padding: 0.8rem 1rem; overflow-x: auto; }
 summary { cursor: pointer; }
 footer { border-top: 1px solid var(--bl-border); padding: 1.2rem; text-align: center; font-size: 0.92rem; }
@@ -25,5 +31,7 @@ footer { border-top: 1px solid var(--bl-border); padding: 1.2rem; text-align: ce
 @media (max-width: 42rem) {
   h1 { font-size: 1.7rem; }
   .summary thead { display: none; } .summary tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--bl-border); }
-  .summary th, .summary td { display: block; padding: 0; border: 0; } .summary tbody th { font-weight: 700; }
+  .summary th, .summary td { display: block; padding: 0; border: 0; }
+  .summary .area { border: 0; padding-bottom: 0; } .summary .area th { padding-top: 0.8rem; }
+  dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 0.6rem; }
 }

@@ -25,5 +25,20 @@ test("the front page is the newest release and says what its files say", () => {
   const report = JSON.parse(readFileSync(join(here, "../results/1.9.2/nist-linux-x86_64.json"), "utf8"));
   assert.equal(report.datasets.length, 58);
   assert.ok(pages.get("index.html").includes(`${report.datasets_passed} of 58 datasets`));
-  assert.equal(pages.get("1.9.2/nist/index.html").match(/<h2 /g).length, 58);
+  assert.equal(pages.get("1.9.2/nist/index.html").match(/<section>/g).length, 58);
+});
+
+test("the totals of a suite are those of its cases, and every failure is explained", () => {
+  const suite = (id) => JSON.parse(readFileSync(join(here, `../results/1.9.2/suites/${id}.json`), "utf8"));
+  const passes = (s, column) => s.rows.filter((r) => r[column] === "Pass").length;
+  const documentation = suite("documentation");
+  assert.deepEqual([1, 2].map((c) => `${passes(documentation, c)} of ${documentation.rows.length} with each`), [documentation.agree, documentation.agree]);
+  assert.equal(`${passes(suite("rosalind"), 2)} of 276 answers`, suite("rosalind").agree);
+  const samples = suite("samples").rows.flat().filter((c) => c === "Pass").length;
+  assert.equal(`${samples} of ${samples} runs`, suite("samples").agree);
+  for (const id of ["documentation", "rosalind", "samples", "tasks"]) {
+    const s = suite(id);
+    assert.equal(s.rows.filter((r) => r.some((c) => /^Fail/.test(c))).length, s.failures.length, id);
+    for (const row of s.rows) assert.equal(row.length, s.columns.length, `${id} ${JSON.stringify(row[0])}`);
+  }
 });
