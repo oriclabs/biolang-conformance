@@ -1,0 +1,48 @@
+{
+ "id": "tasks",
+ "area": "SDKs",
+ "title": "Analysis tasks through the SDKs",
+ "with": "Biopython or Bioconductor",
+ "agree": "14 of 14 in each of 5 SDKs",
+ "about": "Fourteen small analyses, such as counting k-mers or filtering variants, called from each SDK.",
+ "how": "Built from the release and run on Linux, 17 December 2026.",
+ "failures": [],
+ "links": [
+  [
+   "release-run-50069917503.txt",
+   "Log"
+  ],
+  [
+   "https://github.com/oriclabs/biolang/actions/runs/50069917503",
+   "Run on GitHub"
+  ],
+  [
+   "https://github.com/oriclabs/biolang/tree/v1.9.2/benchmarks/correctness",
+   "Programs"
+  ]
+ ],
+ "columns": [
+  "Task",
+  "Python",
+  "R",
+  ".NET",
+  "Go",
+  "Dart"
+ ],
+ "rows": [
+  ["gc_content", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["kmer_count", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["vcf_filter", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["reverse_complement", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["translate", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["csv_groupby", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["gff_features", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["sequence_stats", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["bed_intervals", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["edit_distance", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["alignment", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["diversity", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["hardy_weinberg", "Pass", "Pass", "Pass", "Pass", "Pass"],
+  ["peptide_mass", "Pass", "Pass", "Pass", "Pass", "Pass"]
+ ]
+}

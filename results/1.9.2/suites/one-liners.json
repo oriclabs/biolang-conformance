@@ -1,0 +1,35 @@
+{
+ "id": "one-liners",
+ "area": "Language",
+ "title": "One-line answers",
+ "with": "Biopython and Bioconductor",
+ "agree": "94 of 94 and 92 of 92",
+ "about": "Short expressions, such as the GC content of a sequence, with the same expression in Python and R. Two of the 94 have no R version.",
+ "how": "Built from the release and run on Linux, 17 December 2026.",
+ "failures": [],
+ "links": [
+  [
+   "release-run-50069917503.txt",
+   "Log"
+  ],
+  [
+   "https://github.com/oriclabs/biolang/actions/runs/50069917503",
+   "Run on GitHub"
+  ],
+  [
+   "https://github.com/oriclabs/biolang/tree/v1.9.2/benchmarks/correctness/oneliners",
+   "Programs"
+  ]
+ ],
+ "columns": [
+  "Run through",
+  "Compared with",
+  "Agree"
+ ],
+ "rows": [
+  ["bl", "Python", "94 of 94"],
+  ["bl", "R", "92 of 92"],
+  ["Python SDK", "Python", "94 of 94"],
+  ["R SDK", "R", "92 of 92"]
+ ]
+}

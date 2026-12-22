@@ -33,8 +33,9 @@ ours is worth [reporting](https://github.com/oriclabs/biolang/issues).
 
 ## Add a release
 
-Run the workflow *NIST datasets* with its version, put the files it makes in `results/<version>`, and write its
-`summary.json`. The site gets a new report and keeps the old ones.
+Run the workflow *NIST datasets* with its version, put the files it makes in `results/<version>`. Each other
+suite is a file in `suites/` there, and `summary.json` lists what is not tested yet. The site gets a new
+overview and keeps the old ones.
 
 ## Planned
 
