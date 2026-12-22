@@ -1,0 +1,330 @@
+The tasks through every SDK	﻿2026-12-17T14:11:12.2966050Z ##[group]Run python benchmarks/correctness/validate_sdks.py \
+The tasks through every SDK	python benchmarks/correctness/validate_sdks.py \
+The tasks through every SDK	  --python "$RUNNER_TEMP/venv/bin/python" \
+The tasks through every SDK	  --md benchmarks/correctness/results/sdks.md \
+The tasks through every SDK	  --json benchmarks/correctness/results/sdks.json
+The tasks through every SDK	building the dotnet runner...
+The tasks through every SDK	building the go runner...
+The tasks through every SDK	building the dart runner...
+The tasks through every SDK	=== Correctness through the SDKs ===
+The tasks through every SDK	
+The tasks through every SDK	--- python ---
+The tasks through every SDK	  gc_content             PASS  (1.7 s)
+The tasks through every SDK	  kmer_count             PASS  (0.2 s)
+The tasks through every SDK	  vcf_filter             PASS  (0.3 s)
+The tasks through every SDK	  reverse_complement     PASS  (2.0 s)
+The tasks through every SDK	  translate              PASS  (0.2 s)
+The tasks through every SDK	  csv_groupby            PASS  (0.3 s)
+The tasks through every SDK	  gff_features           PASS  (0.4 s)
+The tasks through every SDK	  sequence_stats         PASS  (1.8 s)
+The tasks through every SDK	  bed_intervals          PASS  (0.4 s)
+The tasks through every SDK	  edit_distance          PASS  (0.2 s)
+The tasks through every SDK	  alignment              PASS  (0.2 s)
+The tasks through every SDK	  diversity              PASS  (0.1 s)
+The tasks through every SDK	  hardy_weinberg         PASS  (0.0 s)
+The tasks through every SDK	  peptide_mass           PASS  (0.0 s)
+The tasks through every SDK	
+The tasks through every SDK	--- r ---
+The tasks through every SDK	  gc_content             PASS  (4.6 s)
+The tasks through every SDK	  kmer_count             PASS  (2.0 s)
+The tasks through every SDK	  vcf_filter             PASS  (1.6 s)
+The tasks through every SDK	  reverse_complement     PASS  (5.2 s)
+The tasks through every SDK	  translate              PASS  (2.0 s)
+The tasks through every SDK	  csv_groupby            PASS  (0.4 s)
+The tasks through every SDK	  gff_features           PASS  (0.5 s)
+The tasks through every SDK	  sequence_stats         PASS  (4.1 s)
+The tasks through every SDK	  bed_intervals          PASS  (0.4 s)
+The tasks through every SDK	  edit_distance          PASS  (2.0 s)
+The tasks through every SDK	  alignment              PASS  (2.0 s)
+The tasks through every SDK	  diversity              PASS  (0.4 s)
+The tasks through every SDK	  hardy_weinberg         PASS  (0.4 s)
+The tasks through every SDK	  peptide_mass           PASS  (0.4 s)
+The tasks through every SDK	
+The tasks through every SDK	--- dotnet ---
+The tasks through every SDK	  gc_content             PASS  (3.0 s)
+The tasks through every SDK	  kmer_count             PASS  (1.3 s)
+The tasks through every SDK	  vcf_filter             PASS  (0.3 s)
+The tasks through every SDK	  reverse_complement     PASS  (2.8 s)
+The tasks through every SDK	  translate              PASS  (1.3 s)
+The tasks through every SDK	  csv_groupby            PASS  (0.1 s)
+The tasks through every SDK	  gff_features           PASS  (0.3 s)
+The tasks through every SDK	  sequence_stats         PASS  (1.9 s)
+The tasks through every SDK	  bed_intervals          PASS  (0.2 s)
+The tasks through every SDK	  edit_distance          PASS  (1.3 s)
+The tasks through every SDK	  alignment              PASS  (1.3 s)
+The tasks through every SDK	  diversity              PASS  (0.3 s)
+The tasks through every SDK	  hardy_weinberg         PASS  (0.1 s)
+The tasks through every SDK	  peptide_mass           PASS  (0.1 s)
+The tasks through every SDK	
+The tasks through every SDK	--- go ---
+The tasks through every SDK	  gc_content             PASS  (1.9 s)
+The tasks through every SDK	  kmer_count             PASS  (1.3 s)
+The tasks through every SDK	  vcf_filter             PASS  (0.2 s)
+The tasks through every SDK	  reverse_complement     PASS  (3.4 s)
+The tasks through every SDK	  translate              PASS  (1.3 s)
+The tasks through every SDK	  csv_groupby            PASS  (0.1 s)
+The tasks through every SDK	  gff_features           PASS  (0.2 s)
+The tasks through every SDK	  sequence_stats         PASS  (1.9 s)
+The tasks through every SDK	  bed_intervals          PASS  (0.1 s)
+The tasks through every SDK	  edit_distance          PASS  (1.3 s)
+The tasks through every SDK	  alignment              PASS  (1.3 s)
+The tasks through every SDK	  diversity              PASS  (0.2 s)
+The tasks through every SDK	  hardy_weinberg         PASS  (0.0 s)
+The tasks through every SDK	  peptide_mass           PASS  (0.0 s)
+The tasks through every SDK	
+The tasks through every SDK	--- dart ---
+The tasks through every SDK	  gc_content             PASS  (1.9 s)
+The tasks through every SDK	  kmer_count             PASS  (1.3 s)
+The tasks through every SDK	  vcf_filter             PASS  (0.2 s)
+The tasks through every SDK	  reverse_complement     PASS  (3.5 s)
+The tasks through every SDK	  translate              PASS  (1.3 s)
+The tasks through every SDK	  csv_groupby            PASS  (0.1 s)
+The tasks through every SDK	  gff_features           PASS  (0.2 s)
+The tasks through every SDK	  sequence_stats         PASS  (1.9 s)
+The tasks through every SDK	  bed_intervals          PASS  (0.1 s)
+The tasks through every SDK	  edit_distance          PASS  (1.3 s)
+The tasks through every SDK	  alignment              PASS  (1.3 s)
+The tasks through every SDK	  diversity              PASS  (0.2 s)
+The tasks through every SDK	  hardy_weinberg         PASS  (0.0 s)
+The tasks through every SDK	  peptide_mass           PASS  (0.0 s)
+The tasks through every SDK	
+The tasks through every SDK	=== Summary ===
+The tasks through every SDK	  python  14 of 14 agree with the reference
+The tasks through every SDK	  r       14 of 14 agree with the reference
+The tasks through every SDK	  dotnet  14 of 14 agree with the reference
+The tasks through every SDK	  go      14 of 14 agree with the reference
+The tasks through every SDK	  dart    14 of 14 agree with the reference
+The one-liners through bl and the Python and R packages	﻿2026-12-17T14:15:16.2248250Z ##[group]Run "$RUNNER_TEMP/venv/bin/python" benchmarks/correctness/oneliners/run_oneliners.py \
+The one-liners through bl and the Python and R packages	"$RUNNER_TEMP/venv/bin/python" benchmarks/correctness/oneliners/run_oneliners.py \
+The one-liners through bl and the Python and R packages	  --bl target/debug/bl --python "$RUNNER_TEMP/venv/bin/python" --sdk python,r \
+The one-liners through bl and the Python and R packages	  --md benchmarks/correctness/results/oneliners.md \
+The one-liners through bl and the Python and R packages	  --json benchmarks/correctness/results/oneliners.json
+The one-liners through bl and the Python and R packages	=== One-liner correctness (94 cases) ===
+The one-liners through bl and the Python and R packages	
+The one-liners through bl and the Python and R packages	
+The one-liners through bl and the Python and R packages	  vs Python: 94 passed, 0 failed
+The one-liners through bl and the Python and R packages	  vs R:      92 passed, 0 failed, 2 skipped
+The one-liners through bl and the Python and R packages	  Python SDK vs Python: 94 passed, 0 failed
+The one-liners through bl and the Python and R packages	  R SDK vs R: 92 passed, 0 failed
+The guide blocks against Python and R	﻿2026-12-17T14:15:27.2127264Z ##[group]Run "$RUNNER_TEMP/venv/bin/python" benchmarks/correctness/blocks/run_blocks.py \
+The guide blocks against Python and R	"$RUNNER_TEMP/venv/bin/python" benchmarks/correctness/blocks/run_blocks.py \
+The guide blocks against Python and R	  --bl target/debug/bl --python "$RUNNER_TEMP/venv/bin/python" \
+The guide blocks against Python and R	  --md benchmarks/correctness/results/blocks.md \
+The guide blocks against Python and R	  --json benchmarks/correctness/results/blocks.json
+The guide blocks against Python and R	=== Guide blocks (201) ===
+The guide blocks against Python and R	
+The guide blocks against Python and R	  alignment-global                   python:PASS r:PASS
+The guide blocks against Python and R	  alignment-local                    python:PASS r:PASS
+The guide blocks against Python and R	  alignment-protein                  python:PASS r:PASS
+The guide blocks against Python and R	  alignment-consensus                python:PASS r:PASS
+The guide blocks against Python and R	  alignment-score-gattaca            python:PASS r:PASS
+The guide blocks against Python and R	  alignment-score-indel              python:PASS r:PASS
+The guide blocks against Python and R	  alignment-hamming                  python:PASS r:PASS
+The guide blocks against Python and R	  alignment-edit-distance            python:PASS r:PASS
+The guide blocks against Python and R	  formats-fasta                      python:PASS r:PASS
+The guide blocks against Python and R	  formats-variant                    python:PASS r:PASS
+The guide blocks against Python and R	  formats-fasta-count                python:PASS r:PASS
+The guide blocks against Python and R	  formats-fasta-total                python:PASS r:PASS
+The guide blocks against Python and R	  formats-fasta-gc                   python:PASS r:PASS
+The guide blocks against Python and R	  formats-fastq-count                python:PASS r:PASS
+The guide blocks against Python and R	  formats-fastq-phred                python:PASS r:PASS
+The guide blocks against Python and R	  formats-vcf-count                  python:PASS r:PASS
+The guide blocks against Python and R	  formats-vcf-snps                   python:PASS r:PASS
+The guide blocks against Python and R	  formats-gff-genes                  python:PASS r:PASS
+The guide blocks against Python and R	  formats-gff-exon-bp                python:PASS r:PASS
+The guide blocks against Python and R	  intervals-basic                    python:PASS r:PASS
+The guide blocks against Python and R	  intervals-intersect                python:PASS r:PASS
+The guide blocks against Python and R	  intervals-merge                    python:PASS r:PASS
+The guide blocks against Python and R	  intervals-subtract                 python:PASS r:PASS
+The guide blocks against Python and R	  intervals-closest                  python:PASS r:PASS
+The guide blocks against Python and R	  intervals-strip-chr                python:PASS r:PASS
+The guide blocks against Python and R	  intervals-total-bp                 python:PASS r:PASS
+The guide blocks against Python and R	  intervals-intersect-count          python:PASS r:PASS
+The guide blocks against Python and R	  kmers-minimizers                   python:PASS r:PASS
+The guide blocks against Python and R	  kmers-count-all                    python:PASS r:PASS
+The guide blocks against Python and R	  kmers-distinct                     python:PASS r:PASS
+The guide blocks against Python and R	  kmers-canonical-count              python:PASS r:PASS
+The guide blocks against Python and R	  motifs-find-count                  python:PASS r:PASS
+The guide blocks against Python and R	  motifs-consensus                   python:PASS r:PASS
+The guide blocks against Python and R	  motifs-pwm                         python:PASS r:PASS
+The guide blocks against Python and R	  motifs-scan                        python:PASS r:PASS
+The guide blocks against Python and R	  motifs-find-pattern                python:PASS r:PASS
+The guide blocks against Python and R	  motifs-consensus-short             python:PASS r:PASS
+The guide blocks against Python and R	  motifs-iupac-match                 python:PASS r:PASS
+The guide blocks against Python and R	  motifs-iupac-mismatch              python:PASS r:PASS
+The guide blocks against Python and R	  motifs-count-iupac                 python:PASS r:PASS
+The guide blocks against Python and R	  motifs-find-motif                  python:PASS r:PASS
+The guide blocks against Python and R	  population-hwe                     python:PASS r:PASS
+The guide blocks against Python and R	  population-fst                     python:PASS r:PASS
+The guide blocks against Python and R	  population-hwe-pvalue              python:PASS r:PASS
+The guide blocks against Python and R	  population-tpm                     python:PASS r:PASS
+The guide blocks against Python and R	  sequences-dna                      python:PASS r:PASS
+The guide blocks against Python and R	  sequences-subseq                   python:PASS r:PASS
+The guide blocks against Python and R	  sequences-rna                      python:PASS r:PASS
+The guide blocks against Python and R	  sequences-stop-codon               python:PASS r:PASS
+The guide blocks against Python and R	  sequences-protein                  python:PASS r:PASS
+The guide blocks against Python and R	  sequences-pipeline                 python:PASS r:PASS
+The guide blocks against Python and R	  sequences-quality                  python:PASS r:PASS
+The guide blocks against Python and R	  book-builtins-tm                   python:PASS r:PASS
+The guide blocks against Python and R	  book-builtins-titv                 python:PASS r:PASS
+The guide blocks against Python and R	  book-builtins-log2                 python:PASS r:PASS
+The guide blocks against Python and R	  book-builtins-fstrings             python:PASS r:PASS
+The guide blocks against Python and R	  book-builtins-route                python:PASS r:PASS
+The guide blocks against Python and R	  book-builtins-power-survival       python:PASS r:PASS
+The guide blocks against Python and R	  book-literals-case                 python:PASS r:PASS
+The guide blocks against Python and R	  book-literals-complement           python:PASS r:PASS
+The guide blocks against Python and R	  book-literals-primer-strands       python:PASS r:PASS
+The guide blocks against Python and R	  book-literals-transcribe-translate python:PASS r:PASS
+The guide blocks against Python and R	  book-literals-gc-windows           python:PASS r:PASS
+The guide blocks against Python and R	  book-literals-slice                python:PASS r:PASS
+The guide blocks against Python and R	  book-literals-motifs               python:PASS r:PASS
+The guide blocks against Python and R	  book-types-interval                python:PASS r:PASS
+The guide blocks against Python and R	  book-types-variant                 python:PASS r:PASS
+The guide blocks against Python and R	  book-types-records                 python:PASS r:PASS
+The guide blocks against Python and R	  book-types-spread                  python:PASS r:PASS
+The guide blocks against Python and R	  book-types-nested                  python:PASS r:PASS
+The guide blocks against Python and R	  book-types-checks                  python:PASS r:PASS
+The guide blocks against Python and R	  book-types-validate-variants       python:PASS r:PASS
+The guide blocks against Python and R	  book-collections-lists             python:PASS r:PASS
+The guide blocks against Python and R	  book-collections-sets              python:PASS r:PASS
+The guide blocks against Python and R	  book-collections-somatic           python:PASS r:PASS
+The guide blocks against Python and R	  book-collections-ranges            python:PASS r:PASS
+The guide blocks against Python and R	  book-pipes-method-chain            python:PASS r:PASS
+The guide blocks against Python and R	  book-pipes-reduce                  python:PASS r:PASS
+The guide blocks against Python and R	  book-pipes-enumerate               python:PASS r:PASS
+The guide blocks against Python and R	  book-ch06-arrow-functions          python:PASS r:PASS
+The guide blocks against Python and R	  book-ch06-distant-leaves           python:PASS r:PASS
+The guide blocks against Python and R	  book-ch07-for-total-bases          python:PASS r:PASS
+The guide blocks against Python and R	  book-ch07-enumerate-exons          python:PASS r:PASS
+The guide blocks against Python and R	  book-ch07-qc-disposition           python:PASS r:PASS
+The guide blocks against Python and R	  book-ch08-propagate-error          python:PASS r:PASS
+The guide blocks against Python and R	  book-ch09-read-fasta               python:PASS r:PASS
+The guide blocks against Python and R	  book-ch09-read-fastq               python:PASS r:PASS
+The guide blocks against Python and R	  book-ch09-read-vcf                 python:PASS r:PASS
+The guide blocks against Python and R	  book-ch09-read-bed                 python:PASS r:PASS
+The guide blocks against Python and R	  book-ch09-read-gff                 python:PASS r:PASS
+The guide blocks against Python and R	  book-ch09-stream-fastq             python:PASS r:PASS
+The guide blocks against Python and R	  book-ch09-two-pass                 python:PASS r:PASS
+The guide blocks against Python and R	  book-ch09-fastq-to-fasta           python:FAIL r:FAIL
+The guide blocks against Python and R	      python: BioLang failed
+The guide blocks against Python and R	      r: BioLang failed
+The guide blocks against Python and R	      biolang=["__MISSING__"]
+The guide blocks against Python and R	      python =["Converted 40 reads to FASTA"]
+The guide blocks against Python and R	      r      =["Converted 40 reads to FASTA"]
+The guide blocks against Python and R	      biolang stderr: ▶ running block.bl
+The guide blocks against Python and R	  compute backend: CPU f64; a GPU is looked for when a GPU operation first runs (BIOLANG_GPU=auto)
+The guide blocks against Python and R	TypeError: write_fasta(): record 1 has no id; its fields are header, seq
+The guide blocks against Python and R	  at line 8, column 1
+The guide blocks against Python and R	  | write_fasta(fasta_records, "nanopore_reads.fasta")
+The guide blocks against Python and R	  | ^
+The guide blocks against Python and R	  book-ch10-interval-fields          python:PASS r:PASS
+The guide blocks against Python and R	  book-ch10-interval-arithmetic      python:PASS r:PASS
+The guide blocks against Python and R	  book-ch10-coverage                 python:PASS r:PASS
+The guide blocks against Python and R	  book-ch10-classify-variant         python:PASS r:PASS
+The guide blocks against Python and R	  book-ch10-classification-set       python:PASS r:PASS
+The guide blocks against Python and R	  book-ch10-genotype-queries         python:PASS r:PASS
+The guide blocks against Python and R	  book-ch10-parse-info               python:PASS r:PASS
+The guide blocks against Python and R	  book-ch11-pipe-chain               python:PASS r:PASS
+The guide blocks against Python and R	  book-ch11-let-steps                python:PASS r:PASS
+The guide blocks against Python and R	  book-ch11-group-count              python:PASS r:PASS
+The guide blocks against Python and R	  book-ch11-pipeline-block           python:PASS r:PASS
+The guide blocks against Python and R	  book-ch11-par-map                  python:PASS r:PASS
+The guide blocks against Python and R	  book-ch11-fastq-qc-report          python:PASS r:PASS
+The guide blocks against Python and R	  book-ch14-hwe-chi-square           python:PASS r:PASS
+The guide blocks against Python and R	  book-ch14-matrix-ops               python:PASS r:PASS
+The guide blocks against Python and R	  book-ch16-take                     python:PASS r:PASS
+The guide blocks against Python and R	  book-ch16-each                     python:PASS r:PASS
+The guide blocks against Python and R	  book-ch16-sum                      python:PASS r:PASS
+The guide blocks against Python and R	  book-ch16-chunk                    python:PASS r:PASS
+The guide blocks against Python and R	  book-ch16-unit-helpers             python:PASS r:PASS
+The guide blocks against Python and R	  book-ch16-gc-windows               python:PASS r:PASS
+The guide blocks against Python and R	  book-kg-auto-create-nodes          python:PASS r:PASS
+The guide blocks against Python and R	  book-kg-query-ppi                  python:PASS r:PASS
+The guide blocks against Python and R	  book-kg-components                 python:PASS r:PASS
+The guide blocks against Python and R	  book-kg-subgraph                   python:PASS r:PASS
+The guide blocks against Python and R	  book-kg-node-attributes            python:PASS r:PASS
+The guide blocks against Python and R	  book-kg-remove                     python:PASS r:PASS
+The guide blocks against Python and R	  book-kg-undirected                 python:PASS r:PASS
+The guide blocks against Python and R	  book-kg-directed                   python:PASS r:PASS
+The guide blocks against Python and R	  book-intro-qc-pipeline             python:PASS r:PASS
+The guide blocks against Python and R	  collections-push-last-pop          python:PASS r:PASS
+The guide blocks against Python and R	  collections-enumerate-find         python:PASS r:PASS
+The guide blocks against Python and R	  collections-any-all-qc             python:PASS r:PASS
+The guide blocks against Python and R	  core-println                       python:PASS r:PASS
+The guide blocks against Python and R	  core-abs                           python:PASS r:PASS
+The guide blocks against Python and R	  core-min                           python:PASS r:PASS
+The guide blocks against Python and R	  core-max                           python:PASS r:PASS
+The guide blocks against Python and R	  core-is-nil                        python:PASS r:PASS
+The guide blocks against Python and R	  core-tap                           python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-odds-ratio            python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-risk-ratio            python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-attributable-risk     python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-mantel-haenszel       python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-diagnostic-accuracy   python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-incidence-rate        python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-prevalence            python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-age-standardize       python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-survey-mean           python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-survey-prop           python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-epi-week              python:PASS r:PASS
+The guide blocks against Python and R	  epidemiology-age-group             python:PASS r:PASS
+The guide blocks against Python and R	  stats-mean-coverage                python:PASS r:PASS
+The guide blocks against Python and R	  stats-sum-reads                    python:PASS r:PASS
+The guide blocks against Python and R	  stats-cohen-kappa                  python:PASS r:PASS
+The guide blocks against Python and R	  stats-icc                          python:PASS r:PASS
+The guide blocks against Python and R	  stats-bland-altman                 python:PASS r:PASS
+The guide blocks against Python and R	  stats-power                        python:PASS r:PASS
+The guide blocks against Python and R	  stats-glm-poisson                  python:PASS r:PASS
+The guide blocks against Python and R	  stats-glm-logistic                 python:PASS r:PASS
+The guide blocks against Python and R	  stats-mean                         python:PASS r:PASS
+The guide blocks against Python and R	  stats-median                       python:PASS r:PASS
+The guide blocks against Python and R	  stats-stdev                        python:PASS r:PASS
+The guide blocks against Python and R	  stats-variance                     python:PASS r:PASS
+The guide blocks against Python and R	  stats-quantile                     python:PASS r:PASS
+The guide blocks against Python and R	  stats-ttest-p                      python:PASS r:PASS
+The guide blocks against Python and R	  stats-wilcoxon-p                   python:PASS r:PASS
+The guide blocks against Python and R	  stats-chi-square-p                 python:PASS r:PASS
+The guide blocks against Python and R	  stats-fisher-p                     python:PASS r:PASS
+The guide blocks against Python and R	  stats-cor                          python:PASS r:PASS
+The guide blocks against Python and R	  stats-spearman-rho                 python:PASS r:PASS
+The guide blocks against Python and R	  stats-spearman-p                   python:PASS r:PASS
+The guide blocks against Python and R	  stats-kendall-tau                  python:PASS r:PASS
+The guide blocks against Python and R	  stats-kendall-p                    python:PASS r:PASS
+The guide blocks against Python and R	  stats-p-adjust-bh                  python:PASS r:PASS
+The guide blocks against Python and R	  stats-ks-p                         python:PASS r:PASS
+The guide blocks against Python and R	  stats-kruskal-p                    python:PASS r:PASS
+The guide blocks against Python and R	  stats-anova-p                      python:PASS r:PASS
+The guide blocks against Python and R	  string-split-sam-fields            python:PASS r:PASS
+The guide blocks against Python and R	  string-pad-columns                 python:PASS r:PASS
+The guide blocks against Python and R	  tables-read-csv-shape              python:PASS r:PASS
+The guide blocks against Python and R	  textops-lines-count                python:PASS r:PASS
+The guide blocks against Python and R	  textops-cut-fields                 python:PASS r:PASS
+The guide blocks against Python and R	  patterns-inspect-mid-pipeline      python:PASS r:PASS
+The guide blocks against Python and R	  patterns-config-defaults           python:PASS r:PASS
+The guide blocks against Python and R	  patterns-config-records            python:PASS r:PASS
+The guide blocks against Python and R	  performance-streaming-stats        python:PASS r:PASS
+The guide blocks against Python and R	  performance-genome-memory          python:PASS r:PASS
+The guide blocks against Python and R	  enrichment-de-genes                python:PASS r:PASS
+The guide blocks against Python and R	  enrichment-bh-correction           python:PASS r:PASS
+The guide blocks against Python and R	  fastq-pipeline-filter-reads        python:PASS r:PASS
+The guide blocks against Python and R	  fastq-pipeline-trim                python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-first-program       python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-gc-content          python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-revcomp             python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-transcribe          python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-translate           python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-slice               python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-classify            python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-report              python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-concat              python:PASS r:PASS
+The guide blocks against Python and R	  hello-genomics-functions           python:PASS r:PASS
+The guide blocks against Python and R	  streaming-count                    python:PASS r:PASS
+The guide blocks against Python and R	  streaming-filter                   python:PASS r:PASS
+The guide blocks against Python and R	  streaming-reduce                   python:PASS r:PASS
+The guide blocks against Python and R	  streaming-par-map                  python:PASS r:PASS
+The guide blocks against Python and R	  streaming-chunks                   python:PASS r:PASS
+The guide blocks against Python and R	  streaming-log                      python:PASS r:PASS
+The guide blocks against Python and R	  streaming-formats                  python:PASS r:PASS
+The guide blocks against Python and R	
+The guide blocks against Python and R	  vs Python: 200 passed, 1 failed
+The guide blocks against Python and R	  vs R:      200 passed, 1 failed

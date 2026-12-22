@@ -1,0 +1,20 @@
+# BioLang 1.9.2
+
+| What | Compared with | Agree | Evidence |
+|---|---|---|---|
+| NIST Statistical Reference Datasets | Certified values | 58 of 58 datasets | [CSV](nist-windows-x86_64.csv), [JSON](nist-windows-x86_64.json) |
+| Documentation examples | Python and R code | 200 of 201 with each | [Log](release-run-50069917503.txt) |
+| One-line answers | Biopython / Bioconductor | 94 of 94 / 92 of 92 | The same log |
+| Analysis tasks through 5 SDKs | Biopython or Bioconductor | 14 of 14 in each | The same log |
+| Samples in every language | Biopython and Bioconductor | 359 of 359 runs | [Every sample](https://biolang.dev/docs/examples/sdk-validation.html) |
+
+**The example that failed** gave its records a `header`, but `write_fasta` needs an `id`. BioLang stopped with
+an error that says so. The mistake was in the language book's example.
+
+**Two fits are refused.** From NIST's far starting point, BoxBOD leads to a flat region and MGH10 finds no
+minimum. `nls` returns an error, not a wrong fit. It solves both from the near one.
+
+**The log** is of the release's [workflow run](https://github.com/oriclabs/biolang/actions/runs/50069917503) of
+17 December 2026, on Linux, with BioLang built from the release. GitHub deletes logs after a time, so the part
+with the results is kept here. Two of the 45 samples have no outside reference: there the ways of running
+BioLang are compared with each other.

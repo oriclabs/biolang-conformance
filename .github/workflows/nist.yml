@@ -1,0 +1,57 @@
+name: NIST datasets
+
+# Runs every dataset with a released BioLang program, taken from its GitHub
+# release and checked against the release's checksums. Fails when a result
+# misses its pass mark. The results are kept as artifacts of the run.
+on:
+  push:
+    branches: [main]
+    paths: ['nist/**', '.github/workflows/nist.yml']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: BioLang version
+        default: 1.9.2
+
+permissions:
+  contents: read
+
+jobs:
+  nist:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, file: biolang-linux-x86_64.tar.gz, name: linux-x86_64}
+          - {os: windows-latest, file: biolang-windows-x86_64.zip, name: windows-x86_64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ inputs.version || '1.9.2' }}
+      FILE: ${{ matrix.file }}
+      NAME: ${{ matrix.name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Get the released program
+        run: |
+          mkdir program && cd program
+          gh release download "v$VERSION" -R oriclabs/biolang -p "$FILE" -p checksums.sha256
+          tr -d '\r' < checksums.sha256 | grep -E "[ *]$FILE\$" | sha256sum -c -
+          case "$FILE" in *.zip) 7z x "$FILE" > /dev/null ;; *) tar xzf "$FILE" ;; esac
+      - name: Run the datasets
+        run: |
+          bl=$(find "$PWD/program" -type f \( -name bl -o -name bl.exe \) | head -1)
+          python -X utf8 nist/nist.py --bl "$bl" --out "nist-$NAME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nist-${{ matrix.name }}
+          path: nist-${{ matrix.name }}.*
