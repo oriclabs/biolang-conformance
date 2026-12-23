@@ -1,0 +1,6573 @@
+{
+ "id": "validate",
+ "area": "File formats",
+ "title": "Files checked against the specification",
+ "with": "What the test sets say of each file",
+ "agree": "923 of 932 files",
+ "rest": "729 of 737 faulty files refused, 194 of 195 valid files accepted",
+ "about": "The SAM and VCF test files that come with the <a href=\"https://github.com/samtools/hts-specs\">specifications</a> and Biopython's FASTQ files, checked with <code>validate(file, {strict: true})</code>, which must accept every valid file and find a fault in every other one. The table gives the first fault it found. The script lists the 9 differences with a reason for each, and fails on any other.",
+ "how": "A build that is not released, engine commit bc764e05, on Windows, 24 December 2026.",
+ "failures": [
+  "1 file said to be faulty, accepted by BioLang: <code>sam/<wbr>failed/<wbr>hdr.HD3.sam</code>. A file with the same header line is among the valid ones.",
+  "3 files said to be faulty, accepted by BioLang: <code>vcf/<wbr>4.1/<wbr>failed/<wbr>failed_meta_pedigree_001.vcf</code>, <code>vcf/<wbr>4.2/<wbr>failed/<wbr>failed_meta_pedigree_001.vcf</code>, <code>vcf/<wbr>4.3/<wbr>failed/<wbr>failed_meta_pedigree_001.vcf</code>. The specification has no rule against a colon in this value.",
+  "1 file said to be faulty, accepted by BioLang: <code>vcf/<wbr>4.3/<wbr>failed/<wbr>failed_body_chrom_001.vcf</code>. VCF 4.3 allows a colon in the name of a contig since 2019.",
+  "2 files said to be faulty, accepted by BioLang: <code>vcf/<wbr>4.3/<wbr>failed/<wbr>failed_body_chrom_004.vcf</code>, <code>vcf/<wbr>4.3/<wbr>failed/<wbr>failed_meta_contig_003.vcf</code>. VCF 4.3 allows an asterisk in the name of a contig since 2019.",
+  "1 file said to be faulty, accepted by BioLang: <code>vcf/<wbr>4.3/<wbr>failed/<wbr>failed_meta_sample_003.vcf</code>. The specification has no rule against an asterisk in the ID of a sample.",
+  "1 file said to be valid, refused by BioLang: <code>vcf/<wbr>4.5/<wbr>passed/<wbr>zero_length_LAA.vcf</code>. Its positions are not in order, for which files of the 4.1 to 4.3 sets must be refused."
+ ],
+ "links": [
+  [
+   "validate-windows-x86_64.csv",
+   "Windows CSV"
+  ],
+  [
+   "https://github.com/samtools/hts-specs/tree/510c107ba89aa13113818c9e4fa3071283cb7f7b/test",
+   "SAM and VCF files"
+  ],
+  [
+   "https://github.com/biopython/biopython/tree/7a9c76cce8c6a58db791be2b12a135af210cedf2/Tests/Quality",
+   "FASTQ files"
+  ],
+  [
+   "https://github.com/oriclabs/biolang-conformance/blob/main/formats/validate.py",
+   "<code>validate.py</code>"
+  ],
+  [
+   "https://github.com/oriclabs/biolang-conformance/blob/main/formats/validate.bl",
+   "<code>validate.bl</code>"
+  ]
+ ],
+ "columns": [
+  "File",
+  "Format",
+  "The file is",
+  "First fault found",
+  "Result"
+ ],
+ "rows": [
+  [
+   "sam/failed/aux.fail-A.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'AA:A: ' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-A2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'AA:A:AA' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-B1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'BA:B:F,1' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-B2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'BC:B:C,-1' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-B3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'BI:B:I,4294967296 bi:B:i,-2147483649' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-B4.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'BA:B:' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-H1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'H0:H:9' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-H2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'H0:H:abcd' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-Z1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'Z0:Z:' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-f1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'F2:f:3.502823466E+38' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-f2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'F0:f:10.' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-f3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'F0:f:nan' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-f4.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'F0:f:e' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-format1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'Z:Z:short' has a tag that is not a letter and a letter or digit",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-format2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'ZZZ:Z:long' has a tag that is not a letter and a letter or digit",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-format3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'ZZ:z:case' has a type that is not A, i, f, Z, H or B",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-format4.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the tag ZZ is there twice",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-i1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'I0:i:-2147483649' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-i2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'I0:i:4294967296' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-i3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'I0:i:' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-i4.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'I0:i:10.999' has a value that does not fit its type",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-tag.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field '0A:Z:0' has a tag that is not a letter and a letter or digit",
+   "Pass"
+  ],
+  [
+   "sam/failed/aux.fail-tag2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: the optional field 'A:Z:1' has a tag that is not a letter and a letter or digit",
+   "Pass"
+  ],
+  [
+   "sam/failed/cigar.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: 50 bases but 49 scores",
+   "Pass"
+  ],
+  [
+   "sam/failed/cigar.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: CIGAR '2S1H46M1H2S' has clipping that is not at an end",
+   "Pass"
+  ],
+  [
+   "sam/failed/cigar.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: CIGAR '50M2Y' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "sam/failed/cigar.fail4.sam",
+   "SAM",
+   "Faulty",
+   "line 3: CIGAR '50M2' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "sam/failed/cigar.fail5.sam",
+   "SAM",
+   "Faulty",
+   "line 3: CIGAR '' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "sam/failed/flag.fail.sam",
+   "SAM",
+   "Faulty",
+   "line 8: FLAG '65536' is not a whole number from 0 to 65535",
+   "Pass"
+  ],
+  [
+   "sam/failed/flag.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: FLAG '*' is not a whole number from 0 to 65535",
+   "Pass"
+  ],
+  [
+   "sam/failed/flag.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 4: FLAG '-1' is not a whole number from 0 to 65535",
+   "Pass"
+  ],
+  [
+   "sam/failed/flag.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 5: FLAG '0x20' is not a whole number from 0 to 65535",
+   "Pass"
+  ],
+  [
+   "sam/failed/flag.fail4.sam",
+   "SAM",
+   "Faulty",
+   "line 3: FLAG '*' is not a whole number from 0 to 65535",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.HD1.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @HD: VN '1' is not a version such as 1.6",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.HD2.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @HD: SO 'query' is not unknown, unsorted, queryname or coordinate",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.HD3.sam",
+   "SAM",
+   "Faulty",
+   "",
+   "Differs: A file with the same header line is among the valid ones."
+  ],
+  [
+   "sam/failed/hdr.HD4.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @HD: SS 'unknown:MI' is not a sort order and its sub-sort",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.HD5.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @HD: SS 'unsorted:bar code' is not a sort order and its sub-sort",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.HD6.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @HD must be the first line, and there only once",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.HD7.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @HD must be the first line, and there only once",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.PG1.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @PG: ID 'bwa' is there twice",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.PG2.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @PG: no ID tag",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.PG3.sam",
+   "SAM",
+   "Faulty",
+   "line 1: PP names 'missing', which no @PG line has",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.RG0.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @RG: no ID tag",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.RG1.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @RG: ID 'RG:r' is there twice",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.RG2.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @RG: DT '2020-23-06' is not an ISO 8601 date",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.RG3.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @RG: DT 'Tuesday' is not an ISO 8601 date",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.RG4.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @RG: PI '1000-1500' is not a whole number",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.RG5.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @RG: PL '454' is not a platform of the specification",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ1.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: LN '0' is not from 1 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ10.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: M5 '7FC56270E7A70FA81A5935B72EACBE29' is not 32 lower-case hexadecimal digits",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ11.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: M5 '7fc56270e7a70fa81a5935b72eacbe' is not 32 lower-case hexadecimal digits",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ12.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: M5 '7fc56270e7a70fa81a5935b72eacbe2930' is not 32 lower-case hexadecimal digits",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ13.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: TP 'unknown' is not linear or circular",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ14.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: the tag LN is there twice",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ2.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN '*' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ3.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN '<ctg>' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ4.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: AH '=' is not a sequence, a region or '*'",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ5.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'ref2' is a name used before",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ6.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: AN '=' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ7.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: no LN tag",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ8.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: no SN tag",
+   "Pass"
+  ],
+  [
+   "sam/failed/hdr.SQ9.sam",
+   "SAM",
+   "Faulty",
+   "line 3: @SQ: SN 'ref2' is a name used before",
+   "Pass"
+  ],
+  [
+   "sam/failed/mapq.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 4: MAPQ '-1' is not a whole number from 0 to 255",
+   "Pass"
+  ],
+  [
+   "sam/failed/mapq.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 4: MAPQ '256' is not a whole number from 0 to 255",
+   "Pass"
+  ],
+  [
+   "sam/failed/mapq.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: MAPQ '*' is not a whole number from 0 to 255",
+   "Pass"
+  ],
+  [
+   "sam/failed/pnext.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 4: PNEXT '-1' is not a whole number from 0 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/pnext.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 4: PNEXT '1.9' is not a whole number from 0 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/pnext.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 4: PNEXT '*' is not a whole number from 0 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/pos.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 5: POS '0x20' is not a whole number from 0 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/pos.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 4: POS '-1' is not a whole number from 0 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/pos.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: POS '-1' is not a whole number from 0 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/pos.fail4.sam",
+   "SAM",
+   "Faulty",
+   "line 3: POS '*' is not a whole number from 0 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/qname.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: QNAME 'x@' is not 1 to 254 printable characters without '@'",
+   "Pass"
+  ],
+  [
+   "sam/failed/qname.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 4: QNAME '@x' is not 1 to 254 printable characters without '@'",
+   "Pass"
+  ],
+  [
+   "sam/failed/qname.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: QNAME 'x##############################################################################################################################################################################################################################################################' is not 1 to 254 printable ch",
+   "Pass"
+  ],
+  [
+   "sam/failed/qname.fail4.sam",
+   "SAM",
+   "Faulty",
+   "line 2: QNAME '' is not 1 to 254 printable characters without '@'",
+   "Pass"
+  ],
+  [
+   "sam/failed/qual.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: QUAL is not printable characters without spaces",
+   "Pass"
+  ],
+  [
+   "sam/failed/qual.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: QUAL is not printable characters without spaces",
+   "Pass"
+  ],
+  [
+   "sam/failed/qual.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: 50 bases but 51 scores",
+   "Pass"
+  ],
+  [
+   "sam/failed/qual.fail4.sam",
+   "SAM",
+   "Faulty",
+   "line 3: 0 bases but 50 scores",
+   "Pass"
+  ],
+  [
+   "sam/failed/qual.fail5.sam",
+   "SAM",
+   "Faulty",
+   "line 3: QUAL is not printable characters without spaces",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN '=' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail10.sam",
+   "SAM",
+   "Faulty",
+   "line 3: RNAME '' is not a reference name",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN '*foo' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN 'x,' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail4.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN 'x\\' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail5.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN 'x[]' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail6.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN 'x()' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail7.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN 'x<>' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail8.sam",
+   "SAM",
+   "Faulty",
+   "line 1: @SQ: SN 'x\"'`' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rname.fail9.sam",
+   "SAM",
+   "Faulty",
+   "line 4: RNAME 'bar' is not in the header",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'space space' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail10.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'space space' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN '*foo' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'x,' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail4.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'x\\' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail5.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'x[]' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail6.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'x()' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail7.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'x<>' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail8.sam",
+   "SAM",
+   "Faulty",
+   "line 2: @SQ: SN 'x\"'`' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "sam/failed/rnext.fail9.sam",
+   "SAM",
+   "Faulty",
+   "line 4: RNEXT 'bar' is not in the header",
+   "Pass"
+  ],
+  [
+   "sam/failed/seq.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: SEQ is not letters, '=' and '.', or '*'",
+   "Pass"
+  ],
+  [
+   "sam/failed/seq.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: SEQ is not letters, '=' and '.', or '*'",
+   "Pass"
+  ],
+  [
+   "sam/failed/seq.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: SEQ is not letters, '=' and '.', or '*'",
+   "Pass"
+  ],
+  [
+   "sam/failed/tlen.fail1.sam",
+   "SAM",
+   "Faulty",
+   "line 3: TLEN '199.1' is not a whole number from -2147483647 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/tlen.fail2.sam",
+   "SAM",
+   "Faulty",
+   "line 3: TLEN '*' is not a whole number from -2147483647 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/failed/tlen.fail3.sam",
+   "SAM",
+   "Faulty",
+   "line 3: TLEN '*' is not a whole number from -2147483647 to 2147483647",
+   "Pass"
+  ],
+  [
+   "sam/passed/aux.pass-A.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/aux.pass-B.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/aux.pass-H.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/aux.pass-Z.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/aux.pass-f.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/aux.pass-i.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/aux.pass-tag.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/aux.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/cigar.pass1.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/cigar.pass2.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/cigar.pass3.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/cigar.pass4.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/cigar.pass5.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/cigar.pass6.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/cigar.warn1.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/cigar.warn2.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/flag.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/flag.warn.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.CO.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD1.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD10.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD11.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD2.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD3.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD4.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD5.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD6.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD7.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD8.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.HD9.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.PG1.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.PG2.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.PG3.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.PG4.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.PG5.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.PG6.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG1.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG10.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG11.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG12.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG13.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG2.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG3.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG4.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG5.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG6.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG7.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG8.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.RG9.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ1.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ10.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ2.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ3.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ4.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ5.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ6.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ7.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ8.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/hdr.SQ9.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/mapq.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.pair-2nd.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.pair-supp.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.triplet-2nd.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.triplet-supp.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.triplet.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.warn-pair-2nd.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.warn-pair-supp.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pnext.warn.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pos.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pos.warn1.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/pos.warn2.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/qname.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/qual.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/rname.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/rnext.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/rnext.warn.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/seq.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/seq.pass2.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/seq.warn.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/tlen.pass.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sam/passed/tlen.warn.sam",
+   "SAM",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT 'R' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT 'A T' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '<INS>BLAH>' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '[1:100[' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_chrom_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM '<1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_chrom_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM 'chr:1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_chrom_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM 'chr 1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_chrom_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM 'chr,1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_contiguous_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_contiguous_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_duplicated_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: the variant C to G was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_duplicated_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 6: the variant TTAT to TTGT was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_duplicated_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_duplicated_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: the variant A to G was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'q10;.' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'PASS;' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER ';PASS' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'my filter' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 0 is reserved",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: '' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: 'G S' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: GT is not first",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: 'G_S' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0/|1' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_id_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID 'rs1807 id34498' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_id_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID ';rs180734498' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_id_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID 'rs180734498;' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AA has 2 values, which is not Number=1: 1,23",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC 'AC1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AF is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AF 'AF1' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN 'AN1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: BQ 'BQ1' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: CIGAR '123MYCIGAR' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: CIGAR '0.05' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DB is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP 'DP1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END 'END1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: H2 is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: H3 is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: MQ0 is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: MQ0 '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: NS is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: NS '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: SOMATIC is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: VALIDATED is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: 1000G is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: 'RS Q' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_030.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY has 2 values, which is not Number=1: 1,0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_031.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY has 1 value, which is not Number=A: 9",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_033.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY 'my_string' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_034.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY '9.3' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_035.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY '9.3' is not Type=Character",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_036.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_pos_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '.' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_pos_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '123abc' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_pos_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '-1' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_qual_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: QUAL 'quality' is not a number from 0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_qual_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: QUAL '-100' is not a number from 0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_ref_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF 'C,A' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_ref_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF 'B' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_ref_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF '.' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '1/C' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0/3' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0.000' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: more values than FORMAT has keys",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS has 2 values, which is not Number=1: 0.050,0.001",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: AL has 3 values, which is not Number=A: -0.06,-0.90,-5.00",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: AL has 3 values, which is not Number=G: -0.06,-0.90,-5.00",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Character",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: the sample 'HG00096' is there twice",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_samples_ploidy_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 2 values, which is not Number=G: 1,2",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_samples_ploidy_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 3 values, which is not Number=G: 1,2,3",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_samples_ploidy_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 3 values, which is not Number=G: 1,2,3",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_samples_ploidy_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 2 values, which is not Number=G: 1,2",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_unsorted_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_fileformat_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 1: the first line is not ##fileformat=VCFv4.0 to VCFv4.5",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_fileformat_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 1: the first line is not ##fileformat=VCFv4.0 to VCFv4.5",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_header_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 2: column 2 is 'POSITION', not POS",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_header_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 2: a FORMAT column but no samples",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information that is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: Description has text after its closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: the value has no '>' at its end",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: the value has no '>' at its end",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: a line before the #CHROM line that does not begin with '##'",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: a line before the #CHROM line that does not begin with '##'",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'reference' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL1' does not begin with DEL, INS, DUP, INV or CNV",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no Description in double quotes",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has Type before Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'THIS:IS-NOT-VALID' does not begin with DEL, INS, DUP, INV or CNV",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: ID has a space and no quotes: DEL:A B",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: 'B' is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL:A<B' has an angle bracket in its ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL:A>B' has an angle bracket in its ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_assembly_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'assembly' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_assembly_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: assembly is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_contig_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig without an ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_contig_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig: ID has a space and no quotes: 1 A",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_contig_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig: 'A' is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: Description has a space and no quotes: Raw read depth",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: ID is not the first field",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'EC' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'EC' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'FT' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'FT' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GL' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GL' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GP' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GP' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GT' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GT' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'HQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'HQ' must have Number=2",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'MQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'MQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PL' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PL' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PS' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PS' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GLE' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_030.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GLE' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: Description has a space and no quotes: Raw read depth",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: ID is not the first field",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AA' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AA' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AC' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AC' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AF' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AF' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AN' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AN' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'BQ' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'BQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'CIGAR' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'CIGAR' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DB' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DB' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'END' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'END' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H2' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H2' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H3' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H3' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ0' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ0' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_030.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'NS' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_031.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'NS' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_032.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'SOMATIC' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_033.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'SOMATIC' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_034.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'VALIDATED' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_035.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'VALIDATED' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_036.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO '1000G' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_037.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO '1000G' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigree_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: PEDIGREE: Name_1 has a space and no quotes: Something wrong",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigree_001.vcf",
+   "VCF",
+   "Faulty",
+   "",
+   "Differs: The specification has no rule against a colon in this value."
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigreedb_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'pedigreeDB' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigreedb_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: pedigreeDB is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigreedb_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: pedigreeDB is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_sample_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: SAMPLE 'SAMPLE1' has no Genomes",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_sample_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: SAMPLE 'SAMPLE1' has quotes around Mixture",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/complexfile_passed_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_alt.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_chrom.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_filter.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_format.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_id.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_info.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_pos.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_qual.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_ref.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_samples.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_fileformat_header_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_fileformat_header_001.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_fileformat_header_002.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_alt.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_assembly.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_contig.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_format.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_info.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_pedigree.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_pedigreedb.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_sample.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_ploidy_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_ploidy_001.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_symbolic_duplicates.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT 'R' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT 'A T' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '<INS>BLAH>' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '[1:100[' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_chrom_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM '<1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_chrom_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM 'chr:1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_chrom_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM 'chr 1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_chrom_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM 'chr,1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_contiguous_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_contiguous_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_duplicated_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: the variant C to G was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_duplicated_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 6: the variant TTAT to TTGT was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_duplicated_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_duplicated_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: the variant A to G was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'q10;.' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'PASS;' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER ';PASS' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'my filter' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 0 is reserved",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: '' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: 'G S' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: GT is not first",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: 'G_S' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0/|1' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_id_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID 'rs1807 id34498' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_id_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID ';rs180734498' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_id_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID 'rs180734498;' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AA has 2 values, which is not Number=1: 1,23",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC 'AC1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AF is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AF 'AF1' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN 'AN1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: BQ 'BQ1' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: CIGAR '123MYCIGAR' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: CIGAR '0.05' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DB is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP 'DP1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END 'END1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: H2 is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: H3 is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: MQ0 is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: MQ0 '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: NS is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: NS '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: SOMATIC is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: VALIDATED is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: 1000G is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: 'RS Q' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_030.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY has 2 values, which is not Number=1: 1,0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_031.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY has 1 value, which is not Number=A: 9",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_033.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY has 3 values, which is not Number=R: 1,3,2",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_036.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_pos_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '.' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_pos_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '123abc' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_pos_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '-1' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_qual_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: QUAL 'quality' is not a number from 0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_qual_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: QUAL '-100' is not a number from 0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_ref_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF 'C,A' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_ref_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF 'B' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_ref_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF '.' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '1/C' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0/3' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0.000' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: more values than FORMAT has keys",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS has 2 values, which is not Number=1: 0.050,0.001",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: AL has 3 values, which is not Number=A: -0.06,-0.90,-5.00",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: AL has 3 values, which is not Number=G: -0.06,-0.90,-5.00",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Character",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: AL has 3 values, which is not Number=R: -0.06,-0.90,-5.00",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: the sample 'HG00096' is there twice",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_samples_ploidy_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 2 values, which is not Number=G: 1,2",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_samples_ploidy_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 3 values, which is not Number=G: 1,2,3",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_samples_ploidy_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 3 values, which is not Number=G: 1,2,3",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_samples_ploidy_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 2 values, which is not Number=G: 1,2",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_unsorted_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_fileformat_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 1: the first line is not ##fileformat=VCFv4.0 to VCFv4.5",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_fileformat_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 1: the first line is not ##fileformat=VCFv4.0 to VCFv4.5",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_header_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 2: column 2 is 'POSITION', not POS",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_header_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 2: a FORMAT column but no samples",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information that is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: Description has text after its closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: the value has no '>' at its end",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: the value has no '>' at its end",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: a line before the #CHROM line that does not begin with '##'",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: a line before the #CHROM line that does not begin with '##'",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'reference' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL1' does not begin with DEL, INS, DUP, INV or CNV",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no Description in double quotes",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has Type before Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'THIS:IS-NOT-VALID' does not begin with DEL, INS, DUP, INV or CNV",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: ID has a space and no quotes: DEL:A B",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: 'B' is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL:A<B' has an angle bracket in its ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL:A>B' has an angle bracket in its ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_assembly_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'assembly' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_assembly_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: assembly is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_contig_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig without an ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_contig_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig: ID has a space and no quotes: 1 A",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_contig_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig: 'A' is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: Description has a space and no quotes: Raw read depth",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: ID is not the first field",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'EC' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'EC' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'FT' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'FT' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GL' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GL' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GP' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GP' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GT' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GT' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'HQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'HQ' must have Number=2",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'MQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'MQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PL' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PL' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PS' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PS' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GLE' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GLE' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: Description has a space and no quotes: Raw read depth",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: ID is not the first field",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AA' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AA' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AC' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AC' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AF' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AF' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AN' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AN' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'BQ' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'BQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'CIGAR' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'CIGAR' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DB' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DB' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'END' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'END' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H2' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H2' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H3' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H3' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ0' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ0' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'NS' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_030.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'NS' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_031.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'SOMATIC' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_032.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'SOMATIC' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_033.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'VALIDATED' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_034.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'VALIDATED' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_035.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO '1000G' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_036.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO '1000G' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigree_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: PEDIGREE: Name_1 has a space and no quotes: Something wrong",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigree_001.vcf",
+   "VCF",
+   "Faulty",
+   "",
+   "Differs: The specification has no rule against a colon in this value."
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigreedb_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'pedigreeDB' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigreedb_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: pedigreeDB is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigreedb_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: pedigreeDB is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_sample_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: SAMPLE 'SAMPLE1' has no Genomes",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_sample_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: SAMPLE 'SAMPLE1' has quotes around Mixture",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/complexfile_passed_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_alt.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_chrom.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_filter.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_format.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_id.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_info.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_pos.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_qual.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_ref.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_samples.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_fileformat_header_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_fileformat_header_001.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_fileformat_header_002.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_alt.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_assembly.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_contig.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_format.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_info.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_pedigree.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_pedigreedb.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_sample.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_ploidy_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_ploidy_001.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_symbolic_duplicates.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT 'R' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT 'A T' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '<INS>BLAH>' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ALT '[1:100[' is not an allele",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM '<1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_001.vcf",
+   "VCF",
+   "Faulty",
+   "",
+   "Differs: VCF 4.3 allows a colon in the name of a contig since 2019."
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM 'chr 1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: CHROM 'chr,1' has a character that names may not have",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_004.vcf",
+   "VCF",
+   "Faulty",
+   "",
+   "Differs: VCF 4.3 allows an asterisk in the name of a contig since 2019."
+  ],
+  [
+   "vcf/4.3/failed/failed_body_contiguous_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_contiguous_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_duplicated_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: the variant C to G was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_duplicated_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 6: the variant TTAT to TTGT was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_duplicated_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_duplicated_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: the variant A to G was there before",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'q10;.' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'PASS;' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER ';PASS' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'my filter' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 'hp23;hp23' has 'hp23' twice",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FILTER 0 is reserved",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: '' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: 'G S' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: GT is not first",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: 'G*S' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: '1GS' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: FORMAT: 'GL' is there twice",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0/|1' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 8: FORMAT: 'G%3AS' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_id_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID 'rs1807 id34498' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_id_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID ';rs180734498' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_id_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID 'rs180734498;' is not a list of names",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_id_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: ID 'rs180734498;rs180734498' has 'rs180734498' twice",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AA has 2 values, which is not Number=1: 1,23",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AC 'AC1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AF is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AF 'AF1' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: AN 'AN1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: BQ 'BQ1' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: CIGAR '123MYCIGAR' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: CIGAR '0.05' is not a CIGAR string",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DB is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: DP 'DP1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: END 'END1' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: H2 is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: H3 is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: MQ0 is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: MQ0 '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: NS is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: NS '1.150' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: SOMATIC is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: VALIDATED is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: 1000G is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: 'RS Q' is not a valid key",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY is a flag and has a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_030.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY has 2 values, which is not Number=1: 1,0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_031.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: MY has 1 value, which is not Number=A: 9",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_033.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: INFO: 'AA' is there twice",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_036.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC is negative",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_integer_overflow.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: INT '2147483648' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_integer_reserved.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: INT '-2147483648' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_integer_underflow.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: INT '-2147483649' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: the last line has no line end",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: the last line has no line end",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: the last line has no line end",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: the last line has no line end",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: the last line has no line end",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_pos_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '.' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_pos_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '123abc' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_pos_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: POS '-1' is not a position",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_qual_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: QUAL 'quality' is not a number from 0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_qual_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: QUAL '-100' is not a number from 0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_ref_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF 'C,A' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_ref_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF 'B' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_ref_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: REF '.' is not the bases A, C, G, T and N",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '1/C' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0/3' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: GT '0.000' is not a genotype",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: more values than FORMAT has keys",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS has 2 values, which is not Number=1: 0.050,0.001",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: AL has 3 values, which is not Number=A: -0.06,-0.90,-5.00",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: AL has 3 values, which is not Number=G: -0.06,-0.90,-5.00",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: DS 'my_string' is not Type=Character",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: sample 1: AL has 3 values, which is not Number=R: -0.06,-0.90,-5.00",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: the sample 'HG00096' is there twice",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_samples_ploidy_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 2 values, which is not Number=G: 1,2",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_samples_ploidy_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 3 values, which is not Number=G: 1,2,3",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_samples_ploidy_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 3 values, which is not Number=G: 1,2,3",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_samples_ploidy_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 4: sample 1: PL has 2 values, which is not Number=G: 1,2",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_unsorted_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 5: INFO: AC has 1 value, which is not Number=A: 249",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_empty.vcf",
+   "VCF",
+   "Faulty",
+   "line 1: the first line is not ##fileformat=VCFv4.0 to VCFv4.5",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_empty_sample.vcf",
+   "VCF",
+   "Faulty",
+   "empty file",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_fileformat_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 1: the first line is not ##fileformat=VCFv4.0 to VCFv4.5",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_fileformat_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 1: the first line is not ##fileformat=VCFv4.0 to VCFv4.5",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_header_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 2: column 2 is 'POSITION', not POS",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_header_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 2: a FORMAT column but no samples",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information that is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: Description has text after its closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: the value has no '>' at its end",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: the value has no '>' at its end",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: a line before the #CHROM line that does not begin with '##'",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: a line before the #CHROM line that does not begin with '##'",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: Description has no closing quote",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'reference' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has no Description in double quotes",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL' has Type before Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'THIS:IS-NOT-VALID' does not begin with DEL, INS, DUP, INV or CNV",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: ID has a space and no quotes: DEL:A B",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT: 'B' is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL:A<B' has an angle bracket in its ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: ALT 'DEL:A>B' has an angle bracket in its ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_assembly_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'assembly' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_assembly_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: assembly is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_contig_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig without an ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_contig_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig: ID has a space and no quotes: 1 A",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_contig_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: contig: 'A' is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_contig_003.vcf",
+   "VCF",
+   "Faulty",
+   "",
+   "Differs: VCF 4.3 allows an asterisk in the name of a contig since 2019."
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: Description has a space and no quotes: Raw read depth",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT: ID is not the first field",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'AD' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'AD' must have Number=R",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'ADF' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'ADF' must have Number=R",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'ADR' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'ADR' must have Number=R",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'DP' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'EC' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'EC' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'FT' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'FT' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GL' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GL' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GP' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GP' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GT' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'GT' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'HQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'HQ' must have Number=2",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'MQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'MQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PL' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PL' must have Number=G",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_030.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PQ' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_031.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_032.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PS' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_033.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: FORMAT 'PS' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' has no valid Type",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: Description has a space and no quotes: Raw read depth",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO: ID is not the first field",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_004.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AA' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_005.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AA' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_006.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AC' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_007.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AC' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_008.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AD' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_009.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AD' must have Number=R",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_010.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'ADF' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_011.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'ADF' must have Number=R",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_012.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'ADR' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_013.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'ADR' must have Number=R",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_014.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AF' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_015.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AF' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_016.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AN' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_017.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'AN' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_018.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'BQ' must have Type=Float",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_019.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'BQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_020.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'CIGAR' must have Type=String",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_021.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'CIGAR' must have Number=A",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_022.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DB' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_023.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DB' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_024.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_025.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'DP' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_026.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'END' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_027.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'END' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_028.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H2' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_029.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H2' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_030.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H3' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_031.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'H3' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_032.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_033.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ0' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_034.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'MQ0' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_035.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'NS' must have Type=Integer",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_036.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'NS' must have Number=1",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_037.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'SOMATIC' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_038.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'SOMATIC' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_039.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'VALIDATED' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_040.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO 'VALIDATED' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_041.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO '1000G' must have Type=Flag",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_042.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: INFO '1000G' must have Number=0",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_meta_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: META 'Assay' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_meta_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: META 'Assay' has no valid Number",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_meta_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: META: Values has a space and no quotes: Raw read depth",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_meta_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: META: ID is not the first field",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigree_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: PEDIGREE: Mother has a space and no quotes: Somebody wrong",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigree_001.vcf",
+   "VCF",
+   "Faulty",
+   "",
+   "Differs: The specification has no rule against a colon in this value."
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigree_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: PEDIGREE: 'thing' is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigree_003.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: PEDIGREE without an ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigreedb_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: meta-information 'pedigreeDB' without a value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigreedb_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: pedigreeDB is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigreedb_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: pedigreeDB is not a URL",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_sample_000.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: SAMPLE without an ID",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_sample_001.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: SAMPLE: ID has a space and no quotes: 1 A",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_sample_002.vcf",
+   "VCF",
+   "Faulty",
+   "line 3: SAMPLE: 'A' is not key=value",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_sample_003.vcf",
+   "VCF",
+   "Faulty",
+   "",
+   "Differs: The specification has no rule against an asterisk in the ID of a sample."
+  ],
+  [
+   "vcf/4.3/passed/complexfile_passed_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_alt.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_chrom.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_filter.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_id.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_info.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_pos.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_qual.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_ref.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_samples.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_fileformat_header_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_fileformat_header_001.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_fileformat_header_002.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_alt.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_assembly.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_contig.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_format.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_info.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_meta.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_pedigree.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_pedigreedb.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_sample.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_ploidy_000.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_ploidy_001.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_symbolic_duplicates.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "vcf/4.5/passed/zero_length_LAA.vcf",
+   "VCF",
+   "Valid",
+   "",
+   "Differs: Its positions are not in order, for which files of the 4.1 to 4.3 sets must be refused."
+  ],
+  [
+   "error_diff_ids.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 9: the text after '+' is not the header of the record",
+   "Pass"
+  ],
+  [
+   "error_double_qual.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 13: a record starts with a line that begins with '@'",
+   "Pass"
+  ],
+  [
+   "error_double_seq.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 13: no line that begins with '+' after the sequence",
+   "Pass"
+  ],
+  [
+   "error_long_qual.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 13: sequence/quality length mismatch (25 vs 26)",
+   "Pass"
+  ],
+  [
+   "error_no_qual.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 1: sequence/quality length mismatch (25 vs 0)",
+   "Pass"
+  ],
+  [
+   "error_qual_del.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 13: the scores hold the character with code 127",
+   "Pass"
+  ],
+  [
+   "error_qual_escape.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: the scores hold the character with code 27",
+   "Pass"
+  ],
+  [
+   "error_qual_null.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 1: the scores hold the character with code 0",
+   "Pass"
+  ],
+  [
+   "error_qual_space.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 13: the scores hold a space",
+   "Pass"
+  ],
+  [
+   "error_qual_tab.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: the scores hold a tab",
+   "Pass"
+  ],
+  [
+   "error_qual_unit_sep.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 9: the scores hold the character with code 31",
+   "Pass"
+  ],
+  [
+   "error_qual_vtab.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 1: the scores hold the character with code 11",
+   "Pass"
+  ],
+  [
+   "error_short_qual.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 9: sequence/quality length mismatch (25 vs 24)",
+   "Pass"
+  ],
+  [
+   "error_spaces.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 1: the sequence holds a space",
+   "Pass"
+  ],
+  [
+   "error_tabs.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 1: the sequence holds a tab",
+   "Pass"
+  ],
+  [
+   "error_trunc_at_plus.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: the file ends in the middle of a record",
+   "Pass"
+  ],
+  [
+   "error_trunc_at_qual.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: sequence/quality length mismatch (25 vs 0)",
+   "Pass"
+  ],
+  [
+   "error_trunc_at_seq.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: the file ends in the middle of a record",
+   "Pass"
+  ],
+  [
+   "error_trunc_in_plus.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: sequence/quality length mismatch (25 vs 0)",
+   "Pass"
+  ],
+  [
+   "error_trunc_in_qual.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: sequence/quality length mismatch (25 vs 24)",
+   "Pass"
+  ],
+  [
+   "error_trunc_in_seq.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: the file ends in the middle of a record",
+   "Pass"
+  ],
+  [
+   "error_trunc_in_title.fastq",
+   "FASTQ",
+   "Faulty",
+   "line 17: the file ends in the middle of a record",
+   "Pass"
+  ],
+  [
+   "example.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "example_dos.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "illumina_faked.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "illumina_full_range_as_illumina.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "illumina_full_range_as_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "illumina_full_range_as_solexa.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "illumina_full_range_original_illumina.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "longreads_as_illumina.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "longreads_as_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "longreads_as_solexa.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "longreads_original_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "misc_dna_as_illumina.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "misc_dna_as_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "misc_dna_as_solexa.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "misc_dna_original_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "misc_rna_as_illumina.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "misc_rna_as_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "misc_rna_as_solexa.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "misc_rna_original_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sanger_93.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sanger_faked.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sanger_full_range_as_illumina.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sanger_full_range_as_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sanger_full_range_as_solexa.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "sanger_full_range_original_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "solexa_example.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "solexa_faked.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "solexa_full_range_as_illumina.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "solexa_full_range_as_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "solexa_full_range_as_solexa.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "solexa_full_range_original_solexa.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "tricky.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "wrapping_as_illumina.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "wrapping_as_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "wrapping_as_solexa.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "wrapping_original_sanger.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ],
+  [
+   "zero_length.fastq",
+   "FASTQ",
+   "Valid",
+   "",
+   "Pass"
+  ]
+ ]
+}

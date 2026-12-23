@@ -198,6 +198,24 @@ class Intervals(unittest.TestCase):
             self.assertFalse(judge([]))
 
 
+    def test_more_options_only_when_asked(self):
+        tried = {"intersect -a a.bed -b b.bed -c -s": "overlaps-count", "intersect -a a.bed -b b.bed -f 0.2 -r -wa -wb": "overlaps-wab",
+                 "subtract -a a.bed -b b.bed -S": "strands-subtract", "merge -i a.bed -s -d 200": "strands-merge", "closest -a a.bed -b b.bed -s": "strands-closest"}
+        for line, op in tried.items():
+            command = line.split()[0]
+            self.assertIsNone(intervals.translate(command, f"$BT {line} > obs")[0], line)
+            self.assertEqual(intervals.translate(command, f"$BT {line} > obs", True)[0][0], op, line)
+        for line in ("subtract -a a.bed -b b.bed -f 0.5", "merge -i a.bed -c 1 -o count", "closest -a a.bed -b b.bed -D ref", "closest -a a.bed -b b.bed", "intersect -a a.bed -b b.bed -split -wo"):
+            self.assertIsNone(intervals.translate(line.split()[0], f"$BT {line} > obs", True)[0], line)
+        self.assertEqual(intervals.translate("merge", "$BT merge -i a.bed -d 5 > obs"), intervals.translate("merge", "$BT merge -i a.bed -d 5 > obs", True))
+
+    def test_nothing_near_is_written_as_bedtools_does(self):
+        r = {"chrom": "c", "start": 1, "end": 2, "b_chrom": None, "b_start": None, "b_end": None}
+        want = [["c", "1", "2", ".", "-1", "-1"]]
+        self.assertEqual(intervals.table("strands-closest", [r], want), want)
+        self.assertEqual(intervals.table("overlaps-wao", [{**r, "overlap_length": 0}], [want[0] + ["0"]]), [want[0] + ["0"]])
+
+
 class Numbers(unittest.TestCase):
     def test_score(self):
         self.assertEqual(nist.score("q", [1.0, 2.0], [1.0, 2.0], 9)["status"], "pass")

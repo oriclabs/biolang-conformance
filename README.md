@@ -19,7 +19,7 @@ BioLang, and neither has anyone else.
 | `formats/sdks.py` | Reads the same files with every published package and in a browser, with the programs in `formats/sdks` |
 | `formats/test_harness.py` | Tests of the tests: damages results in every way it knows, and requires each one to fail |
 | `results/<version>` | The results of each release |
-| `site` | Builds conformance.biolang.dev from the results: `node site/build.mjs` |
+| `site` | Builds conformance.biolang.dev from the results: `node site/build.mjs`. Results marked as a draft in their `summary.json` are left out, unless it is run with `--drafts` |
 | `site/run-test.mjs` | Presses every Run button of the built site and compares what is printed with the results |
 
 ## Results
@@ -27,6 +27,8 @@ BioLang, and neither has anyone else.
 | Release | NIST | Everything else |
 |---|---|---|
 | 1.9.2 | [58 of 58 datasets](results/1.9.2) | [Python, R and the SDKs](results/1.9.2) |
+
+Draft, not released: [1.10](results/1.10.0).
 
 ## Run it yourself
 
@@ -44,6 +46,8 @@ ours is worth [reporting](https://github.com/oriclabs/biolang/issues).
 Run the workflows *NIST datasets*, *NIST datasets and files in every language* and the one for file formats with its version, put the files they make in `results/<version>`. Each other
 suite is a file in `suites/` there, and `summary.json` lists what is not tested yet. The site gets a new
 overview and keeps the old ones. For its Run buttons, add the npm package's hash to `site/packages.json`.
+A version that is not released has a `draft` in `summary.json`, which names the engine commit and the version the
+build prints. Remove it when the results are those of the release.
 
 ## Licence
 

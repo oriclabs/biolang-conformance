@@ -3,13 +3,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { build } from "./build.mjs";
+import { build, changes } from "./build.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const pages = build();
+const pages = build(), drafts = build({ drafts: true });
+const results = (file) => JSON.parse(readFileSync(join(here, "../results", file), "utf8"));
 
 test("every link inside the site leads somewhere", () => {
-  for (const [path, text] of pages) {
+  for (const pages of [build(), drafts]) for (const [path, text] of pages) {
     if (!path.endsWith(".html")) continue;
     for (const [, to] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^https:/.test(to)) continue;
@@ -108,4 +109,57 @@ test("the totals of a suite are those of its cases, and every failure is explain
     assert.equal(s.rows.filter((r) => r.some((c) => /^Fail/.test(c))).length, s.failures.length, id);
     for (const row of s.rows) assert.equal(row.length, s.columns.length, `${id} ${JSON.stringify(row[0])}`);
   }
+});
+
+const DRAFT = "1.10.0";
+
+test("a draft is not in the site that is published", () => {
+  assert.ok(results(`${DRAFT}/summary.json`).draft);
+  for (const [path, text] of pages) {
+    assert.ok(!path.startsWith(DRAFT), path);
+    if (path.endsWith(".html")) assert.ok(!/BioLang 1\.10|\/1\.10|[Dd]raft:|noindex/.test(text), path);
+  }
+  const workflow = readFileSync(join(here, "../.github/workflows/site.yml"), "utf8");
+  assert.ok(!workflow.includes("--drafts"));
+});
+
+test("built with drafts, every page of one says so, and the front page stays the release", () => {
+  const own = [...drafts].filter(([path]) => path.startsWith(`${DRAFT}/`) && path.endsWith(".html"));
+  assert.ok(own.length > 60);
+  for (const [path, text] of own) {
+    assert.ok(text.includes("<strong>Draft: BioLang 1.10 is not released.</strong>"), path);
+    assert.ok(text.includes('<meta name="robots" content="noindex">') && !text.includes('rel="canonical"'), path);
+    assert.ok(text.includes("<title>Draft: ") && !text.includes('class="run"') && !text.includes("The released program"), path);
+  }
+  assert.match(drafts.get("index.html"), /<h1>Conformance of BioLang 1\.9\.2<\/h1>/);
+  assert.ok(!drafts.get("index.html").includes("noindex"));
+});
+
+test("a draft counts what its rows say and names what was not measured", () => {
+  const readme = readFileSync(join(here, `../results/${DRAFT}/README.md`), "utf8");
+  for (const id of ["alignment-files", "variant-files", "sequence-files", "validate", "intervals", "genome"]) {
+    const s = results(`${DRAFT}/suites/${id}.json`), last = s.rows.map((r) => r.at(-1));
+    const pass = last.filter((c) => c === "Pass").length, not = last.filter((c) => /^(Fail|Differs)/.test(c)).length;
+    assert.ok(s.agree.startsWith(`${pass} of ${pass + not} `), id);
+    assert.ok(readme.includes(s.agree), id);
+    for (const row of s.rows) assert.equal(row.length, s.columns.length, id);
+  }
+  const front = drafts.get(`${DRAFT}/index.html`);
+  for (const title of ["Rosalind problems", "The same files through every SDK and the browser", "NIST datasets in every language"]) {
+    assert.ok(front.includes(`<th scope="row">${title}</th>`), title);
+  }
+});
+
+test("the interval tests added for a draft also pass with the release, as its page says", () => {
+  const lines = (file) => readFileSync(join(here, "../results", file), "utf8").trim().split(/\r?\n/);
+  const passes = (file) => lines(file).filter((l) => l.endsWith("pass,a function and a few lines"));
+  assert.deepEqual(passes(`${DRAFT}/intervals-1.9.2-same-tests-windows-x86_64.csv`), passes(`${DRAFT}/intervals-windows-x86_64.csv`));
+  assert.ok(drafts.get(`${DRAFT}/changes/index.html`).includes(`The ${passes(`${DRAFT}/intervals-windows-x86_64.csv`).length} tests that were not run`));
+});
+
+test("what changed is counted from both results", () => {
+  const suite = (id, a, b) => { const s = (rows) => ({ id, area: "File formats", rows }); return [{ version: "2", suites: [s(b)] }, { version: "1", suites: [s(a)] }]; };
+  const [x] = changes(...suite("f", [["a", "Fail: x"], ["b", "Pass"], ["c", "Not run"], ["d", "Pass"], ["e", "Refused"]], [["a", "Pass"], ["b", "Fail: y"], ["c", "Pass"], ["d", "Pass"], ["e", "Read without an error"]]));
+  assert.deepEqual([x.fixed, x.worse, x.added, x.changed.length], [1, 2, 1, 4]);
+  assert.throws(() => changes(...suite("f", [["a", "Pass"]], [["b", "Pass"]])));
 });

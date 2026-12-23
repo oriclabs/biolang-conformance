@@ -19,7 +19,49 @@ fn sides(a, n, side, sizes) {
   }
   table(flank(a |> to_records(), n, side))
 }
-fn run_one(op, a, b, n, sizes) {
+# Overlaps of a and b that meet the options: strand (same or other), and the
+# least share of a's and b's interval that must be covered, both or either.
+fn overlaps(a, b, o) {
+  bed_intersect(a, b, {keep_b: true}) |> to_records() |> filter(|r| {
+    let of_a = r.overlap_length >= o.a * (r.end - r.start)
+    let of_b = r.overlap_length >= o.b * (r.b_end - r.b_start)
+    let enough = if o.either { of_a || of_b } else { of_a && of_b }
+    let strands = o.strand == "" || (o.strand == "same") == (r.strand == r.b_strand)
+    enough && strands
+  })
+}
+fn on(t, strand) { t |> filter(|r| r.strand == strand) }
+# An operation for the + and the - strand apart: with b's intervals of the same
+# strand, or of the other.
+fn by_strand(f, a, b, o) {
+  ["+", "-"] |> flat_map(|s| {
+    let theirs = if o.strand == "same" { s } else { if s == "+" { "-" } else { "+" } }
+    to_records(f(on(a, s), on(b, theirs)))
+  })
+}
+fn run_short(op, a, b, n, o) {
+  if op == "strands-subtract" { return by_strand(bed_subtract, a, b, o) }
+  if op == "strands-closest" { return by_strand(bed_closest, a, b, o) }
+  if op == "strands-merge" {
+    let wanted = if o.strand == "same" { ["+", "-"] } else { [o.strand] }
+    return wanted |> flat_map(|s| to_records(bed_merge(on(a, s), n)))
+  }
+  let rows = a |> row_number()
+  let found = overlaps(rows, b, o)
+  if op == "overlaps-clip" || op == "overlaps-wab" || op == "overlaps-wo" { return found }
+  let hits = found |> map(|r| r.row_number)
+  let count = |row| hits |> filter(|h| h == row) |> len()
+  let counted = rows |> to_records() |> map(|r| {...r, n: count(r.row_number)})
+  if op == "overlaps-count" { return counted }
+  if op == "overlaps-once" { return counted |> filter(|r| r.n > 0) }
+  let without = counted |> filter(|r| r.n == 0)
+  if op == "overlaps-none" { return without }
+  # -wao: a's intervals without an overlap too, with nothing for b.
+  let empty = colnames(b) |> reduce(|r, c| merge(r, json_parse("{\"b_" + c + "\": null}")), {})
+  found + (without |> map(|r| {...r, ...empty, overlap_length: 0}))
+}
+fn run_one(op, a, b, n, sizes, options) {
+  if options != "-" { return run_short(op, a, b, n, json_parse(options)) }
   if op == "intersect" { return bed_intersect(a, b) }
   if op == "intersect-wa" { return bed_intersect(a, b) }
   if op == "intersect-wab" || op == "intersect-wo" { return bed_intersect(a, b, {keep_b: true}) }
@@ -35,8 +77,9 @@ fn run_one(op, a, b, n, sizes) {
   if op == "flank-3" { return sides(a, n, "3'", sizes) }
   error("no such operation " + op)
 }
+fn as_records(x) { if typeof(x) == "List" { x } else { to_records(x) } }
 for line in read_lines("jobs.txt") {
   let p = split(line, "\t")
-  let out = try { json_stringify({rows: run_one(p[0], load(p[1]), load(p[2]), int(p[3]), p[5]) |> to_records()}) } catch e { json_stringify({error: str(e)}) }
+  let out = try { json_stringify({rows: run_one(p[0], load(p[1]), load(p[2]), int(p[3]), p[5], p[6]) |> as_records()}) } catch e { json_stringify({error: str(e)}) }
   write_text(p[4], out)
 }
