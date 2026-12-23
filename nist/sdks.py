@@ -43,6 +43,7 @@ def sh(*command, cwd=None):
 
 def message(text):
     """The line of an error that says what went wrong."""
+    text = re.sub(r"(?m)^\d{4}/\d\d/\d\d \d\d:\d\d:\d\d ", "", text)  # the time Go adds
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     return next((l for l in lines if "nls():" in l or re.match(r"\w*Error: ", l)), lines[-1] if lines else "")[:600]
 
@@ -148,12 +149,14 @@ def main():
     ask.add_argument("--only", default=",".join(LANGS))
     ask.add_argument("--work", default="nist-work")
     ask.add_argument("--out", default="nist-sdks")
+    ask.add_argument("--compare", help="recorded results: succeeds when these are the same")
     options = ask.parse_args()
     work = Path(options.work).resolve()
     shutil.copytree(HERE / "code", work / "code", dirs_exist_ok=True)
     datasets = [(suite, kind, check, name) for suite, kind, check, names in nist.SUITES for name in names]
     names = [d[3] for d in datasets]
     env = {**os.environ, "BIOLANG_NO_UPDATE_CHECK": "1"}
+    recorded = json.loads(Path(options.compare).read_text(encoding="utf-8")) if options.compare else None
     report, printed, bad = {}, {}, 0
     for lang in options.only.split(","):
         began = time.time()
@@ -187,6 +190,14 @@ def main():
     with open(options.out + ".json", "w", encoding="utf-8", newline="\n") as f:
         json.dump({"biolang": options.version, "system": system, "languages": report, "printed": printed}, f, indent=1)
         f.write("\n")
+    if recorded:  # the last digits depend on the machine's mathematical functions
+        different = [f"{NAMES[lang]}, {n}, {c['quantity']}: {c['got']} ({c['status']}), recorded {r['got']} ({r['status']})"
+                     for lang, results in report.items() for n, checks in results.items()
+                     for c, r in zip(checks, recorded["languages"][lang][n], strict=True)
+                     if c["status"] != r["status"] or c["quantity"] != r["quantity"]
+                     or (c["got"] is not None and r["required"] is not None and nist.digits(c["got"], r["got"], 15) < min(6, r["required"]))]
+        print("\n".join(different) or "As recorded: the same passes and failures, and the same values to 6 digits or the pass mark.")
+        return bool(different)
     return bad > 0
 
 

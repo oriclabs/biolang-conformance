@@ -76,11 +76,12 @@ jobs:
         run: |
           python -X utf8 nist/programs.py
           git diff --exit-code -- nist/code
-      - name: Run the programs
-        run: python -X utf8 nist/sdks.py --version "$VERSION" --out "nist-sdks-$NAME" || true
+      - name: Run the programs and compare with the recorded results
+        run: |
+          recorded="results/$VERSION/nist-sdks-$NAME.json"
+          python -X utf8 nist/sdks.py --version "$VERSION" --out "nist-sdks-$NAME" $([ -f "$recorded" ] && echo "--compare $recorded")
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: nist-sdks-${{ matrix.name }}
           path: nist-sdks-${{ matrix.name }}.json
-      - name: Compare with the recorded results
-        run: diff --strip-trailing-cr "results/$VERSION/nist-sdks-$NAME.json" "nist-sdks-$NAME.json"
