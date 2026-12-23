@@ -205,17 +205,10 @@ def linear(runner, name):
     rows = [r for r in map(numbers, lines[60:]) if len(r) >= 2]
     y, xs = [r[0] for r in rows], [r[1:] for r in rows]
     need = LINEAR[name]
-    if name.startswith("NoInt"):
-        # lm() always fits an intercept, so the line through the origin is
-        # worked out in BioLang.
-        code = f"""let x = {bl_list(r[0] for r in xs)}
-let y = {bl_list(y)}
-let n = len(x)
-let sxx = x |> map(|v| v * v) |> sum()
-let b = (range(0, n) |> map(|i| x[i] * y[i]) |> sum()) / sxx
-let rss = range(0, n) |> map(|i| (y[i] - b * x[i]) ** 2) |> sum()
-let total = y |> map(|v| v * v) |> sum()
-println(json_stringify([[b], [sqrt((rss / (n - 1)) / sxx)], 1.0 - rss / total, nil]))
+    if name.startswith("NoInt"):  # a line through the origin
+        code = f"""let d = table({{y: {bl_list(y)}, x: {bl_list(r[0] for r in xs)}}})
+let fit = lm("y ~ x - 1", d)
+println(json_stringify([fit.coefficients, fit.std_errors, fit.r_squared, nil]))
 """
     elif name == "Norris":
         code = f"""let fit = lm({bl_list(r[0] for r in xs)}, {bl_list(y)})

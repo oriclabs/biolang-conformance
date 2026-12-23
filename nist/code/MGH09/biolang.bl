@@ -1,0 +1,11 @@
+# NIST's MGH09: nonlinear regression. MGH09.csv has NIST's numbers.
+let data = read_csv("MGH09.csv")
+let x = data.x
+let model = |x, b| b[0] * (x**2 + x*b[1]) / (x**2 + x*b[2] + b[3])
+
+for start in [[0.25, 0.39, 0.415, 0.39], [25.0, 39.0, 41.5, 39.0]] {
+  let fit = nls(x, data.y, model, start)
+  println(f"parameters {fit.params}")
+  println(f"standard errors {fit.std_errors}")
+  println(f"residual sum of squares {fit.rss}")
+}

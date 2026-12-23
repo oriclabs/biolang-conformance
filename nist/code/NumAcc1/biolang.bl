@@ -1,0 +1,10 @@
+# NIST's NumAcc1: summary statistics. NumAcc1.csv has NIST's numbers.
+let data = read_csv("NumAcc1.csv")
+let y = data.y
+let m = mean(y)
+let d = y |> map(|v| v - m)
+let products = range(1, len(d)) |> map(|i| d[i] * d[i - 1])
+
+println(f"mean {m}")
+println(f"standard deviation {stdev(y)}")
+println(f"autocorrelation {sum(products) / sum(d |> map(|v| v * v))}")

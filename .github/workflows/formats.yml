@@ -1,0 +1,69 @@
+name: File formats and genome
+
+# Reads the official test files of each format, runs bedtools' own tests and
+# counts the variants of a known human genome with a released BioLang program.
+# Fails when a result differs from the recorded one in results/.
+on:
+  push:
+    branches: [main]
+    paths: ['formats/**', '.github/workflows/formats.yml']
+  pull_request:
+    paths: ['formats/**', 'results/**', '.github/workflows/formats.yml']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: BioLang version
+        default: 1.9.2
+
+permissions:
+  contents: read
+
+jobs:
+  formats:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, file: biolang-linux-x86_64.tar.gz, name: linux-x86_64}
+          - {os: windows-latest, file: biolang-windows-x86_64.zip, name: windows-x86_64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ inputs.version || '1.9.2' }}
+      FILE: ${{ matrix.file }}
+      NAME: ${{ matrix.name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: official-files-${{ hashFiles('formats/*.py') }}
+          restore-keys: official-files-
+          enableCrossOsArchive: true
+      - name: Get the released program
+        run: |
+          mkdir program && cd program
+          gh release download "v$VERSION" -R oriclabs/biolang -p "$FILE" -p checksums.sha256
+          tr -d '\r' < checksums.sha256 | grep -E "[ *]$FILE\$" | sha256sum -c -
+          case "$FILE" in *.zip) 7z x "$FILE" > /dev/null ;; *) tar xzf "$FILE" ;; esac
+          pip install -q biopython==1.87
+      - name: Run
+        run: |
+          bl=$(find "$PWD/program" -type f \( -name bl -o -name bl.exe \) | head -1)
+          mkdir out
+          for x in formats intervals genome; do python -X utf8 formats/$x.py --bl "$bl" --out "out/$x-$NAME" --cache cache; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formats-${{ matrix.name }}
+          path: out
+      - name: Compare with the recorded results
+        run: |
+          for x in formats intervals genome; do diff --strip-trailing-cr "results/$VERSION/$x-$NAME.csv" "out/$x-$NAME.csv"; done

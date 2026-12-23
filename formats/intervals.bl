@@ -1,0 +1,28 @@
+# Runs each interval operation listed in jobs.txt (operation, file a, file b,
+# number, output) and saves the resulting table as JSON.
+fn load(path) {
+  if path == "-" { return nil }
+  if ends_with(path, ".gff") { return read_gff(path) |> rename("seqid", "chrom") |> mutate("start", |r| r.start - 1) }
+  read_bed(path)
+}
+fn run_one(op, a, b, n) {
+  if op == "intersect" { return bed_intersect(a, b) }
+  if op == "intersect-wa" { return bed_intersect(a, b) }
+  if op == "intersect-wab" || op == "intersect-wo" { return bed_intersect(a, b, {keep_b: true}) }
+  if op == "intersect-v" || op == "subtract-A" { return subtract(a, b) }
+  if op == "subtract" { return bed_subtract(a, b) }
+  if op == "merge" { return bed_merge(a, n) }
+  if op == "closest-d" { return bed_closest(a, b) }
+  if op == "genomecov-bg" { return coverage(interval_tree(a)) }
+  if op == "flank" { return table(flank(a |> to_records(), n, "both")) }
+  if op == "flank-left" { return table(flank(a |> to_records(), n, "left")) }
+  if op == "flank-right" { return table(flank(a |> to_records(), n, "right")) }
+  if op == "flank-5" { return table(flank(a |> to_records(), n, "5'")) }
+  if op == "flank-3" { return table(flank(a |> to_records(), n, "3'")) }
+  error("no such operation " + op)
+}
+for line in read_lines("jobs.txt") {
+  let p = split(line, "\t")
+  let out = try { json_stringify({rows: run_one(p[0], load(p[1]), load(p[2]), int(p[3])) |> to_records()}) } catch e { json_stringify({error: str(e)}) }
+  write_text(p[4], out)
+}

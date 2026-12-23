@@ -26,9 +26,12 @@ const head = (names) => `<thead><tr>${names.map(([name, kind]) => `<th scope="co
 const HOW = {
   "Summary statistics": "<code>mean</code> and <code>stdev</code>. The lag-1 autocorrelation is worked out in BioLang code.",
   "One-way ANOVA": "<code>anova</code>. SmLs07 to SmLs09 have 13 leading digits in common, so the subtraction leaves only three or four for any program that uses ordinary double precision.",
-  "Linear regression": "<code>lm</code>. It always fits an intercept, so the two lines through the origin, NoInt1 and NoInt2, are worked out in BioLang code.",
+  "Linear regression": "<code>lm</code>. NoInt1 and NoInt2 are lines through the origin: <code>y ~ x - 1</code>.",
   "Nonlinear regression": "<code>nls</code>, from both of NIST's starting points. NIST gives 11 digits here, so 11 is the most a score can be.",
 };
+
+// The languages of nist/code/, their names and the name of each one's program.
+const LANGUAGES = { biolang: ["BioLang", "biolang.bl"], python: ["Python", "python.py"], r: ["R", "r.R"], javascript: ["JavaScript", "javascript.mjs"], dotnet: [".NET", "dotnet.cs"], go: ["Go", "go.go"], dart: ["Dart", "dart.dart"], c: ["C", "c.c"] };
 
 function shell(title, description, path, body) {
   return `<!doctype html>
@@ -69,9 +72,34 @@ function release(version) {
     links: [...runs.flatMap((x) => [[`nist-${x.id}.csv`, `${x.name} CSV`], [`nist-${x.id}.json`, `${x.name} JSON`]]), ["https://github.com/oriclabs/biolang-conformance/tree/main/nist", "Data and script"]],
     failures: runs.flatMap((x) => x.report.datasets.filter((d) => d.status !== "pass").map((d) => `${d.dataset} on ${x.name}.`)),
   };
-  const suites = [nist, ...readdirSync(join(folder, "suites")).sort().map((f) => read(join(folder, "suites", f)))];
+  const programs = nistPrograms(version, folder);
+  const suites = [nist, ...(programs ? [programs.suite] : []), ...readdirSync(join(folder, "suites")).sort().map((f) => read(join(folder, "suites", f)))];
   for (const x of suites) if (!AREAS.includes(x.area)) throw new Error(`${x.id}: no area ${x.area}`);
-  return { version, folder, runs, datasets, suites, summary: read(join(folder, "summary.json")) };
+  return { version, folder, runs, datasets, programs, suites, summary: read(join(folder, "summary.json")) };
+}
+
+/** The programs of nist/code/ in every language: their scores, and a suite of them. */
+function nistPrograms(version, folder) {
+  const runs = Object.entries(PLATFORMS).map(([id, name]) => ({ id, name, file: join(folder, `nist-sdks-${id}.json`) }))
+    .filter((r) => existsSync(r.file)).map((r) => ({ ...r, report: read(r.file) }));
+  if (!runs.length) return null;
+  const failed = (lang, name) => runs.map((x) => x.report.languages[lang][name].find((c) => c.status === "fail")).find(Boolean);
+  const names = Object.keys(runs[0].report.languages.biolang);
+  const rows = names.map((name) => [{ href: `/${version}/nist/${name.toLowerCase()}/#programs`, text: name },
+    ...Object.keys(LANGUAGES).map((lang) => { const f = failed(lang, name); return f ? "Fail" : "Pass"; })]);
+  const cells = rows.flatMap((row) => row.slice(1));
+  // What the values of a language have in common with BioLang's own, on every system.
+  const values = (x, lang) => JSON.stringify(Object.values(x.report.languages[lang]).map((checks) => checks.map((c) => c.got)));
+  const equal = Object.keys(LANGUAGES).filter((lang) => lang !== "biolang" && runs.every((x) => values(x, lang) === values(x, "biolang")));
+  return { runs, suite: {
+    id: "nist-sdks", area: "SDKs", title: "NIST datasets in every language", with: "NIST's certified values",
+    agree: `${cells.filter((c) => c === "Pass").length} of ${cells.length} programs`,
+    about: `One short program for each of the 58 datasets in each language, with the same pass marks as the <a href="/${version}/nist/">NIST datasets</a>. Open a dataset for its programs, what they printed and their scores.${equal.length ? ` ${list(equal.map((l) => LANGUAGES[l][0]))} print exactly the values BioLang does.` : ""}`,
+    how: `The published packages of ${version}, on ${list(runs.map((x) => x.name))}.`,
+    links: [...runs.map((x) => [`nist-sdks-${x.id}.json`, `${x.name} JSON`]), [`${GITHUB}/tree/main/nist/code`, "Programs and data"], [`${GITHUB}/blob/main/nist/sdks.py`, "<code>sdks.py</code>"]],
+    failures: read(join(folder, "summary.json")).nist_sdk_failures || [],
+    columns: ["Dataset", ...Object.values(LANGUAGES).map(([name]) => name)], rows,
+  } };
 }
 
 const anchor = (d) => d.dataset.toLowerCase();
@@ -135,23 +163,58 @@ function nistPage(r, all, s) {
 <p class="dim">${HOW[suite]}</p>
 <div class="scroll" tabindex="0" role="region" aria-label="${suite}"><table class="results">
 ${head([["Dataset"], ["Observations", "number"], ["Lowest score", "number"], ["Pass mark", "number"], ["Where"], ["Result"]])}<tbody>
-${datasets.filter((d) => d.suite === suite).map((d) => `<tr><th scope="row"><a href="#${anchor(d)}">${d.dataset}</a></th><td class="number dim">${d.observations.toLocaleString("en-US")}</td><td class="number">${d.lowest.digits.toFixed(1)}</td><td class="number dim">${d.lowest.required}</td><td class="dim">${html(d.lowest.quantity)}, ${d.lowest.platform}</td><td${d.status === "Pass" ? "" : ' class="fail"'}>${d.status}${d.refused ? `, <a href="#refused">far start refused</a>` : ""}</td></tr>`).join("\n")}
+${datasets.filter((d) => d.suite === suite).map((d) => `<tr id="${anchor(d)}"><th scope="row"><a href="/${version}/nist/${anchor(d)}/">${d.dataset}</a></th><td class="number dim">${d.observations.toLocaleString("en-US")}</td><td class="number">${d.lowest.digits.toFixed(1)}</td><td class="number dim">${d.lowest.required}</td><td class="dim">${html(d.lowest.quantity)}, ${d.lowest.platform}</td><td${d.status === "Pass" ? "" : ' class="fail"'}>${d.status}${d.refused ? `, <a href="#refused">far start refused</a>` : ""}</td></tr>`).join("\n")}
 </tbody></table></div>`;
-  const section = (d) => `<section><h3 id="${anchor(d)}">${d.dataset}</h3>
-<p class="dim">${d.suite}, ${d.observations.toLocaleString("en-US")} observations. <a href="${GITHUB}/blob/main/nist/data/${d.file}">NIST's file</a></p>
-<div class="scroll" tabindex="0" role="region" aria-label="${d.dataset}"><table class="results">
-${head([["Quantity"], ["Values", "number"], ["Pass mark", "number"], ...runs.map((x) => [`Score, ${x.name}`, "number"]), ["Certified", "number"], [`BioLang, ${runs[0].name}`, "number"]])}<tbody>
-${d.checks.map((c, i) => `<tr><th scope="row">${html(c.quantity)}</th><td class="number dim">${c.values || ""}</td><td class="number dim">${value(c.required)}</td>${d.all.map((x) => `<td class="number">${x.checks[i].digits === null ? x.checks[i].status : x.checks[i].digits.toFixed(2)}</td>`).join("")}<td class="number dim">${value(c.certified)}</td><td class="number">${value(c.got)}</td></tr>`).join("\n")}
-</tbody></table></div></section>`;
   return shell(`${s.title}, BioLang ${version}`, `The 58 NIST Statistical Reference Datasets: each certified value, what BioLang ${version} gives, and the digits that agree.`, `/${version}/nist/`, `${opening(r, all, s)}
 <h2 id="datasets">The lowest score of each dataset</h2>
-<p>A score is the number of digits that agree with the certified value, at most 15. Pass marks were set in the release's tests, before these runs. The systems differ in the last digits, because their mathematical functions do.</p>
+<p>Open a dataset for its values and the program in each of eight languages. A score is the number of digits that agree with the certified value, at most 15. Pass marks were set in the release's tests, before these runs. The systems differ in the last digits, because their mathematical functions do.</p>
 ${[...new Set(datasets.map((d) => d.suite))].map(table).join("\n")}
 <h3 id="refused">The two refused fits</h3>
-<p>NIST gives a far and a near starting point for each nonlinear dataset. From the far one, BoxBOD leads to a flat region and MGH10 finds no minimum in 1,000 steps. <code>nls</code> stops with an error that says so and returns no fit. It solves both from the near one.</p>
-<h2 id="scores">Every score</h2>
-<p>One row for each quantity. Where a quantity has several values, such as the coefficients of a model, the row shows the one that agrees least.</p>
-${datasets.map(section).join("\n")}`);
+<p>NIST gives a far and a near starting point for each nonlinear dataset. From the far one, BoxBOD leads to a flat region and MGH10 finds no minimum in 1,000 steps. <code>nls</code> stops with an error that says so and returns no fit. It solves both from the near one.</p>`);
+}
+
+/** A NIST dataset: what NIST certifies, what BioLang gives, and the programs. */
+function datasetPage(r, d) {
+  const { version, runs, programs } = r;
+  const value = (v) => (v === null ? "" : html(v));
+  const at = `/${version}/nist/${anchor(d)}/`;
+  const source = (file) => readFileSync(join(root, "nist/code", d.dataset, file), "utf8").replace(/\r\n/g, "\n");
+  let more = "";
+  if (programs) {
+    const of = (x, lang) => x.report.languages[lang][d.dataset];
+    // The digits of a language, on the system that has fewer.
+    const cell = (lang, quantity) => {
+      const found = programs.runs.map((x) => of(x, lang).find((c) => c.quantity === quantity));
+      if (found.some((c) => !c || c.status === "fail")) return `<td class="fail">Fail</td>`;
+      if (found[0].status === "refused") return `<td class="dim">Refused</td>`;
+      if (found[0].digits === null) return "<td>Pass</td>";
+      return `<td class="number">${Math.min(...found.map((c) => c.digits)).toFixed(2)}</td>`;
+    };
+    const both = programs.runs.length > 1 ? ` Where ${list(programs.runs.map((x) => x.name))} differ, it is the lower number.` : "";
+    const shown = programs.runs[0];
+    more = `<h2 id="languages">Scores in every language</h2>
+<p>The digits that agree with the certified value.${both}</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Scores in every language"><table class="results">
+${head([["Quantity"], ["Pass mark", "number"], ...Object.entries(LANGUAGES).map(([lang, [name]]) => [`<a href="#${lang}">${name}</a>`, "number"])])}<tbody>
+${d.checks.map((c) => `<tr><th scope="row">${html(c.quantity)}</th><td class="number dim">${value(c.required)}</td>${Object.keys(LANGUAGES).map((lang) => cell(lang, c.quantity)).join("")}</tr>`).join("\n")}
+</tbody></table></div>
+<h2 id="programs">The programs</h2>
+<p>These are the files that ran, unchanged, beside <a href="${GITHUB}/blob/main/nist/code/${d.dataset}/${d.dataset}.csv">${d.dataset}.csv</a>. <a href="https://biolang.dev/docs/getting-started/index.html">Install BioLang ${version}</a> or its package for your language, or run them all with <a href="${GITHUB}/blob/main/nist/sdks.py"><code>sdks.py</code></a>. The output is from ${shown.name}.</p>
+${Object.entries(LANGUAGES).map(([lang, [name, file]]) => `<details class="program" id="${lang}"${lang === "biolang" ? " open" : ""}><summary>${name}</summary>
+<pre tabindex="0"><code>${html(source(file).trimEnd())}</code></pre>
+<p class="dim">It prints</p>
+<pre tabindex="0"><code>${html(shown.report.printed[lang][d.dataset])}</code></pre></details>`).join("\n")}`;
+  }
+  return shell(`${d.dataset}, NIST datasets, BioLang ${version}`, `NIST's ${d.dataset}: the certified values, what BioLang ${version} gives, and the program in every language.`, at, `<p><a href="/${version}/nist/">NIST datasets, BioLang ${version}</a></p>
+<h1>${d.dataset}</h1>
+<p>${d.suite}, ${d.observations.toLocaleString("en-US")} observations. <a href="${GITHUB}/blob/main/nist/data/${d.file}">NIST's file</a></p>
+<h2 id="values">Certified values and BioLang's</h2>
+<p>Where a quantity has several values, such as the coefficients of a model, the row shows the one that agrees least.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Certified values and BioLang's"><table class="results">
+${head([["Quantity"], ["Values", "number"], ["Certified", "number"], [`BioLang, ${runs[0].name}`, "number"]])}<tbody>
+${d.checks.map((c) => c.status === "refused" ? `<tr><th scope="row">${html(c.quantity)}</th><td colspan="3" class="dim">Refused: ${html(c.note)}</td></tr>` : `<tr><th scope="row">${html(c.quantity)}</th><td class="number dim">${c.values || ""}</td><td class="number dim">${value(c.certified)}</td><td class="number">${value(c.got)}</td></tr>`).join("\n")}
+</tbody></table></div>
+${more}`);
 }
 
 /** Every file of the site: its path and its text, or the file to copy. */
@@ -164,6 +227,7 @@ export function build() {
     if (newest) pages.set("index.html", reportPage(r, all, "/"));
     pages.set(`${r.version}/index.html`, reportPage(r, all, newest ? "/" : `/${r.version}/`));
     for (const s of r.suites) pages.set(`${r.version}/${s.id}/index.html`, s.rows ? suitePage(r, all, s) : nistPage(r, all, s));
+    for (const d of r.datasets) pages.set(`${r.version}/nist/${anchor(d)}/index.html`, datasetPage(r, d));
     for (const f of readdirSync(r.folder)) if (/\.(csv|txt)$|^nist-.*\.json$/.test(f)) pages.set(`${r.version}/${f}`, readFileSync(join(r.folder, f), "utf8").replace(/\r\n/g, "\n"));
   }
   pages.set("nist.py", readFileSync(join(root, "nist/nist.py"), "utf8").replace(/\r\n/g, "\n"));

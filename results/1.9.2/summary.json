@@ -3,23 +3,16 @@
  "untested": [
   {
    "area": "SDKs",
-   "title": "NIST datasets through every SDK and the browser",
+   "title": "NIST datasets in the browser",
    "with": "NIST's certified values"
   },
   {
    "area": "File formats",
-   "title": "SAM, BAM, CRAM, VCF, FASTA and FASTQ",
-   "with": "The test files of htslib"
-  },
-  {
-   "area": "File formats",
-   "title": "BED and GFF intervals",
-   "with": "The test files of bedtools"
-  },
-  {
-   "area": "Variants",
-   "title": "Variants of a known human genome",
-   "with": "Genome in a Bottle"
+   "title": "The same files through every SDK and the browser",
+   "with": "The files' own text"
   }
+ ],
+ "nist_sdk_failures": [
+  "In JavaScript, a model written as a JavaScript function stops the fit of Nelson, MGH17 and BoxBOD: when the model gives a whole number between 2<sup>53</sup> and 2<sup>63</sup>, the package refuses it instead of taking it as a decimal number. A model written in BioLang, <code>bl.evalValue(\"|x, b| ...\")</code>, does not have this problem."
  ]
 }

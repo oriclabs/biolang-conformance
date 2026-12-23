@@ -25,7 +25,24 @@ test("the front page is the newest release and says what its files say", () => {
   const report = JSON.parse(readFileSync(join(here, "../results/1.9.2/nist-linux-x86_64.json"), "utf8"));
   assert.equal(report.datasets.length, 58);
   assert.ok(pages.get("index.html").includes(`${report.datasets_passed} of 58 datasets`));
-  assert.equal(pages.get("1.9.2/nist/index.html").match(/<section>/g).length, 58);
+  for (const { dataset, checks } of report.datasets) {
+    const page = pages.get(`1.9.2/nist/${dataset.toLowerCase()}/index.html`);
+    assert.equal(page.match(/<details class="program"/g).length, 8, dataset);
+    for (const c of checks) assert.ok(page.includes(c.got === null ? "Refused: " : `>${c.got}<`), `${dataset} ${c.quantity}`);
+  }
+  assert.ok(pages.get("index.html").includes("461 of 464 programs"));
+});
+
+test("the format, interval and genome suites count what their rows say", () => {
+  for (const id of ["alignment-files", "variant-files", "sequence-files", "intervals", "genome"]) {
+    const s = JSON.parse(readFileSync(join(here, `../results/1.9.2/suites/${id}.json`), "utf8"));
+    const last = s.rows.map((r) => r.at(-1));
+    const pass = last.filter((c) => c === "Pass").length, fail = last.filter((c) => /^Fail/.test(c)).length;
+    assert.ok(s.agree.startsWith(`${pass} of ${pass + fail} `), `${id}: ${pass} of ${pass + fail}, says ${s.agree}`);
+    assert.equal(s.failures.length > 0, fail > 0, id);
+    for (const row of s.rows) assert.equal(row.length, s.columns.length, `${id} ${JSON.stringify(row[0])}`);
+    assert.ok(readFileSync(join(here, "../results/1.9.2/README.md"), "utf8").includes(s.agree), id);
+  }
 });
 
 test("the totals of a suite are those of its cases, and every failure is explained", () => {

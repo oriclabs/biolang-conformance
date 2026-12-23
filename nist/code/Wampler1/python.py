@@ -1,0 +1,10 @@
+# NIST's Wampler1: linear regression. Wampler1.csv has NIST's numbers.
+# Its columns x2 and on are the powers of x.
+import biolang as bl
+
+data = bl.read_csv("Wampler1.csv")
+fit = bl.lm("y ~ x + x2 + x3 + x4 + x5", data)
+
+print("coefficients", fit["coefficients"])
+print("standard errors", fit["std_errors"])
+print("R squared", fit["r_squared"])

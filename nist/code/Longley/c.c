@@ -1,0 +1,17 @@
+/* NIST's Longley: linear regression. Longley.csv has NIST's numbers. */
+/* sample.h and json.h are the small helpers of BioLang's C samples. */
+#include <stdio.h>
+
+#include "sample.h"
+
+int main(void) {
+    uint64_t bl = open_session();
+    Json *data = call(bl, "read_csv", "[\"Longley.csv\"]");
+    Json *fit = callf(bl, "lm", "[\"y ~ x1 + x2 + x3 + x4 + x5 + x6\", %s]", to_wire(data));
+
+    printf("coefficients %s\n", to_wire(jget(fit, "coefficients")));
+    printf("standard errors %s\n", to_wire(jget(fit, "std_errors")));
+    printf("R squared %s\n", to_wire(jget(fit, "r_squared")));
+    printf("F statistic %s\n", to_wire(jget(fit, "f_statistic")));
+    return 0;
+}

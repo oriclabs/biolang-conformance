@@ -1,0 +1,10 @@
+# NIST's SmLs07: one-way analysis of variance. SmLs07.csv has NIST's numbers.
+let data = read_csv("SmLs07.csv")
+let result = anova([data.group1, data.group2, data.group3, data.group4, data.group5, data.group6, data.group7, data.group8, data.group9])
+
+println(f"degrees of freedom between {result.df_between}")
+println(f"degrees of freedom within {result.df_within}")
+println(f"sum of squares between {result.ss_between}")
+println(f"sum of squares within {result.ss_within}")
+println(f"F statistic {result.f_statistic}")
+println(f"R squared {result.eta_squared}")

@@ -11,6 +11,9 @@ BioLang, and neither has anyone else.
 |---|---|
 | `nist/data` | The 58 files of NIST's [Statistical Reference Datasets](https://www.itl.nist.gov/div898/strd/), unchanged, with checksums |
 | `nist/nist.py` | Runs them through an installed `bl` and scores every result |
+| `nist/code` | One program for each dataset in BioLang, Python, R, JavaScript, .NET, Go, Dart and C, written by `nist/programs.py` |
+| `nist/sdks.py` | Runs those programs with the published packages and scores them |
+| `formats` | File formats, intervals and a known human genome, against samtools, bcftools, bedtools and Biopython |
 | `results/<version>` | The results of each release |
 | `site` | Builds conformance.biolang.dev from the results: `node site/build.mjs` |
 
@@ -33,15 +36,13 @@ ours is worth [reporting](https://github.com/oriclabs/biolang/issues).
 
 ## Add a release
 
-Run the workflow *NIST datasets* with its version, put the files it makes in `results/<version>`. Each other
+Run the workflows *NIST datasets*, *NIST datasets in every language* and the one for file formats with its version, put the files they make in `results/<version>`. Each other
 suite is a file in `suites/` there, and `summary.json` lists what is not tested yet. The site gets a new
 overview and keeps the old ones.
 
 ## Planned
 
-- File formats against the test files of htslib and bedtools.
-- Variants against Genome in a Bottle.
-- The same data through every SDK and the browser.
+- The file formats through every SDK, and everything in the browser.
 
 ## Licence
 

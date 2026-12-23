@@ -1,0 +1,13 @@
+# NIST's Lanczos2: nonlinear regression. Lanczos2.csv has NIST's numbers.
+import biolang as bl
+
+data = bl.read_csv("Lanczos2.csv")
+x = bl.col(data, "x")
+# The model is written in BioLang: the engine calls it for every point.
+model = bl.eval("|x, b| b[0]*exp(-b[1]*x) + b[2]*exp(-b[3]*x) + b[4]*exp(-b[5]*x)")
+
+for start in [[0.5, 0.7, 3.6, 4.2, 4.0, 6.3], [1.2, 0.3, 5.6, 5.5, 6.5, 7.6]]:
+    fit = bl.nls(x, bl.col(data, "y"), model, start)
+    print("parameters", fit["params"])
+    print("standard errors", fit["std_errors"])
+    print("residual sum of squares", fit["rss"])
