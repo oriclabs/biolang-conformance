@@ -16,6 +16,7 @@ import formats
 formats.SOURCES["bedtools2"] = ("arq5x/bedtools2", "705ccfdf2c9a77d71560c8adcece0663c2f5e18e", "test/")
 COMMANDS = ["intersect", "subtract", "merge", "closest", "flank", "genomecov"]
 HERE = Path(__file__).resolve().parent
+BED = ["chrom", "start", "end", "name", "score", "strand", "thick_start", "thick_end", "item_rgb", "block_count", "block_sizes", "block_starts"]
 
 
 def tests(folder, command):
@@ -73,7 +74,7 @@ def translate(command, line):
             op, n = ("flank", l) if l == r else ("flank-5" if strand else "flank-left", l) if r == 0 else ("flank-3" if strand else "flank-right", r) if l == 0 else (None, 0)
     if not op:
         return None, "no function for " + (" ".join(sorted(flags)) or "it")
-    return (op, a, b, n), None
+    return (op, a, b, n, f.get("-g", "-")), None
 
 
 def table(op, rows, want):
@@ -84,7 +85,7 @@ def table(op, rows, want):
         if op == "intersect":
             row = [r["chrom"], r["overlap_start"], r["overlap_end"], *[r.get(k) for k in ("name", "score", "strand")]]
         elif op == "intersect-wa":
-            row = [r[k] for k in ("chrom", "start", "end", "name", "score", "strand") if k in r]
+            row = [r[k] for k in BED if k in r]
         elif op in ("intersect-wab", "intersect-wo"):
             row = [r[k] for k in ("chrom", "start", "end", "name", "score", "strand", "b_chrom", "b_start", "b_end", "b_name", "b_score", "b_strand") if k in r]
             row += [r["overlap_length"]] if op == "intersect-wo" else []
@@ -121,7 +122,7 @@ def main():
     shutil.copy(HERE / "intervals.bl", work)
     run = [t for t in found if t[3]]
     path = lambda c, f: "-" if f == "-" else (root / c / f).as_posix()
-    (work / "jobs.txt").write_text("\n".join(f"{j[0]}\t{path(c, j[1])}\t{path(c, j[2])}\t{j[3]}\t{i}.json" for i, (c, _, _, j, _, _) in enumerate(run)), encoding="utf-8", newline="\n")
+    (work / "jobs.txt").write_text("\n".join(f"{j[0]}\t{path(c, j[1])}\t{path(c, j[2])}\t{j[3]}\t{i}.json\t{path(c, j[4])}" for i, (c, _, _, j, _, _) in enumerate(run)), encoding="utf-8", newline="\n")
     r = subprocess.run([a.bl, "run", "intervals.bl"], cwd=work, env={**os.environ, "BIOLANG_NO_UPDATE_CHECK": "1"}, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
     if r.returncode:
         raise SystemExit(r.stdout + r.stderr)

@@ -5,7 +5,7 @@ intersect intersect.t06,bedtools intersect -a a.bed -b b.bed,pass,
 intersect intersect.t07,bedtools intersect -a a.bed -b b.bed -wa,pass,
 intersect intersect.t08,bedtools intersect -a a.bed -b b.bed -wa -wb,pass,
 intersect intersect.t09,bedtools intersect -a a.bed -b b.bed -wo,pass,
-intersect intersect.t83,bedtools intersect -wa -a issue-919.bed -b issue-919.region.bed,fail,"1 rows, expected 1; gives chr1 46626685 46645317 1527 4.01 ., expected chr1 46626685 46645317 1527 4.01 . 46626685 46645317 128,0,128 102 1,104,89,167,139,135,140,141,107,94,153,178,132,162,163,147,131,133,187,146,201,242,98,156,171,167,163,153,143,143,156,143,155,119,142,139,157,94,201,163,163,160,"
+intersect intersect.t83,bedtools intersect -wa -a issue-919.bed -b issue-919.region.bed,pass,
 subtract subtract.t1,bedtools subtract -a a.bed -b b.bed,pass,
 subtract subtract.t6,bedtools subtract -a a.bed -b b.bed -A,pass,
 subtract subtract.t11,bedtools subtract -a a.bed -b b.bed -sorted,pass,

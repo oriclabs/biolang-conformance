@@ -15,6 +15,7 @@ BioLang, and neither has anyone else.
 | `nist/sdks.py` | Runs those programs with the published packages, the JavaScript ones in a browser too, and scores them |
 | `rosalind/mask.py` | Masks our private Rosalind solutions for the site: the lines that do the work are hidden, the rest is shown |
 | `formats` | File formats, intervals and a known human genome, against samtools, bcftools, bedtools and Biopython |
+| `formats/validate.py` | Checks the official SAM, VCF and FASTQ files, valid and faulty, with `validate()`. For BioLang 1.10 and later |
 | `formats/sdks.py` | Reads the same files with every published package and in a browser, with the programs in `formats/sdks` |
 | `formats/test_harness.py` | Tests of the tests: damages results in every way it knows, and requires each one to fail |
 | `results/<version>` | The results of each release |

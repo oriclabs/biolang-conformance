@@ -1,28 +1,42 @@
 # Runs each interval operation listed in jobs.txt (operation, file a, file b,
-# number, output) and saves the resulting table as JSON.
+# number, output, sizes of the chromosomes) and saves the resulting table as JSON.
 fn load(path) {
   if path == "-" { return nil }
   if ends_with(path, ".gff") { return read_gff(path) |> rename("seqid", "chrom") |> mutate("start", |r| r.start - 1) }
   read_bed(path)
 }
-fn run_one(op, a, b, n) {
+# From 1.10 on, flank takes the sizes of the chromosomes and bed_closest counts
+# as bedtools does when asked. The program tries whether this version can.
+let one = [{chrom: "c", start: 1, end: 2}]
+let has_sizes = try { flank(one, 1, "both", {c: 9})
+  true } catch e { false }
+let has_distance = try { bed_closest(table(one), table(one), {distance: "bedtools"})
+  true } catch e { false }
+fn sides(a, n, side, sizes) {
+  if has_sizes && sizes != "-" {
+    let known = read_lines(sizes) |> map(|l| split(l, "\t")) |> filter(|p| len(p) == 2) |> map(|p| {chrom: p[0], size: int(p[1])})
+    return table(flank(a |> to_records(), n, side, known))
+  }
+  table(flank(a |> to_records(), n, side))
+}
+fn run_one(op, a, b, n, sizes) {
   if op == "intersect" { return bed_intersect(a, b) }
   if op == "intersect-wa" { return bed_intersect(a, b) }
   if op == "intersect-wab" || op == "intersect-wo" { return bed_intersect(a, b, {keep_b: true}) }
   if op == "intersect-v" || op == "subtract-A" { return subtract(a, b) }
   if op == "subtract" { return bed_subtract(a, b) }
   if op == "merge" { return bed_merge(a, n) }
-  if op == "closest-d" { return bed_closest(a, b) }
+  if op == "closest-d" { return if has_distance { bed_closest(a, b, {distance: "bedtools"}) } else { bed_closest(a, b) } }
   if op == "genomecov-bg" { return coverage(interval_tree(a)) }
-  if op == "flank" { return table(flank(a |> to_records(), n, "both")) }
-  if op == "flank-left" { return table(flank(a |> to_records(), n, "left")) }
-  if op == "flank-right" { return table(flank(a |> to_records(), n, "right")) }
-  if op == "flank-5" { return table(flank(a |> to_records(), n, "5'")) }
-  if op == "flank-3" { return table(flank(a |> to_records(), n, "3'")) }
+  if op == "flank" { return sides(a, n, "both", sizes) }
+  if op == "flank-left" { return sides(a, n, "left", sizes) }
+  if op == "flank-right" { return sides(a, n, "right", sizes) }
+  if op == "flank-5" { return sides(a, n, "5'", sizes) }
+  if op == "flank-3" { return sides(a, n, "3'", sizes) }
   error("no such operation " + op)
 }
 for line in read_lines("jobs.txt") {
   let p = split(line, "\t")
-  let out = try { json_stringify({rows: run_one(p[0], load(p[1]), load(p[2]), int(p[3])) |> to_records()}) } catch e { json_stringify({error: str(e)}) }
+  let out = try { json_stringify({rows: run_one(p[0], load(p[1]), load(p[2]), int(p[3]), p[5]) |> to_records()}) } catch e { json_stringify({error: str(e)}) }
   write_text(p[4], out)
 }

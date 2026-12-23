@@ -1,0 +1,7 @@
+# Checks each file listed in jobs.txt (path, output) against its specification
+# and saves what validate() found as JSON.
+for line in read_lines("jobs.txt") {
+  let p = split(line, "\t")
+  let out = try { json_stringify(validate(p[0], {strict: true})) } catch e { json_stringify({error: str(e)}) }
+  write_text(p[1], out)
+}

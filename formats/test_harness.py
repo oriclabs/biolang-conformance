@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "nist")]
 sys.path.insert(0, str(HERE))  # sdks.py of this folder, not of nist
-import formats, intervals, nist, sdks
+import formats, intervals, nist, sdks, validate
 
 SDKS = [HERE / "sdks.py", HERE.parent / "nist/sdks.py"]
 
@@ -262,6 +262,19 @@ class Numbers(unittest.TestCase):
         for got in ([2.0], [2.0, 1.0], [2.0, 1.0, None], []):
             with self.subTest(got=got):
                 self.assertIn("fail", [c["status"] for c in nist.univariate(Gives(lines, got), "PiDigits")[2]])
+
+
+class Validate(unittest.TestCase):
+    def test_only_a_clear_and_right_answer_passes(self):
+        good, bad = {"valid": True, "errors": []}, {"valid": False, "errors": ["line 1: x"]}
+        judge = lambda d, valid: validate.judge(d, valid, "x")[0]
+        self.assertEqual(judge(good, True), "pass")
+        self.assertEqual(judge(bad, False), "pass")
+        for d, valid in [(good, False), (bad, True)]:
+            self.assertEqual(judge(d, valid), "fail")
+        for d in ({}, {"error": "cannot open"}, {"valid": False, "errors": []}, {"valid": True, "errors": ["x"]}, {"valid": "false", "errors": ["x"]}, {"valid": None, "errors": []}):
+            for valid in (True, False):
+                self.assertEqual(judge(d, valid), "fail", d)
 
 
 if __name__ == "__main__":
