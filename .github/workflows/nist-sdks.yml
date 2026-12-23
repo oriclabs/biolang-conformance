@@ -74,7 +74,7 @@ jobs:
             echo "BIOLANG_C_DIR=$(dirname "$(dirname "$library")")"
           } >> "$GITHUB_ENV"
           python -m pip install -q "biolang==$VERSION" biopython==1.87
-          Rscript -e 'install.packages("jsonlite")'
+          Rscript -e 'install.packages("jsonlite", repos = "https://cloud.r-project.org")'
           case "$RUNNER_OS" in
             Windows) R CMD INSTALL "biolang_$VERSION.zip" ;;
             *) R CMD INSTALL "biolang_${VERSION}_R_x86_64-pc-linux-gnu.tar.gz" ;;
