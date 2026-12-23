@@ -222,13 +222,13 @@ ${more}`);
 
 /** A Rosalind problem: its result, and its program with the solution masked. */
 function rosalindPage(r, all, s, row) {
-  const [{ text: id, href }, track, result] = row, { code, sha256 } = r.rosalind[`${track}/${id}`];
+  const [{ text: id, href }, track, result] = row, { code, sha256, masked } = r.rosalind[`${track}/${id}`];
   const name = code.split("\n")[0].replace(/^# Rosalind: \w+ \S+ /, "");
   return shell(`${id}, Rosalind problems, BioLang ${r.version}`, `Rosalind's ${id}, ${name}, with BioLang ${r.version}: ${result}.`, `/${r.version}/rosalind/${id.toLowerCase()}/`, `<p><a href="/${r.version}/rosalind/">Rosalind problems, BioLang ${r.version}</a></p>
 <h1>${html(name)}</h1>
 <dl><dt>Problem</dt><dd><a href="${href}">${id} on Rosalind</a>, ${track}</dd><dt>Result</dt><dd${/^Fail/.test(result) ? ' class="fail"' : ""}>${html(result)}</dd><dt>Run</dt><dd>${s.how}</dd></dl>
-<h2 id="program">The program, with its solution masked</h2>
-<p>Rosalind asks that solutions stay private, so that everyone can solve the problems. The input and the check are shown where the program has them on lines of their own.</p>
+<h2 id="program">The program, with its key lines masked</h2>
+<p>Rosalind asks that solutions stay private, so ${masked === 1 ? "the line that does the work is" : `the ${masked} lines that do most of the work are`} masked. Comments and tests that explain the method are left out.</p>
 <pre tabindex="0"><code>${html(code)}</code></pre>
 <p class="dim">SHA-256 of the whole file: <code class="hash">${sha256}</code>. It identifies the program that ran.</p>`);
 }

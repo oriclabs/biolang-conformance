@@ -53,14 +53,15 @@ test("every valid file is counted in every language", () => {
   assert.ok(readFileSync(join(here, "../results/1.9.2/README.md"), "utf8").includes(s.agree));
 });
 
-test("Rosalind programs show no line that is not on the list", () => {
+test("Rosalind programs hide every call that does the work", () => {
   const masked = JSON.parse(readFileSync(join(here, "../results/1.9.2/rosalind-masked.json"), "utf8"));
+  const plain = new Set(readFileSync(join(here, "../rosalind/mask.py"), "utf8").match(/PLAIN = set\("""([^"]+)"""/)[1].split(/\s+/));
   assert.equal(Object.keys(masked).length, 278);
-  const safe = [/^$/, /^\u2588{24} \d+ lines? masked$/, /^# Rosalind: \w+ \S+ .+$/, /^# https:\/\/rosalind\.info\/problems\/\w+\/?$/,
-    /^let \w+ = (\[?(\s*((dna|rna|protein)?"[^"{]*"|-?[\d.]+)\s*,?)+\]?)$/, /^\s*println\("(\\n)?(Result|Expected|Sample)[^"={\u2014]*"( \+ (result|str\(result\)))?\)$/, /^\s*assert result == (?!.*[{|]).+$/];
   for (const [id, { code, sha256, masked: lines }] of Object.entries(masked)) {
-    assert.ok(lines > 0 && /^[0-9a-f]{64}$/.test(sha256), id);
-    for (const line of code.split("\n")) assert.ok(safe.some((s) => s.test(line)), `${id}: ${line}`);
+    assert.ok(lines > 0 && code.split("\u2588".repeat(12)).length === lines + 1 && /^[0-9a-f]{64}$/.test(sha256), id);
+    const body = code.split("\n").filter((l) => !l.startsWith("#")).join("\n").replace(/"(?:[^"\\]|\\.)*"/g, '""');
+    const own = new Set([...body.matchAll(/\b(?:fn|let) (\w+)/g)].map((m) => m[1]));
+    for (const [, name] of body.matchAll(/(\w+)\(/g)) assert.ok(plain.has(name) || own.has(name), `${id} shows ${name}()`);
     assert.ok(pages.get(`1.9.2/rosalind/${id.split("/")[1].toLowerCase()}/index.html`).includes(sha256), id);
   }
 });

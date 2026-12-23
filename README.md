@@ -13,7 +13,7 @@ BioLang, and neither has anyone else.
 | `nist/nist.py` | Runs them through an installed `bl` and scores every result |
 | `nist/code` | One program for each dataset in BioLang, Python, R, JavaScript, .NET, Go, Dart and C, written by `nist/programs.py` |
 | `nist/sdks.py` | Runs those programs with the published packages, the JavaScript ones in a browser too, and scores them |
-| `rosalind/mask.py` | Masks our private Rosalind solutions for the site: only the input, the printed answer and the check are shown |
+| `rosalind/mask.py` | Masks our private Rosalind solutions for the site: the lines that do the work are hidden, the rest is shown |
 | `formats` | File formats, intervals and a known human genome, against samtools, bcftools, bedtools and Biopython |
 | `formats/sdks.py` | Reads the same files with every published package and in a browser, with the programs in `formats/sdks` |
 | `results/<version>` | The results of each release |

@@ -3,64 +3,85 @@
 
     python rosalind/mask.py <private repository> <commit that ran> <version>
 
-Rosalind asks that solutions stay private. A line is shown only when it is one
-of the forms below. Every other line is masked, comments included, and a run of
-masked lines becomes one bar with their number:
-  - the first line, with the problem's name, and the problem's address
-  - the input at the top: `let name = <plain value>`, up to the first other line,
-    for the names in NAMES, which say nothing about the method
-  - a line that prints "Result:", "Expected:" or "Sample:", or compares the result
+Rosalind asks that solutions stay private, so the lines that solve the problem
+are masked and the rest of the program is shown. Masked are
+  - every line that calls a function which is not in PLAIN or the program's own
+  - then the lines with the most logic, until a quarter of the working lines
+Of a masked line the start (`let name =`) and an opening brace stay. Comments
+that explain the method, and printed explanations, are left out.
 """
 import csv, hashlib, io, json, re, subprocess, sys, zipfile
 from pathlib import Path
 
-BAR = "\u2588" * 24
-STRING = r'(?:dna|rna|protein)?"(?:[^"\\{]|\\.)*"'
-VALUE = rf"(?:{STRING}|-?\d+(?:\.\d+)?)"
-NAMES = """a alphabet b characters counts couples date_from date_to dna_seq expected_protein first_string freqs from_order g gap
-gap_extend gap_open gap_penalty gc_contents gc_fraction genus homozygous_recessive ids inversions k m match_score minimum modulus
-motif n newick offspring_per_couple p patterns penalty permutation pre_mrna probabilities protein_string proteins q queries reads
-rna_string s s1 s2 second_string seq1 seq2 sequence sequences spectrum strings t taxa text threshold to_order""".split()
-INPUT = re.compile(rf"let (?:{'|'.join(NAMES)}) = (?:{VALUE}|\[\s*{VALUE}(?:\s*,\s*{VALUE})*\s*,?\s*\])$")
-# No brackets, "=" or arrows in the words: a few programs explain the answer there.
-PRINT = re.compile(r'println\("(?:\\n)?(?:Result|Expected|Sample)(?: output)?:[^"\\(={]*"(?: \+ (?:result|str\(result\)))?\)$')
-CHECK = re.compile(rf"assert result == {VALUE}(?:, {STRING}(?: \+ (?:result|str\(result\)))?)?$")
+BAR = "\u2588" * 12
+PLAIN = set("""println print str len range push int float join split trim lines map filter each sort sort_by reverse sum min max abs
+round floor enumerate zip keys values contains substr upper lower to_list slice concat append first last any all is_nil assert
+if while for return and or not in fn""".split())
+TEXT = re.compile(r'"(?:[^"\\\\]|\\\\.)*"')
+OUTPUT = re.compile(r'\s*(println\(|assert )')
+CALL = re.compile(r"([A-Za-z_]\w*)\s*\(")
 
 
-def shown(line, i, top):
-    """The line when it may be shown, "" for an empty one, None to mask it."""
-    s = line.strip()
-    if not s:
-        return ""
-    if i == 0 and s.startswith("# Rosalind: ") or re.fullmatch(r"# https://rosalind\.info/problems/\w+/?", s):
-        return s
-    if len(s) > 400:
-        return None
-    if top and line == s and INPUT.fullmatch(s):
-        return s
-    if PRINT.fullmatch(s) and len(re.findall(r"\b[a-z]{2,}\b", s)) < 5 and "\u2014" not in s:  # an answer, not a sentence
-        return line.rstrip()
-    return line.rstrip() if CHECK.fullmatch(s) else None
+def logic(line):
+    """How much of the solution a line carries."""
+    s = TEXT.sub('""', line)
+    return 2 * len(CALL.findall(s)) + 2 * len(re.findall(r"[-+*/%<>]=?|==|!=|\band\b|\bor\b", s.replace("|>", ""))) + 2 * s.count("[") + len(s.strip()) / 30
+
+
+def hide(line):
+    """The line with its working part masked."""
+    if re.match(r"\s*fn ", line):  # a function on one line: its body
+        return line[:line.index("{") + 1] + " " + BAR + (" }" if line.rstrip().endswith("}") else "")
+    start = re.match(r"\s*(?:(?:let )?[A-Za-z_]\w*(?:\[[^=]*\])? = |\|> |return |if |while |for |fn )?", line)[0]
+    end = re.search(r"(\s*\{)?$", line)[0]
+    return start + BAR + end
 
 
 def mask(text):
-    out, run, top, masked = [], 0, True, 0
-    for i, line in enumerate([*text.replace("\r\n", "\n").rstrip("\n").split("\n"), "END"]):
-        keep = None if line != "END" else "END"
-        keep = keep or shown(line, i, top)
-        if keep is None:
-            run += 1
-            masked += 1
-            top = top and line.startswith("#")
+    lines = text.replace("\r\n", "\n").rstrip("\n").split("\n")
+    own = set(re.findall(r"\bfn (\w+)", text)) | set(re.findall(r"\blet (\w+) = \|", text))
+    kept, header, telling, test = [], True, False, None
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if s.startswith("#"):
+            telling = header and (telling or bool(re.match(r"# (Given|Return):", s)))
+            if header and (i == 0 or s.startswith("# https:") or telling):
+                kept.append(s)
+            telling = telling and not s.endswith(".")
             continue
-        if run and keep == "":
-            continue  # an empty line within a masked part
-        if run:
-            out += ["" if out and out[-1] else None, f"{BAR} {run} line{'s' * (run > 1)} masked", ""]
-            run = 0
-        out.append(keep)
-    text = "\n".join(x for x in out[:-1] if x is not None)
-    return re.sub(r"\n{3,}", "\n\n", text).strip(), masked
+        header = header and not s
+        line = re.sub(r'\s+#[^"]*$', "", line)
+        # Of a test, only what the result is compared with.
+        if re.match(r"fn test_", line):
+            test = [line]
+            continue
+        if test is not None:
+            if re.match(r"assert .*==", s) and s.count("(") == s.count(")") and not s.endswith(",") and not CALL.findall(TEXT.sub("", s).replace("str(", "").replace("round(", "").replace("len(", "")[7:]) and all("got" in m or "==" in s.split(m)[-1] or s.endswith(m) and s.count(m) == 1 and ", " + m not in s for m in TEXT.findall(s)[-1:]):
+                test.append(line.rstrip())
+            elif line == "}":
+                kept += [*test, "}"] if len(test) > 1 else []
+                test = None
+            continue
+        # A program that explains its answer does so in text printed without a label.
+        if s.startswith("println(") and not re.match(r'println\("(\\n)?(Result|Expected|Sample)[^"]*"', s) and not CALL.findall(TEXT.sub("", s[7:])):
+            continue
+        if re.match(r'println\("(\\n)?Expected', s) and ("\u2014" in s or len(re.findall(r"\b[a-z]{2,}\b", s)) > 5):
+            continue
+        kept.append(line.rstrip())
+    data = re.compile(r"(let \w+ = )?[\[\]{}\s,.\-\d():]*$")
+    work = [i for i, line in enumerate(kept) if line.strip() and not line.startswith("#") and not data.match(TEXT.sub("", re.sub(r'\b(dna|rna|protein)(?=")|\b\w+:(?=\s|$)', "", line)))
+            and not re.match(r"\s*(fn test_|\}|\]|\)|else)", line)]
+    calls = lambda line: set(CALL.findall(TEXT.sub('""', line)))
+    constants = {i for i, line in enumerate(kept) if re.match(r"let (dominant_probability|stop_codons|tables) = ", line)}
+    hidden = constants | {i for i, line in enumerate(kept) if not line.startswith("#") and calls(line) - PLAIN - own}
+    solving = [i for i in work if not OUTPUT.match(kept[i]) and not kept[i].strip().startswith("fn ")]
+    for i in sorted(solving, key=lambda i: -logic(kept[i])):
+        done = len(hidden & set(solving) - constants)
+        if done and done * 4 >= len(solving):
+            break
+        hidden.add(i)
+    out = "\n".join(hide(line) if i in hidden else line for i, line in enumerate(kept))
+    return re.sub(r"\n{3,}", "\n\n", out).strip(), len(hidden), len(solving)
 
 
 def main(private, commit, version):
@@ -75,10 +96,10 @@ def main(private, commit, version):
                 print("not in the results:", track, f.name)
                 continue
             data = files.read(f.as_posix())
-            text, masked = mask(data.decode("utf-8"))
+            text, masked, of = mask(data.decode("utf-8"))
             if not masked:
                 raise SystemExit(f"{f}: nothing was masked")
-            found[f"{track}/{f.stem.upper()}"] = {"sha256": hashlib.sha256(data).hexdigest(), "masked": masked, "code": text}
+            found[f"{track}/{f.stem.upper()}"] = {"sha256": hashlib.sha256(data).hexdigest(), "masked": masked, "of": of, "code": text}
     missing = ran - {tuple(k.split("/")) for k in found}
     print(len(found), "programs; no program for", [m[1] for m in missing] or "none")
     (folder / "rosalind-masked.json").write_text(json.dumps(found, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
