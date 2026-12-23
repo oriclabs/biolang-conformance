@@ -1,0 +1,38 @@
+{
+ "bam/passed/level-1.bam": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ },
+ "bam/passed/level-9.bam": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ },
+ "cram/3.0/passed/level-1.cram": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ },
+ "cram/3.0/passed/level-2.cram": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ },
+ "cram/3.0/passed/level-4.cram": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ },
+ "cram/3.1/passed/level-1.cram": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ },
+ "cram/3.1/passed/level-2.cram": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ },
+ "cram/3.1/passed/level-3.cram": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ },
+ "cram/3.1/passed/level-4.cram": {
+  "records": 20000,
+  "sha256": "a929db9ed456a3bcf15235dc3398e649baed54b71b778b19a9da3e9a5c7b46c9"
+ }
+}

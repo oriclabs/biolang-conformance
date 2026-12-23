@@ -1,0 +1,19 @@
+# Reads each file listed in jobs.txt (kind, path, output, reference) and saves the
+# rows the reader returned, or the error it gave, as JSON.
+let sam_cols = ["qname", "flag", "rname", "pos", "mapq", "cigar", "rnext", "pnext", "tlen", "seq", "qual"]
+fn rows_of(kind, path, extra) {
+  if kind == "sam" { return read_sam(path) |> to_records() |> map(|r| sam_cols |> map(|c| r[c])) }
+  if kind == "bam" { return read_bam(path) |> to_records() |> map(|r| sam_cols |> map(|c| r[c])) }
+  if kind == "cram" { return read_cram(path, {reference: extra}) |> to_records() |> map(|r| sam_cols |> map(|c| r[c])) }
+  if kind == "vcf" { return read_vcf(path) |> map(|v| [v.chrom, v.pos, v.id, v.ref, v.alt, str(v.qual), v.filter, v.info]) }
+  if kind == "fasta" { return read_fasta(path) |> to_records() |> map(|r| [r.id, r.description, str(r.seq)]) }
+  if kind == "fastq" { return read_fastq(path) |> to_records() |> map(|r| [r.id, r.description, str(r.seq), str(r.quality)]) }
+  if kind == "bed" { return read_bed(path) |> to_records() |> map(|r| [r.chrom, r.start, r.end]) }
+  if kind == "gff" { return read_gff(path) |> to_records() |> map(|r| [r.seqid, r.source, r.type, r.start, r.end, r.score, r.strand, r.phase, r.attributes]) }
+  error("no such kind " + kind)
+}
+for line in read_lines("jobs.txt") {
+  let p = split(line, "\t")
+  let out = try { json_stringify({rows: rows_of(p[0], p[1], p[3])}) } catch e { json_stringify({error: str(e)}) }
+  write_text(p[2], out)
+}
