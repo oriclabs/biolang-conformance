@@ -35,3 +35,4 @@ footer { border-top: 1px solid var(--bl-border); padding: 1.2rem; text-align: ce
   .summary .area { border: 0; padding-bottom: 0; } .summary .area th { padding-top: 0.8rem; }
   dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 0.6rem; }
 }
+.hash { overflow-wrap: anywhere; }

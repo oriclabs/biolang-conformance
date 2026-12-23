@@ -76,7 +76,9 @@ function release(version) {
   const programs = nistPrograms(version, folder);
   const suites = [nist, ...(programs ? [programs.suite] : []), ...readdirSync(join(folder, "suites")).sort().map((f) => read(join(folder, "suites", f)))];
   for (const x of suites) if (!AREAS.includes(x.area)) throw new Error(`${x.id}: no area ${x.area}`);
-  return { version, folder, runs, datasets, programs, suites, summary: read(join(folder, "summary.json")) };
+  const masked = join(folder, "rosalind-masked.json");
+  const rosalind = existsSync(masked) ? read(masked) : {};
+  return { version, folder, runs, datasets, programs, suites, rosalind, summary: read(join(folder, "summary.json")) };
 }
 
 /** The programs of nist/code/ in every language: their scores, and a suite of them. */
@@ -218,6 +220,19 @@ ${d.checks.map((c) => c.status === "refused" ? `<tr><th scope="row">${html(c.qua
 ${more}`);
 }
 
+/** A Rosalind problem: its result, and its program with the solution masked. */
+function rosalindPage(r, all, s, row) {
+  const [{ text: id, href }, track, result] = row, { code, sha256 } = r.rosalind[`${track}/${id}`];
+  const name = code.split("\n")[0].replace(/^# Rosalind: \w+ \S+ /, "");
+  return shell(`${id}, Rosalind problems, BioLang ${r.version}`, `Rosalind's ${id}, ${name}, with BioLang ${r.version}: ${result}.`, `/${r.version}/rosalind/${id.toLowerCase()}/`, `<p><a href="/${r.version}/rosalind/">Rosalind problems, BioLang ${r.version}</a></p>
+<h1>${html(name)}</h1>
+<dl><dt>Problem</dt><dd><a href="${href}">${id} on Rosalind</a>, ${track}</dd><dt>Result</dt><dd${/^Fail/.test(result) ? ' class="fail"' : ""}>${html(result)}</dd><dt>Run</dt><dd>${s.how}</dd></dl>
+<h2 id="program">The program, with its solution masked</h2>
+<p>Rosalind asks that solutions stay private, so that everyone can solve the problems. The input and the check are shown where the program has them on lines of their own.</p>
+<pre tabindex="0"><code>${html(code)}</code></pre>
+<p class="dim">SHA-256 of the whole file: <code class="hash">${sha256}</code>. It identifies the program that ran.</p>`);
+}
+
 /** Every file of the site: its path and its text, or the file to copy. */
 export function build() {
   const versions = readdirSync(join(root, "results")).sort(later);
@@ -227,6 +242,13 @@ export function build() {
     const newest = r === all[0];
     if (newest) pages.set("index.html", reportPage(r, all, "/"));
     pages.set(`${r.version}/index.html`, reportPage(r, all, newest ? "/" : `/${r.version}/`));
+    for (const s of r.suites) if (s.id === "rosalind" && Object.keys(r.rosalind).length) {
+      s.rows = s.rows.map((row) => {
+        const id = row[0].text.toLowerCase();
+        pages.set(`${r.version}/rosalind/${id}/index.html`, rosalindPage(r, all, s, row));
+        return [{ text: row[0].text, href: `/${r.version}/rosalind/${id}/` }, ...row.slice(1)];
+      });
+    }
     for (const s of r.suites) pages.set(`${r.version}/${s.id}/index.html`, s.rows ? suitePage(r, all, s) : nistPage(r, all, s));
     for (const d of r.datasets) pages.set(`${r.version}/nist/${anchor(d)}/index.html`, datasetPage(r, d));
     for (const f of readdirSync(r.folder)) if (/\.(csv|txt)$|^nist-.*\.json$/.test(f)) pages.set(`${r.version}/${f}`, readFileSync(join(r.folder, f), "utf8").replace(/\r\n/g, "\n"));

@@ -53,6 +53,18 @@ test("every valid file is counted in every language", () => {
   assert.ok(readFileSync(join(here, "../results/1.9.2/README.md"), "utf8").includes(s.agree));
 });
 
+test("Rosalind programs show no line that is not on the list", () => {
+  const masked = JSON.parse(readFileSync(join(here, "../results/1.9.2/rosalind-masked.json"), "utf8"));
+  assert.equal(Object.keys(masked).length, 278);
+  const safe = [/^$/, /^\u2588{24} \d+ lines? masked$/, /^# Rosalind: \w+ \S+ .+$/, /^# https:\/\/rosalind\.info\/problems\/\w+\/?$/,
+    /^let \w+ = (\[?(\s*((dna|rna|protein)?"[^"{]*"|-?[\d.]+)\s*,?)+\]?)$/, /^\s*println\("(\\n)?(Result|Expected|Sample)[^"={\u2014]*"( \+ (result|str\(result\)))?\)$/, /^\s*assert result == (?!.*[{|]).+$/];
+  for (const [id, { code, sha256, masked: lines }] of Object.entries(masked)) {
+    assert.ok(lines > 0 && /^[0-9a-f]{64}$/.test(sha256), id);
+    for (const line of code.split("\n")) assert.ok(safe.some((s) => s.test(line)), `${id}: ${line}`);
+    assert.ok(pages.get(`1.9.2/rosalind/${id.split("/")[1].toLowerCase()}/index.html`).includes(sha256), id);
+  }
+});
+
 test("the totals of a suite are those of its cases, and every failure is explained", () => {
   const suite = (id) => JSON.parse(readFileSync(join(here, `../results/1.9.2/suites/${id}.json`), "utf8"));
   const passes = (s, column) => s.rows.filter((r) => r[column] === "Pass").length;

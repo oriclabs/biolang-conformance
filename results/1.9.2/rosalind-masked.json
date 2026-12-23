@@ -1,0 +1,1392 @@
+{
+ "Algorithmic Heights/2SAT": {
+  "sha256": "b5671e63e7a24de958ef445a98c13cf49f904c6ee254b020214aac054e1cc1f8",
+  "masked": 153,
+  "code": "# Rosalind: 2SAT — 2-Satisfiability\n# https://rosalind.info/problems/2sat/\n\n████████████████████████ 148 lines masked\n\nprintln(\"Sample output: 0 / 1 1 -2 3\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Algorithmic Heights/2SUM": {
+  "sha256": "b60ab73b70e18426237b8ddf85689840cfbdfd579eeb336d6f0e3af3dcb2c5c9",
+  "masked": 63,
+  "code": "# Rosalind: 2SUM — 2SUM\n# https://rosalind.info/problems/2sum/\n\n████████████████████████ 58 lines masked\n\nprintln(\"Sample output: -1 / 2 4 / -1 / 1 3\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Algorithmic Heights/3SUM": {
+  "sha256": "e7a38842dd2db3fbf6367ceeb8e55bb01899eb51f7b2f7d54579f072cd9e01eb",
+  "masked": 36,
+  "code": "# Rosalind: 3SUM — 3SUM\n# https://rosalind.info/problems/3sum/\n\n████████████████████████ 34 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: -1 / 1 2 4 / 1 2 3 / -1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"-1 / 1 2 4 / 1 2 3 / -1\", \"3SUM: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/BF": {
+  "sha256": "d36247f9d0d8265804e2c28dd398deaf38e9f0088969c160983b5f1c19dafed6",
+  "masked": 38,
+  "code": "# Rosalind: BF — Bellman-Ford Algorithm\n# https://rosalind.info/problems/bf/\n\n████████████████████████ 5 lines masked\n\nlet n = 9\n\n████████████████████████ 31 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 0 5 5 6 9 7 9 8 x\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"0 5 5 6 9 7 9 8 x\", \"BF: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/BFS": {
+  "sha256": "64770fb02fe43db8de33652da822f0e915b131d918cfb90ff7cf35bc5fdc8f68",
+  "masked": 37,
+  "code": "# Rosalind: BFS — Breadth-First Search\n# https://rosalind.info/problems/bfs/\n\n████████████████████████ 4 lines masked\n\nlet n = 6\n\n████████████████████████ 31 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 0 -1 2 1 3 2\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"0 -1 2 1 3 2\", \"BFS: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/BINS": {
+  "sha256": "4a46fccd3e52736e3f466af0dfc668bf1337733594ce23611670d661cede4e1f",
+  "masked": 23,
+  "code": "# Rosalind: BINS — Binary Search\n# https://rosalind.info/problems/bins/\n\n████████████████████████ 3 lines masked\n\nlet a = [10, 20, 30, 40, 50]\nlet queries = [40, 10, 35, 15, 40, 20]\n\n████████████████████████ 18 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 4 1 -1 -1 4 2\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"4 1 -1 -1 4 2\", \"BINS: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/BIP": {
+  "sha256": "a00d4a7f9f10923bd0492f3b8cddfd221fe839e75f6f4fb64e8ade64754ab589",
+  "masked": 54,
+  "code": "# Rosalind: BIP — Testing Bipartiteness\n# https://rosalind.info/problems/bip/\n\n████████████████████████ 52 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: -1 1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"-1 1\", \"BIP: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/CC": {
+  "sha256": "cca7d27d3eaa3e67abae132c39b12d5798153e6a110f4475d5609d6e568e075b",
+  "masked": 48,
+  "code": "# Rosalind: CC — Connected Components\n# https://rosalind.info/problems/cc/\n\n████████████████████████ 3 lines masked\n\nlet n = 12\n\n████████████████████████ 42 lines masked\n\nprintln(\"Expected: 3\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Algorithmic Heights/CTE": {
+  "sha256": "295e2249a095cf054ed309670ae308810d1ef7d42bfafc7553e3ee4331035f64",
+  "masked": 61,
+  "code": "# Rosalind: CTE — Shortest Cycle Through a Given Edge\n# https://rosalind.info/problems/cte/\n\n████████████████████████ 59 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: -1 10\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"-1 10\", \"CTE: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/DAG": {
+  "sha256": "abe2f49b15bf5b40271dea52582b8c436f0d34c703cdcc90ee6a9de749e82e2c",
+  "masked": 50,
+  "code": "# Rosalind: DAG — Testing Acyclicity\n# https://rosalind.info/problems/dag/\n\n████████████████████████ 48 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 1 -1 1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"1 -1 1\", \"DAG: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/DDEG": {
+  "sha256": "b7c3ec60daf7451b931b12fec5eac06f2defe557384b4feea67c09312548b7ff",
+  "masked": 27,
+  "code": "# Rosalind: DDEG — Double-Degree Array\n# https://rosalind.info/problems/ddeg/\n\n████████████████████████ 3 lines masked\n\nlet n = 5\n\n████████████████████████ 22 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 3 5 5 5 0\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"3 5 5 5 0\", \"DDEG: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/DEG": {
+  "sha256": "e08ce40cdbeff551bf691a6864135b79e3379170b669d3750a6bf00e9f9d1e6e",
+  "masked": 19,
+  "code": "# Rosalind: DEG — Degree Array\n# https://rosalind.info/problems/deg/\n\n████████████████████████ 3 lines masked\n\nlet n = 6\n\n████████████████████████ 14 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 2 4 2 2 2 2\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"2 4 2 2 2 2\", \"DEG: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/DIJ": {
+  "sha256": "c81cbbbcd16925f94b9be54b8819a9b058fe63e2ab19338d42333e94a47d8534",
+  "masked": 55,
+  "code": "# Rosalind: DIJ — Dijkstra's Algorithm\n# https://rosalind.info/problems/dij/\n\n████████████████████████ 5 lines masked\n\nlet n = 6\n\n████████████████████████ 48 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 0 3 2 5 6 -1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"0 3 2 5 6 -1\", \"DIJ: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/FIBO": {
+  "sha256": "febe08c16d2eea26ff90310efed7869ab93a7db439c821b6bf0e21dbf49b7d0c",
+  "masked": 18,
+  "code": "# Rosalind: FIBO — Fibonacci Numbers\n# https://rosalind.info/problems/fibo/\n\n████████████████████████ 3 lines masked\n\nlet n = 6\n\n████████████████████████ 13 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 8\")\n\n████████████████████████ 1 line masked\n\n    assert result == 8, \"FIBO: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/GS": {
+  "sha256": "101576169cd85835071469f7d6b967577811287af90156b044a3aa7c05d783b2",
+  "masked": 53,
+  "code": "# Rosalind: GS — General Sink\n# https://rosalind.info/problems/gs/\n\n████████████████████████ 51 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 3 -1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"3 -1\", \"GS: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/HDAG": {
+  "sha256": "40fe1caa64b3ef17ded3aa4660284320c73423de82c308b6948fefad6e6631b2",
+  "masked": 63,
+  "code": "# Rosalind: HDAG — Hamiltonian Path in DAG\n# https://rosalind.info/problems/hdag/\n\n████████████████████████ 59 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 1 1 2 3 / -1\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Algorithmic Heights/HEA": {
+  "sha256": "954531357110edba13ce20dd31e5f7fe0ae5c7c6d914167abb4561dfd440d8dc",
+  "masked": 44,
+  "code": "# Rosalind: HEA — Building a Heap\n# https://rosalind.info/problems/hea/\n\n████████████████████████ 4 lines masked\n\nlet a = [1, 3, 5, 7, 2]\n\n████████████████████████ 35 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Sample:   7 5 1 3 2\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Algorithmic Heights/HS": {
+  "sha256": "74d34c149f818067fe75092b3a4366b056852754204d22e33f01a7ca0c2d7582",
+  "masked": 44,
+  "code": "# Rosalind: HS — Heap Sort\n# https://rosalind.info/problems/hs/\n\n████████████████████████ 3 lines masked\n\nlet a = [2, 6, 7, 1, 3, 5, 4, 8, 9]\n\n████████████████████████ 39 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 1 2 3 4 5 6 7 8 9\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"1 2 3 4 5 6 7 8 9\", \"HS: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/INS": {
+  "sha256": "cbaeb61e4d3d197884bf86bdf4df41735dc1e048d374fb8fc176d7435beb8845",
+  "masked": 26,
+  "code": "# Rosalind: INS — Insertion Sort\n# https://rosalind.info/problems/ins/\n\n████████████████████████ 3 lines masked\n\nlet a = [6, 10, 4, 5, 1, 2]\n\n████████████████████████ 18 lines masked\n\nprintln(\"Expected: 12\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Algorithmic Heights/INV": {
+  "sha256": "4c4fdf4ac081a87d558bb727ae38a5165d8ba0ec642bb405b4f17b9c0af34e2d",
+  "masked": 47,
+  "code": "# Rosalind: INV — Counting Inversions\n# https://rosalind.info/problems/inv/\n\n████████████████████████ 3 lines masked\n\nlet a = [-6, 1, 15, 8, 10]\n\n████████████████████████ 5 lines masked\n\nlet inversions = 0\n\n████████████████████████ 34 lines masked\n\nprintln(\"Expected: 2\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Algorithmic Heights/MAJ": {
+  "sha256": "f05d6ddccf637ceca5e8601b01e96aea48085ed628bf27c3feafb0a7862e0229",
+  "masked": 34,
+  "code": "# Rosalind: MAJ — Majority Element\n# https://rosalind.info/problems/maj/\n\n████████████████████████ 32 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 5 7 -1 -1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"5 7 -1 -1\", \"MAJ: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/MED": {
+  "sha256": "2c342c0024c3fc581f74d2b5017b40f05aa7f011481a403d5b33407dd66c457f",
+  "masked": 31,
+  "code": "# Rosalind: MED — Median\n# https://rosalind.info/problems/med/\n\n████████████████████████ 3 lines masked\n\nlet a = [2, 36, 5, 21, 8, 13, 11, 20, 5, 4, 1]\nlet k = 8\n\n████████████████████████ 24 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 13\")\n\n████████████████████████ 2 lines masked\n\n    assert result == 13, \"MED: got \" + str(result)\n\n████████████████████████ 2 lines masked"
+ },
+ "Algorithmic Heights/MER": {
+  "sha256": "1997cc90df49e5360d7f7d430f8aaa0e78aa4c01e71eba6d0fd241b167b3054a",
+  "masked": 29,
+  "code": "# Rosalind: MER — Merge Two Sorted Arrays\n# https://rosalind.info/problems/mer/\n\n████████████████████████ 3 lines masked\n\nlet a = [2, 4, 10, 18]\nlet b = [-5, 11, 12]\n\n████████████████████████ 24 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: -5 2 4 10 11 12 18\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"-5 2 4 10 11 12 18\", \"MER: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/MS": {
+  "sha256": "b6df9241069e41f59e1f2c9ea8f199015993bf44858eb59dee6dcd24e886d6c9",
+  "masked": 41,
+  "code": "# Rosalind: MS — Merge Sort\n# https://rosalind.info/problems/ms/\n\n████████████████████████ 3 lines masked\n\nlet a = [20, 19, 35, -18, 17, -20, 20, 1, 4, 4]\n\n████████████████████████ 36 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: -20 -18 1 4 4 17 19 20 20 35\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"-20 -18 1 4 4 17 19 20 20 35\", \"MS: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/NWC": {
+  "sha256": "f1a6411d63c41ac1c749cae35d487bf9f409d0450b55638abb3bcade7468d272",
+  "masked": 41,
+  "code": "# Rosalind: NWC — Negative Weight Cycle\n# https://rosalind.info/problems/nwc/\n\n████████████████████████ 39 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: -1 1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"-1 1\", \"NWC: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/PAR": {
+  "sha256": "72b7dc53306c915cbfd4f22df712a04d847feceecfa9a19f16348778993c4bd1",
+  "masked": 37,
+  "code": "# Rosalind: PAR — 2-Way Partition\n# https://rosalind.info/problems/par/\n\n████████████████████████ 4 lines masked\n\nlet a = [7, 2, 5, 6, 1, 3, 9, 4, 8]\n\n████████████████████████ 26 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Sample:   5 6 3 4 1 2 7 9 8\")\n\n████████████████████████ 7 lines masked"
+ },
+ "Algorithmic Heights/PAR3": {
+  "sha256": "6a06148620c9b16f2895a6b7caf21d2c7116aa8a783312c582e9b138204ed671",
+  "masked": 45,
+  "code": "# Rosalind: PAR3 — 3-Way Partition\n# https://rosalind.info/problems/par3/\n\n████████████████████████ 4 lines masked\n\nlet a = [4, 5, 6, 4, 1, 2, 5, 7, 4]\n\n████████████████████████ 34 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Sample:   2 1 4 4 4 5 7 6 5\")\n\n████████████████████████ 7 lines masked"
+ },
+ "Algorithmic Heights/PS": {
+  "sha256": "ec28fca7da30e0445f8cab834bad1d31e9a289048345b67430213dea2b4a460f",
+  "masked": 14,
+  "code": "# Rosalind: PS — Partial Sort\n# https://rosalind.info/problems/ps/\n\n████████████████████████ 4 lines masked\n\nlet a = [4, -6, 7, 8, -9, 100, 12, 13, 56, 17]\nlet k = 3\n\n████████████████████████ 7 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: -9 -6 4\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"-9 -6 4\", \"PS: got \" + result\n\n████████████████████████ 2 lines masked"
+ },
+ "Algorithmic Heights/QS": {
+  "sha256": "93536319cc6ee004d65f07ba0ba2af9636eae67f77fa0606735e0c03eed7cb13",
+  "masked": 23,
+  "code": "# Rosalind: QS — Quick Sort\n# https://rosalind.info/problems/qs/\n\n████████████████████████ 3 lines masked\n\nlet a = [5, -2, 4, 7, 8, -10, 11]\n\n████████████████████████ 17 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: -10 -2 4 5 7 8 11\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"-10 -2 4 5 7 8 11\", \"QS: got \" + result\n\n████████████████████████ 2 lines masked"
+ },
+ "Algorithmic Heights/SC": {
+  "sha256": "3b268d8562193146c0f4d09ff8998f3655cfe0ed182818d70abbe116fa1236ef",
+  "masked": 56,
+  "code": "# Rosalind: SC — Semi-Connected Graph\n# https://rosalind.info/problems/sc/\n\n████████████████████████ 54 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 1 -1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"1 -1\", \"SC: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/SCC": {
+  "sha256": "c6f796c1f570987c8527fa68397cf031782a53ed319ce25024c309036069ebba",
+  "masked": 87,
+  "code": "# Rosalind: SCC — Strongly Connected Components\n# https://rosalind.info/problems/scc/\n\n████████████████████████ 3 lines masked\n\nlet n = 6\n\n████████████████████████ 75 lines masked\n\nprintln(\"Expected: 3\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Algorithmic Heights/SDAG": {
+  "sha256": "7ff8384959dd38437a3e3861995884c72a91780b2bdafd567b12b9e0d4010349",
+  "masked": 55,
+  "code": "# Rosalind: SDAG — Shortest Paths in DAG\n# https://rosalind.info/problems/sdag/\n\n████████████████████████ 5 lines masked\n\nlet n = 5\n\n████████████████████████ 48 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 0 x -4 -2 -3\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"0 x -4 -2 -3\", \"SDAG: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/SQ": {
+  "sha256": "bf60f8d02825b9129b7141b9bf7a71ced4d5a59e70ece96f53c1ed92b40536cb",
+  "masked": 46,
+  "code": "# Rosalind: SQ — Square in a Graph\n# https://rosalind.info/problems/sq/\n\n████████████████████████ 44 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 1 -1\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"1 -1\", \"SQ: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Algorithmic Heights/TS": {
+  "sha256": "2d8b224faa799af3fc7e7e962abd4b770c1c6113f1b166556893c61c07bec0f1",
+  "masked": 51,
+  "code": "# Rosalind: TS — Topological Sorting\n# https://rosalind.info/problems/ts/\n\n████████████████████████ 3 lines masked\n\nlet n = 4\n\n████████████████████████ 43 lines masked\n\nprintln(\"Result:   \" + result)\n\n████████████████████████ 5 lines masked"
+ },
+ "Armory/BFIL": {
+  "sha256": "be673ef649522a03555d65149b5d474a1893489d61a2a6ca77080239cc76b3b1",
+  "masked": 62,
+  "code": "# Rosalind: BFIL — Base Filtration by Quality\n# https://rosalind.info/problems/bfil/\n\n████████████████████████ 3 lines masked\n\nlet q = 20\n\n████████████████████████ 12 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 22 lines masked\n\nprintln(\"\\nExpected:\")\n\n████████████████████████ 25 lines masked"
+ },
+ "Armory/BPHR": {
+  "sha256": "b52f912b0bf7e49e7303002b81555004d44c6419f9961c9b7d3593ba617a2739",
+  "masked": 30,
+  "code": "# Rosalind: BPHR — Base Quality Distribution\n# https://rosalind.info/problems/bphr/\n\n████████████████████████ 3 lines masked\n\nlet threshold = 26\n\n████████████████████████ 23 lines masked\n\nprintln(\"Expected: 17\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Armory/CLUS": {
+  "sha256": "4fadba35d59f9bf4fe9f48255e357c0ce57e8dc6818505ed058448e6f298ab59",
+  "masked": 37,
+  "code": "# Rosalind: CLUS — Global Multiple Alignment\n# https://rosalind.info/problems/clus/\n\n████████████████████████ 33 lines masked\n\nprintln(\"Expected: Rosalind_7\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Armory/FILT": {
+  "sha256": "b471e8e0a6722b32028cf8177048b79428e3961fde7141e34f288dab2381f3d8",
+  "masked": 25,
+  "code": "# Rosalind: FILT — Read Filtration by Quality\n# https://rosalind.info/problems/filt/\n\n████████████████████████ 3 lines masked\n\nlet q = 20\nlet p = 90\n\n████████████████████████ 18 lines masked\n\nprintln(\"Expected: 2\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Armory/FRMT": {
+  "sha256": "8f9ba51328c0344e93f64685b6df75e63e3690d0f2f48466370c3ab4a08b16d8",
+  "masked": 26,
+  "code": "# Rosalind: FRMT — Data Formats\n# https://rosalind.info/problems/frmt/\n\n████████████████████████ 3 lines masked\n\nlet ids = [\"FJ817486\", \"JX069768\", \"JX469983\"]\n\n████████████████████████ 19 lines masked\n\n    println(\"Expected: JX469983.1 is the shortest\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Armory/GBK": {
+  "sha256": "dca878b2e297fb8eea130d8fe13f924968c42fe30e714acc795d669a585bede4",
+  "masked": 13,
+  "code": "# Rosalind: GBK — GenBank Introduction\n# https://rosalind.info/problems/gbk/\n\n████████████████████████ 3 lines masked\n\nlet genus = \"Anthoxanthum\"\nlet date_from = \"2003/07/25\"\nlet date_to = \"2005/12/27\"\n\n████████████████████████ 5 lines masked\n\n    println(\"Expected: 7\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Armory/INI": {
+  "sha256": "207e5a7c1c22528d4adc444db4ccea9f589d1b6a44ca86c71f1fc4606e115e76",
+  "masked": 9,
+  "code": "# Rosalind: INI — Introduction to the Bioinformatics Armory\n# https://rosalind.info/problems/ini/\n\n████████████████████████ 3 lines masked\n\nlet s = dna\"AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC\"\n\n████████████████████████ 2 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 20 12 17 21\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Armory/MEME": {
+  "sha256": "7a286661bacf75f2ffe34173efd068913e842fc699064c48f2672c7ca6b81efe",
+  "masked": 46,
+  "code": "# Rosalind: MEME — New Motif Discovery\n# https://rosalind.info/problems/meme/\n\n████████████████████████ 46 lines masked"
+ },
+ "Armory/NEED": {
+  "sha256": "e73fb21c5a1332c6eabe1290007e5c6ccfb3a976bf408bdef43b7a360b65ee08",
+  "masked": 23,
+  "code": "# Rosalind: NEED — Pairwise Global Alignment\n# https://rosalind.info/problems/need/\n\n████████████████████████ 3 lines masked\n\nlet ids = [\"JX205496.1\", \"JX469991.1\"]\n\n████████████████████████ 13 lines masked\n\nprintln(\"Expected: 257\")\n\n████████████████████████ 7 lines masked"
+ },
+ "Armory/ORFR": {
+  "sha256": "6ca4e4d23407b399e02daf3479d9917e130e80df5f537c2b659eebf050190713",
+  "masked": 21,
+  "code": "# Rosalind: ORFR — Finding Genes with ORFs\n# https://rosalind.info/problems/orfr/\n\n████████████████████████ 3 lines masked\n\nlet s = dna\"AGCCATGTAGCTAACTCAGGTTACATGGGGATGACCCCGCGACTTGGATTAGAGTCTCTTTTGGAATAAGCCTGAATGATCCGAGTAGCATCTCAG\"\n\n████████████████████████ 11 lines masked\n\nprintln(\"Result:   \" + str(result))\n\n████████████████████████ 7 lines masked"
+ },
+ "Armory/PHRE": {
+  "sha256": "86085eb37b0021b89835f61b87d162c13c0add480ea7855ee6713c53860dce6d",
+  "masked": 23,
+  "code": "# Rosalind: PHRE — Read Quality Distribution\n# https://rosalind.info/problems/phre/\n\n████████████████████████ 3 lines masked\n\nlet threshold = 28\n\n████████████████████████ 16 lines masked\n\nprintln(\"Expected: 1\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Armory/PTRA": {
+  "sha256": "f376d4bc08bda4d4a105ccf54d5eb157f0b9cc788f0d6b6502ed71508f0fba1e",
+  "masked": 17,
+  "code": "# Rosalind: PTRA — Protein Translation\n# https://rosalind.info/problems/ptra/\n\n████████████████████████ 6 lines masked\n\nlet dna_seq = dna\"ATGGCCATGGCGCCCAGAACTGAGATCAATAGTACCCGTATTAACGGGTGA\"\nlet expected_protein = protein\"MAMAPRTEINSTRING\"\n\n████████████████████████ 7 lines masked\n\nprintln(\"Expected:   1\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Armory/RVCO": {
+  "sha256": "016e928e9aae9746981a7cc14025d0bcd5abec4cc1375da554f5d32a6787d959",
+  "masked": 25,
+  "code": "# Rosalind: RVCO — Complementing a Strand of DNA\n# https://rosalind.info/problems/rvco/\n\n████████████████████████ 14 lines masked\n\nprintln(\"Expected: 1\")\n\n████████████████████████ 11 lines masked"
+ },
+ "Armory/SUBO": {
+  "sha256": "b36325355e53d40a8427272f439719d28efa6f59cbdbee18c972ec378b5c65c4",
+  "masked": 68,
+  "code": "# Rosalind: SUBO — Suboptimal Local Alignment\n# https://rosalind.info/problems/subo/\n\n████████████████████████ 3 lines masked\n\nlet seq1 = \"GACTCCTTTGTTTGCCTTAAATAGATACATATTTACTCTTGACTCTTTTGTTGGCCTTAAATAGATACATATTTGTGCGACTCCACGAGTGATTCGTA\"\nlet seq2 = \"ATGGACTCCTTTGTTTGCCTTAAATAGATACATATTCAACAAGTGTGCACTTAGCCTTGCCGACTCCTTTGTTTGCCTTAAATAGATACATATTTG\"\n\n████████████████████████ 61 lines masked\n\nprintln(\"Expected: 2 2\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Armory/TFSQ": {
+  "sha256": "aa141485f205a652520531065402cb2a9e1b72acc870380da3298dc016440ae7",
+  "masked": 17,
+  "code": "# Rosalind: TFSQ — FASTQ Format Introduction\n# https://rosalind.info/problems/tfsq/\n\n████████████████████████ 8 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 2 lines masked\n\nprintln(\"Expected:\")\n\n████████████████████████ 7 lines masked"
+ },
+ "Bioinformatics Stronghold/AFRQ": {
+  "sha256": "050b8f0e438c145a2ad74af7931559b742391bf50eaf92550a60ace8c54fe735",
+  "masked": 18,
+  "code": "# Rosalind: AFRQ — Counting Disease Carriers\n# https://rosalind.info/problems/afrq/\n\n████████████████████████ 5 lines masked\n\nlet homozygous_recessive = [0.1, 0.25, 0.5]\n\n████████████████████████ 8 lines masked\n\nprintln(\"Expected: 0.532 0.75 0.914\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Bioinformatics Stronghold/ALPH": {
+  "sha256": "2e7f96b97bbe430c26a3e1e2b0a5d33d0576f8755ac626c5997f6ebf7d2d87af",
+  "masked": 96,
+  "code": "# Rosalind: ALPH — Alignment-Based Phylogeny\n# https://rosalind.info/problems/alph/\n\n████████████████████████ 96 lines masked"
+ },
+ "Bioinformatics Stronghold/ASMQ": {
+  "sha256": "3a8b164ae5e6f091d7a479875f93a20ac9a43df00572c4174ffd61b66ddf4ec6",
+  "masked": 32,
+  "code": "# Rosalind: ASMQ — Assessing Assembly Quality with N50 and N75\n# https://rosalind.info/problems/asmq/\n\n████████████████████████ 28 lines masked\n\nprintln(\"Expected: 7 6\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Bioinformatics Stronghold/ASPC": {
+  "sha256": "af42cba78e85ca9ed261c491d7b5588afa00c9c3b34270d280894adc5933a53c",
+  "masked": 25,
+  "code": "# Rosalind: ASPC — Introduction to Alternative Splicing\n# https://rosalind.info/problems/aspc/\n\n████████████████████████ 3 lines masked\n\nlet n = 6\nlet m = 3\nlet modulus = 1000000\n\n████████████████████████ 20 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 42\")\n\n████████████████████████ 1 line masked\n\n    assert result == 42, \"ASPC: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/CAT": {
+  "sha256": "e639abaae58990f23ed62e224610258a706b96021ee5daf6a614ffee3b3aae42",
+  "masked": 26,
+  "code": "# Rosalind: CAT — Catalan Numbers and RNA Secondary Structures\n# https://rosalind.info/problems/cat/\n\n████████████████████████ 4 lines masked\n\nlet s = \"AUAU\"\nlet modulus = 1000000\n\n████████████████████████ 20 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 2\")\n\n████████████████████████ 1 line masked\n\n    assert result == 2, \"CAT: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/CHBP": {
+  "sha256": "0586b6289527f66c13f571ad023bbdbe085750d5e87b0a4e4e89134c9de8913c",
+  "masked": 85,
+  "code": "# Rosalind: CHBP — Character-Based Phylogeny\n# https://rosalind.info/problems/chbp/\n\n████████████████████████ 3 lines masked\n\nlet taxa = [\"cat\", \"dog\", \"elephant\", \"mouse\", \"rabbit\", \"rat\"]\nlet characters = [\"011101\", \"001101\", \"001100\"]\n\n████████████████████████ 82 lines masked"
+ },
+ "Bioinformatics Stronghold/CNTQ": {
+  "sha256": "2bbb109deb5a4e328eea8193dc7d5ee632d7f67f1396a2e514518f79828f71e6",
+  "masked": 41,
+  "code": "# Rosalind: CNTQ — Counting Quartets\n# https://rosalind.info/problems/cntq/\n\n████████████████████████ 3 lines masked\n\nlet taxa = [\"lobster\", \"cat\", \"dog\", \"caterpillar\", \"elephant\", \"mouse\"]\n\n████████████████████████ 18 lines masked\n\nprintln(\"Expected: 15\")\n\n████████████████████████ 20 lines masked"
+ },
+ "Bioinformatics Stronghold/CONS": {
+  "sha256": "eb51697242b6e9df983786d6daa8298a174494382d09a710c4e29e276a2b879d",
+  "masked": 30,
+  "code": "# Rosalind: CONS — Consensus and Profile\n# https://rosalind.info/problems/cons/\n\n████████████████████████ 24 lines masked\n\nprintln(\"Expected: ATGCAACT\")\n\n████████████████████████ 6 lines masked"
+ },
+ "Bioinformatics Stronghold/CONV": {
+  "sha256": "8267319b22cd9c97c54c9fc5a3359b37263d071206aa5372c7cd6c21456d8db3",
+  "masked": 34,
+  "code": "# Rosalind: CONV — Comparing Spectra with the Spectral Convolution\n# https://rosalind.info/problems/conv/\n\n████████████████████████ 4 lines masked\n\nlet s1 = [186.07931, 287.12699, 548.20532, 580.18077, 681.22845, 706.27446, 782.27613, 968.35544, 968.35544]\n\n████████████████████████ 30 lines masked"
+ },
+ "Bioinformatics Stronghold/CORR": {
+  "sha256": "437ef787e13d5458a9168b59fcf16e90f98e58de2d974f39042817e5bf3cf0dc",
+  "masked": 32,
+  "code": "# Rosalind: CORR — Error Correction in Reads\n# https://rosalind.info/problems/corr/\n\n████████████████████████ 5 lines masked\n\nlet reads = [\"TCATC\", \"TTCAT\", \"TCATC\", \"TGAAA\", \"GAGGA\", \"TTTCA\", \"ATCAA\", \"TTGAT\", \"TTTCC\"]\n\n████████████████████████ 20 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: TTCAT->TTGAT, GAGGA->GATGA, TTTCC->TTTCA\")\n\n████████████████████████ 6 lines masked"
+ },
+ "Bioinformatics Stronghold/CSET": {
+  "sha256": "0dbcbe8868500fa8bffb6d0bdeb54829823fff6a5fd205a0358ac301d7bd18b0",
+  "masked": 33,
+  "code": "# Rosalind: CSET — Fixing an Inconsistent Character Set\n# https://rosalind.info/problems/cset/\n\n████████████████████████ 4 lines masked\n\nlet characters = [\"100001\", \"000110\", \"111000\", \"100111\"]\n\n████████████████████████ 18 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 11 lines masked"
+ },
+ "Bioinformatics Stronghold/CSTR": {
+  "sha256": "eedb55876aa652bf6a52b870f61922122f9a5ea486ce796f1c59d80a8bba5004",
+  "masked": 44,
+  "code": "# Rosalind: CSTR — Creating a Character Table from Genetic Strings\n# https://rosalind.info/problems/cstr/\n\n████████████████████████ 29 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 3 lines masked\n\nprintln(\"Expected:\")\n\n████████████████████████ 12 lines masked"
+ },
+ "Bioinformatics Stronghold/CTBL": {
+  "sha256": "c01432ae8ccd10333a75cbcaaad1378b5faa32cbe564922b43831a6dede225bd",
+  "masked": 79,
+  "code": "# Rosalind: CTBL — Creating a Character Table\n# https://rosalind.info/problems/ctbl/\n\n████████████████████████ 4 lines masked\n\nlet newick = \"(dog,((elephant,mouse),robot),cat);\"\n\n████████████████████████ 69 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 00110 and 00111\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Bioinformatics Stronghold/CTEA": {
+  "sha256": "9ffd48a9a29fb91553638741c8589708a828618ff64c9931ac1c57294aa98125",
+  "masked": 55,
+  "code": "# Rosalind: CTEA — Counting Optimal Alignments\n# https://rosalind.info/problems/ctea/\n\n████████████████████████ 3 lines masked\n\nlet s = \"PLEASANTLY\"\nlet t = \"MEANLY\"\nlet modulus = 134217727\n\n████████████████████████ 46 lines masked\n\nprintln(\"Result:   \" + str(result))\n\n████████████████████████ 3 lines masked\n\n    assert result == 4, \"CTEA: got \" + str(result)\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/CUNR": {
+  "sha256": "e7d4982848548e3747d904f5e25ee1071ea277f369bce8d83bd080a717ec5dfe",
+  "masked": 10,
+  "code": "# Rosalind: CUNR — Counting Unrooted Binary Trees\n# https://rosalind.info/problems/cunr/\n\n████████████████████████ 4 lines masked\n\nlet n = 5\nlet modulus = 1000000\n\n████████████████████████ 3 lines masked\n\nprintln(\"Result:   \" + str(result))\n\n████████████████████████ 2 lines masked\n\n    assert result == 15, \"CUNR: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/DBRU": {
+  "sha256": "987c15aff98b951dc74c566035b5035936d51f57031d88c42c400254dd307b49",
+  "masked": 20,
+  "code": "# Rosalind: DBRU — Constructing a De Bruijn Graph\n# https://rosalind.info/problems/dbru/\n\n████████████████████████ 4 lines masked\n\nlet reads = [\"TGAT\", \"CATG\", \"TCAT\", \"ATGC\", \"CATC\", \"CATC\"]\n\n████████████████████████ 16 lines masked"
+ },
+ "Bioinformatics Stronghold/DNA": {
+  "sha256": "fff96bed86494664efbecaa94174fcfb6fc42c1a3c4fa19b6c44897ff764b5dc",
+  "masked": 8,
+  "code": "# Rosalind: DNA — Counting DNA Nucleotides\n# https://rosalind.info/problems/dna/\n\n████████████████████████ 3 lines masked\n\nlet s = dna\"AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC\"\n\n████████████████████████ 2 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 20 12 17 21\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/EBIN": {
+  "sha256": "a3f1ee944ce395887dfa4e7dcb3cc8b67ae979a4dfea3bb0a33d7c2f8bc60129",
+  "masked": 14,
+  "code": "# Rosalind: EBIN — Wright-Fisher's Expected Behavior\n# https://rosalind.info/problems/ebin/\n\n████████████████████████ 4 lines masked\n\nlet n = 17\nlet probabilities = [0.1, 0.2, 0.3]\n\n████████████████████████ 5 lines masked\n\nprintln(\"Expected: 1.7 3.4 5.1\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Bioinformatics Stronghold/EDIT": {
+  "sha256": "57a39ffc437963b91516fd0537c47f28cc441755f559e2ee1b82a42284368ee4",
+  "masked": 8,
+  "code": "# Rosalind: EDIT — Edit Distance\n# https://rosalind.info/problems/edit/\n\n████████████████████████ 3 lines masked\n\nlet s = \"PLEASANTLY\"\nlet t = \"MEANLY\"\n\n████████████████████████ 2 lines masked\n\nprintln(\"Expected: 5\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/EDTA": {
+  "sha256": "a525ecf9c54973921974a070ead15760dcc9cd1d644e6df3a21b6bf7051470ab",
+  "masked": 67,
+  "code": "# Rosalind: EDTA — Edit Distance Alignment\n# https://rosalind.info/problems/edta/\n\n████████████████████████ 3 lines masked\n\nlet s = \"PRETTY\"\nlet t = \"PRTTEIN\"\n\n████████████████████████ 64 lines masked"
+ },
+ "Bioinformatics Stronghold/EUBT": {
+  "sha256": "8a911844d27548c3a925867322a02d17780572e9c0db5e8199cd6af835ba5292",
+  "masked": 90,
+  "code": "# Rosalind: EUBT — Enumerating Unrooted Binary Trees\n# https://rosalind.info/problems/eubt/\n\n████████████████████████ 3 lines masked\n\nlet taxa = [\"dog\", \"cat\", \"mouse\", \"elephant\"]\n\n████████████████████████ 50 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 37 lines masked"
+ },
+ "Bioinformatics Stronghold/EVAL": {
+  "sha256": "89185b498eeacfd2bb2ef8bc5082d7720153425a76a59741084f8df925dab29f",
+  "masked": 23,
+  "code": "# Rosalind: EVAL — Expected Number of Restriction Sites\n# https://rosalind.info/problems/eval/\n\n████████████████████████ 4 lines masked\n\nlet n = 10\nlet s = \"AG\"\nlet gc_contents = [0.25, 0.5, 0.75]\n\n████████████████████████ 14 lines masked\n\nprintln(\"Expected: 0.422 0.563 0.422\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Bioinformatics Stronghold/FIB": {
+  "sha256": "ae6ad2b426519560bda8603d8dec30a6beb62468370422a00b9076aade5cc79b",
+  "masked": 19,
+  "code": "# Rosalind: FIB — Rabbits and Recurrence Relations\n# https://rosalind.info/problems/fib/\n\n████████████████████████ 4 lines masked\n\nlet n = 5\nlet k = 3\n\n████████████████████████ 13 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 19\")\n\n████████████████████████ 1 line masked\n\n    assert result == 19, \"FIB: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/FIBD": {
+  "sha256": "e572a0ba553ada789719eb730bda2b3d1a7ac46ded19d52e3422f6455dc2bbca",
+  "masked": 19,
+  "code": "# Rosalind: FIBD — Mortal Fibonacci Rabbits\n# https://rosalind.info/problems/fibd/\n\n████████████████████████ 4 lines masked\n\nlet n = 6\nlet m = 3\n\n████████████████████████ 13 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 4\")\n\n████████████████████████ 1 line masked\n\n    assert result == 4, \"FIBD: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/FOUN": {
+  "sha256": "b93f668e8cb1b9288922f5f4c966c8dc479311e5ea5b49b0051582a41c9e3d00",
+  "masked": 50,
+  "code": "# Rosalind: FOUN — The Founder Effect and Genetic Drift\n# https://rosalind.info/problems/foun/\n\n████████████████████████ 5 lines masked\n\nlet n = 4\nlet counts = [0, 1, 2]\n\n████████████████████████ 45 lines masked"
+ },
+ "Bioinformatics Stronghold/FULL": {
+  "sha256": "1c8bd93084642723610430dceb1cdf8698e579292c15069c2a01d3221f015708",
+  "masked": 78,
+  "code": "# Rosalind: FULL — Inferring Peptide from Full Spectrum\n# https://rosalind.info/problems/full/\n\n████████████████████████ 64 lines masked\n\nprintln(\"Expected: KEKEP\")\n\n████████████████████████ 14 lines masked"
+ },
+ "Bioinformatics Stronghold/GAFF": {
+  "sha256": "b2ce86cbb8ac79abbb20bf9ad6e2cfb6743297608d228fa110ded6ea1172371e",
+  "masked": 51,
+  "code": "# Rosalind: GAFF — Global Alignment with Scoring Matrix and Affine Gap Penalty\n# https://rosalind.info/problems/gaff/\n\n████████████████████████ 4 lines masked\n\nlet s = \"PRTEINS\"\nlet t = \"PRTWPSEIN\"\nlet gap_open = -11.0\nlet gap_extend = -1.0\n\n████████████████████████ 44 lines masked\n\nprintln(\"Expected: 8\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/GASM": {
+  "sha256": "b57387698c7de311cbec4559c30a6a60f04232997f4480c30eabe104b42c6c20",
+  "masked": 81,
+  "code": "# Rosalind: GASM — Genome Assembly Using Reads\n# https://rosalind.info/problems/gasm/\n\n████████████████████████ 5 lines masked\n\nlet reads = [\"AATCT\", \"TGTAA\", \"GATTA\", \"ACAGA\"]\n\n████████████████████████ 76 lines masked"
+ },
+ "Bioinformatics Stronghold/GC": {
+  "sha256": "86ada48e4a5c312c04281e60707aad73c3a391dc0921795e9779e50776250262",
+  "masked": 15,
+  "code": "# Rosalind: GC — Computing GC Content\n# https://rosalind.info/problems/gc/\n\n████████████████████████ 11 lines masked\n\nprintln(\"Expected: Rosalind_0808 60.919540\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Bioinformatics Stronghold/GCON": {
+  "sha256": "21e7cb16a2b087b0260cc1e34961e01b7630af923683c232c28d4791e0c41663",
+  "masked": 54,
+  "code": "# Rosalind: GCON — Global Alignment with Constant Gap Penalty\n# https://rosalind.info/problems/gcon/\n\n████████████████████████ 4 lines masked\n\nlet s = \"PLEASANTLY\"\nlet t = \"MEANLY\"\nlet gap_open = -5.0\nlet gap_extend = 0.0\n\n████████████████████████ 50 lines masked"
+ },
+ "Bioinformatics Stronghold/GLOB": {
+  "sha256": "4dbbbc24d5e773b52f9ebe4fbe3ddab382c7469646e124b727d64f767406c942",
+  "masked": 38,
+  "code": "# Rosalind: GLOB — Global Alignment with Scoring Matrix\n# https://rosalind.info/problems/glob/\n\n████████████████████████ 4 lines masked\n\nlet s = \"PLEASANTLY\"\nlet t = \"MEANLY\"\nlet gap = -5.0\n\n████████████████████████ 31 lines masked\n\nprintln(\"Expected: 8\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/GREP": {
+  "sha256": "b91541ad80f7c4a64ea53e033d0b9716e25b9b6c0f14a966be3c28418bcef1d1",
+  "masked": 78,
+  "code": "# Rosalind: GREP — Genome Assembly with Perfect Coverage and Repeats\n# https://rosalind.info/problems/grep/\n\n████████████████████████ 57 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: CAGTTCAATTTGGCGTT CAGTTCAATTGGCGTTT CAGTTTCAATTGGCGTT\")\n\n████████████████████████ 20 lines masked"
+ },
+ "Bioinformatics Stronghold/GRPH": {
+  "sha256": "d7dd081b518abd112ed1c7cfd4e3008b1ecdf05520e54c0c03557a3379fd6e14",
+  "masked": 26,
+  "code": "# Rosalind: GRPH — Overlap Graphs\n# https://rosalind.info/problems/grph/\n\n████████████████████████ 4 lines masked\n\nlet k = 3\n\n████████████████████████ 14 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 8 lines masked"
+ },
+ "Bioinformatics Stronghold/HAMM": {
+  "sha256": "421db1a2567bf8be7a6c063248a66bba9cbe0679d377e1f0070c7e4a803a80b6",
+  "masked": 8,
+  "code": "# Rosalind: HAMM — Counting Point Mutations\n# https://rosalind.info/problems/hamm/\n\n████████████████████████ 3 lines masked\n\nlet s = dna\"GAGCCTACTAACGGGAT\"\nlet t = dna\"CATCGTAATGACGGCCT\"\n\n████████████████████████ 2 lines masked\n\nprintln(\"Expected: 7\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/IEV": {
+  "sha256": "df866bd932404e226262ee14981347ecf943dde9261d514d97ec5e96e60d7d41",
+  "masked": 13,
+  "code": "# Rosalind: IEV — Calculating Expected Offspring\n# https://rosalind.info/problems/iev/\n\n████████████████████████ 4 lines masked\n\nlet couples = [1, 0, 0, 1, 0, 1]\n\n████████████████████████ 7 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 3.5\")\n\n████████████████████████ 1 line masked\n\n    assert result == 3.5, \"IEV: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/INDC": {
+  "sha256": "93be99f76a524bbd152cf39c1c4763131ba11899b2631d180c2ecf3184ab3168",
+  "masked": 41,
+  "code": "# Rosalind: INDC — Independent Segregation of Chromosomes\n# https://rosalind.info/problems/indc/\n\n████████████████████████ 4 lines masked\n\nlet n = 5\n\n████████████████████████ 37 lines masked"
+ },
+ "Bioinformatics Stronghold/INOD": {
+  "sha256": "d01b4f97cb366cc8eaaa5cd782bb45b762d6d381d658d857ef12711124a1669f",
+  "masked": 8,
+  "code": "# Rosalind: INOD — Counting Phylogenetic Ancestors\n# https://rosalind.info/problems/inod/\n\n████████████████████████ 3 lines masked\n\nlet n = 4\n\n████████████████████████ 3 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 2\")\n\n████████████████████████ 1 line masked\n\n    assert result == 2, \"INOD: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/IPRB": {
+  "sha256": "283b4bcf4b6b24c3e5981f039cb396fff2d1d5ef9df0d096a3a0ba627ba068b1",
+  "masked": 19,
+  "code": "# Rosalind: IPRB — Mendel's First Law\n# https://rosalind.info/problems/iprb/\n\n████████████████████████ 5 lines masked\n\nlet k = 2.0\nlet m = 2.0\nlet n = 2.0\n\n████████████████████████ 11 lines masked\n\nprintln(\"Expected: 0.78333\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/ITWV": {
+  "sha256": "5ed2bbd467d0f1eb59a42826b9ba7145505f72a7a995c8cf9f2eefd873ef0757",
+  "masked": 77,
+  "code": "# Rosalind: ITWV — Finding Disjoint Motifs in a Gene\n# https://rosalind.info/problems/itwv/\n\n████████████████████████ 4 lines masked\n\nlet text = \"GACCACGGTT\"\nlet patterns = [\"ACAG\", \"GT\", \"CCG\"]\n\n████████████████████████ 55 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 0 0 1 / 0 1 0 / 1 0 0\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Bioinformatics Stronghold/KMER": {
+  "sha256": "a03de79c69fbbb8d1f5387abc0456e877fb5dd0a304b63632ac3eee8d1b2ac04",
+  "masked": 47,
+  "code": "# Rosalind: KMER - k-Mer Composition\n# https://rosalind.info/problems/kmer/\n\n████████████████████████ 11 lines masked\n\nlet s = \"CTTCGAAAGTTTGGGCCGAGTCTTACAGTCGGTCTTGAAGCAAAGTAACGAACTCCACGG\"\n\n████████████████████████ 36 lines masked"
+ },
+ "Bioinformatics Stronghold/KMP": {
+  "sha256": "dfffd295dbb162241ff59d408e289a7dfa3d562eb85bbba100ee225764fec3e3",
+  "masked": 22,
+  "code": "# Rosalind: KMP — Speeding Up Motif Finding\n# https://rosalind.info/problems/kmp/\n\n████████████████████████ 4 lines masked\n\nlet s = \"CAGCATGGTATCACAGCAGAG\"\n\n████████████████████████ 15 lines masked\n\nprintln(\"Expected: 0 0 0 1 2 0 0 0 0 0 0 1 2 1 2 3 4 5 3 0 0\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/KSIM": {
+  "sha256": "c2fa7c4206c1cb36f94114584dff1a821ce5205a4e1d83dd047c9929a1098774",
+  "masked": 38,
+  "code": "# Rosalind: KSIM — Finding All Similar Motifs\n# https://rosalind.info/problems/ksim/\n\n████████████████████████ 3 lines masked\n\nlet k = 2\nlet motif = \"ACGTAG\"\nlet sequence = \"ACGGATCGGCATCGT\"\n\n████████████████████████ 14 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 1 4 / 1 5 / 1 6\")\n\n████████████████████████ 20 lines masked"
+ },
+ "Bioinformatics Stronghold/LAFF": {
+  "sha256": "9d2b1a2c47d8a1424b4434057db8d4196f587aa86bfc40939dbf7376fab73f3a",
+  "masked": 26,
+  "code": "# Rosalind: LAFF — Local Alignment with Affine Gap Penalty\n# https://rosalind.info/problems/laff/\n\n████████████████████████ 4 lines masked\n\nlet s = \"PLEASANTLY\"\nlet t = \"MEANLY\"\n\n████████████████████████ 17 lines masked\n\nprintln(\"Expected: 12 / LEAS / MEAN\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Bioinformatics Stronghold/LCSM": {
+  "sha256": "56c15c21962236d3f0285d5c45dd7ac3a8d26ffec1b7eeaa29bdc6cc7d621a0b",
+  "masked": 31,
+  "code": "# Rosalind: LCSM — Finding a Shared Motif\n# https://rosalind.info/problems/lcsm/\n\n████████████████████████ 3 lines masked\n\nlet strings = [\"GATTACA\", \"TAGACCA\", \"ATACA\"]\n\n████████████████████████ 28 lines masked"
+ },
+ "Bioinformatics Stronghold/LCSQ": {
+  "sha256": "56cff19c189ab9c729d642a5ef81c67ea00a21832eeb526b06ed69567e11987f",
+  "masked": 62,
+  "code": "# Rosalind: LCSQ — Finding a Shared Spliced Motif\n# https://rosalind.info/problems/lcsq/\n\n████████████████████████ 3 lines masked\n\nlet s = \"AACCTTGG\"\nlet t = \"ACACTGTGA\"\n\n████████████████████████ 59 lines masked"
+ },
+ "Bioinformatics Stronghold/LEXF": {
+  "sha256": "2ec188e6b550b74c93bc6162f47dcfc9bae6766ab1b5cade14f3c201c4a6cdbe",
+  "masked": 24,
+  "code": "# Rosalind: LEXF — Enumerating k-mers Lexicographically\n# https://rosalind.info/problems/lexf/\n\n████████████████████████ 4 lines masked\n\nlet alphabet = [\"A\", \"C\", \"G\", \"T\"]\nlet n = 2\n\n████████████████████████ 11 lines masked\n\nprintln(\"Expected: 16 words, first four: AA AC AG AT\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Bioinformatics Stronghold/LEXV": {
+  "sha256": "5f645c0073ed0f09ab83b31e3833c476adb9175ebc0e761fe0756be6a0c32173",
+  "masked": 26,
+  "code": "# Rosalind: LEXV — Ordering Strings of Varying Length Lexicographically\n# https://rosalind.info/problems/lexv/\n\n████████████████████████ 4 lines masked\n\nlet alphabet = [\"D\", \"N\", \"A\"]\nlet n = 3\n\n████████████████████████ 16 lines masked\n\nprintln(\"Expected: 39 strings, starting D DD DDD DDN DDA DN DND DNN\")\n\n████████████████████████ 6 lines masked"
+ },
+ "Bioinformatics Stronghold/LGIS": {
+  "sha256": "78c6d582d14a7b4629ca02091379584e47567102eded80a054e302cc8e294c60",
+  "masked": 68,
+  "code": "# Rosalind: LGIS — Longest Increasing Subsequence\n# https://rosalind.info/problems/lgis/\n\n████████████████████████ 3 lines masked\n\nlet permutation = [5, 1, 4, 2, 3]\n\n████████████████████████ 40 lines masked\n\nprintln(\"Expected:   1 2 3  /  5 4 2\")\n\n████████████████████████ 25 lines masked"
+ },
+ "Bioinformatics Stronghold/LIA": {
+  "sha256": "f90042aa4cd60102187d2c556e4cacf838b709f49839b00b9a34407b9ffd0151",
+  "masked": 20,
+  "code": "# Rosalind: LIA — Independent Alleles\n# https://rosalind.info/problems/lia/\n\n████████████████████████ 4 lines masked\n\nlet k = 2\nlet n = 1\n\n████████████████████████ 13 lines masked\n\nprintln(\"Expected: 0.684\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/LING": {
+  "sha256": "1614dc39261eb8955de870c9ceb8cc37aafb8dee05bb8a70372eebc36d1f7250",
+  "masked": 27,
+  "code": "# Rosalind: LING — Linguistic Complexity of a Genome\n# https://rosalind.info/problems/ling/\n\n████████████████████████ 4 lines masked\n\nlet s = \"ATTTGGATT\"\n\n████████████████████████ 15 lines masked\n\nprintln(\"Result:   \" + str(result))\n\n████████████████████████ 5 lines masked\n\n    assert result == 0.875, \"LING: got \" + str(result)\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/LOCA": {
+  "sha256": "b27f253de5896ea1fc7a131986e34574ff8db27dc65f72edf4cae9cebc72d840",
+  "masked": 40,
+  "code": "# Rosalind: LOCA — Local Alignment with Scoring Matrix\n# https://rosalind.info/problems/loca/\n\n████████████████████████ 4 lines masked\n\nlet s = \"MEANLYPRTEINSTRING\"\nlet t = \"PLEASANTLYEINSTEIN\"\nlet gap = -5.0\n\n████████████████████████ 33 lines masked\n\nprintln(\"Expected: 23\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/LONG": {
+  "sha256": "f73f1a003676a84c3a594a3e2ddbbe72961c3f2e62a8635f534e8cf08b2fe1c2",
+  "masked": 41,
+  "code": "# Rosalind: LONG — Genome Assembly as Shortest Superstring\n# https://rosalind.info/problems/long/\n\n████████████████████████ 4 lines masked\n\nlet reads = [\"ATTAGACCTG\", \"CCTGCCGGAA\", \"AGACCTGCCG\", \"GCCGGAATAC\"]\n\n████████████████████████ 34 lines masked\n\nprintln(\"Expected: ATTAGACCTGCCGGAATAC\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/LREP": {
+  "sha256": "4598c7ba3b196a933e313c6a1ed2c65792e1a303a5c5e5527c5478508282991a",
+  "masked": 86,
+  "code": "# Rosalind: LREP — Finding the Longest Multiple Repeat\n# https://rosalind.info/problems/lrep/\n\n████████████████████████ 4 lines masked\n\nlet s = \"CATACATAC$\"\nlet k = 2\n\n████████████████████████ 76 lines masked\n\nprintln(\"Expected: CATAC\")\n\n████████████████████████ 6 lines masked"
+ },
+ "Bioinformatics Stronghold/MEND": {
+  "sha256": "260ec9d94a68fa4c0ff8d46c5ae5bc978bc2d781842fef18971cda9fddb08c4e",
+  "masked": 89,
+  "code": "# Rosalind: MEND — Inferring Genotype from a Pedigree\n# https://rosalind.info/problems/mend/\n\n████████████████████████ 4 lines masked\n\nlet newick = \"((((Aa,aa),(Aa,Aa)),((aa,aa),(AA,Aa))),(((aa,AA),(aa,Aa)),((aa,aa),(aa,AA))));\"\n\n████████████████████████ 72 lines masked\n\nprintln(\"Expected: 0.117 0.453 0.430\")\n\n████████████████████████ 13 lines masked"
+ },
+ "Bioinformatics Stronghold/MGAP": {
+  "sha256": "d99a174c2a67afe6708a4a379aae361357c3387dd0ff40f1940c593d75c96b97",
+  "masked": 19,
+  "code": "# Rosalind: MGAP — Maximizing the Gap Symbols of an Optimal Alignment\n# https://rosalind.info/problems/mgap/\n\n████████████████████████ 4 lines masked\n\nlet s = dna\"AACGTA\"\nlet t = dna\"ACACCTA\"\n\n████████████████████████ 9 lines masked\n\nprintln(\"Expected: 3\")\n\n████████████████████████ 6 lines masked"
+ },
+ "Bioinformatics Stronghold/MMCH": {
+  "sha256": "b7f4d49eb15550d46ed46db4461f57d7440aa94e901510eb80398051bf2aa42a",
+  "masked": 21,
+  "code": "# Rosalind: MMCH — Maximum Matchings and RNA Secondary Structures\n# https://rosalind.info/problems/mmch/\n\n████████████████████████ 3 lines masked\n\nlet s = \"AUGCUUC\"\n\n████████████████████████ 16 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 6\")\n\n████████████████████████ 1 line masked\n\n    assert result == 6, \"MMCH: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/MOTZ": {
+  "sha256": "cab7f5a7882774b81c2bce86fdd9dc940cc7fb8cc06ffd62b9f94e040c5f0caf",
+  "masked": 25,
+  "code": "# Rosalind: MOTZ — Motzkin Numbers and RNA Secondary Structures\n# https://rosalind.info/problems/motz/\n\n████████████████████████ 4 lines masked\n\nlet s = \"AUAU\"\nlet modulus = 1000000\n\n████████████████████████ 19 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 7\")\n\n████████████████████████ 1 line masked\n\n    assert result == 7, \"MOTZ: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/MPRT": {
+  "sha256": "c43a350e65abd00d8f76288e4e2d08ecafa54e00b755ac2b113b80e7bf680792",
+  "masked": 58,
+  "code": "# Rosalind: MPRT — Finding a Protein Motif\n# https://rosalind.info/problems/mprt/\n\n████████████████████████ 7 lines masked\n\nlet ids = [\"A2Z669\", \"B5ZC00\", \"P07204_TRBM_HUMAN\", \"P20840_SAG1_YEAST\"]\n\n████████████████████████ 23 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 4 lines masked\n\nprintln(\"Expected: B5ZC00 85 118 142 306 395\")\n\n████████████████████████ 24 lines masked"
+ },
+ "Bioinformatics Stronghold/MREP": {
+  "sha256": "f7bdfbf499e6bf207ff5ade2c7fd08d252df6507f0fcf72f937f4df10d398eac",
+  "masked": 57,
+  "code": "# Rosalind: MREP — Identifying Maximal Repeats\n# https://rosalind.info/problems/mrep/\n\n████████████████████████ 6 lines masked\n\nlet s = \"TAGAGATAGAATGGGTCCAGAGTTTTGTAATTTCCATGGGTCCAGAGTTTTGTAATTTATTATATAGAGATAGAATGGGTCCAGAGTTTTGTAATTTCCATGGGTCCAGAGTTTTGTAATTTAT\"\nlet minimum = 20\n\n████████████████████████ 39 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 3 lines masked\n\nprintln(\"Expected:\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Bioinformatics Stronghold/MRNA": {
+  "sha256": "c6c0ab030661446f793cb573171bdc08c93f00f8dcf2db59d761613534c6e0fc",
+  "masked": 16,
+  "code": "# Rosalind: MRNA — Inferring mRNA from Protein\n# https://rosalind.info/problems/mrna/\n\n████████████████████████ 4 lines masked\n\nlet protein_string = \"MA\"\n\n████████████████████████ 10 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 12\")\n\n████████████████████████ 1 line masked\n\n    assert result == 12, \"MRNA: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/MULT": {
+  "sha256": "daddc6ddc99392ddf1c57cd1447def52b384be9bc3e8e6289eea4ef294d81ec5",
+  "masked": 90,
+  "code": "# Rosalind: MULT — Multiple Alignment\n# https://rosalind.info/problems/mult/\n\n████████████████████████ 4 lines masked\n\nlet sequences = [\"ATATCCG\", \"TCCG\", \"ATGTACTG\", \"ATGTCTG\"]\n\n████████████████████████ 64 lines masked\n\nprintln(\"Expected: -18\")\n\n████████████████████████ 22 lines masked"
+ },
+ "Bioinformatics Stronghold/NKEW": {
+  "sha256": "f73ddd3e82251117d3216c448b9e2694811bf5b7f2907242dade904405f876a0",
+  "masked": 96,
+  "code": "# Rosalind: NKEW — Newick Format with Edge Weights\n# https://rosalind.info/problems/nkew/\n\n████████████████████████ 92 lines masked\n\nprintln(\"Expected: 75 7\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Bioinformatics Stronghold/NWCK": {
+  "sha256": "05f881ea62a59f1ef0b8d4240e4a3e6d0f5684e8dc5c2d7b87b5f860d8f435ed",
+  "masked": 94,
+  "code": "# Rosalind: NWCK — Distances in Trees\n# https://rosalind.info/problems/nwck/\n\n████████████████████████ 90 lines masked\n\nprintln(\"Expected: 1 2\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Bioinformatics Stronghold/OAP": {
+  "sha256": "2226f2939420092d8a17be279f756dd893406c25e2c4fe3610aa8c5d87da1a4f",
+  "masked": 33,
+  "code": "# Rosalind: OAP — Overlap Alignment\n# https://rosalind.info/problems/oap/\n\n████████████████████████ 4 lines masked\n\nlet s = \"CTAAGGGATTCCGGTAATTAGACAG\"\nlet t = \"ATAGACCATATGTCAGTGACTGTGTAA\"\nlet match_score = 1.0\nlet penalty = -2.0\n\n████████████████████████ 26 lines masked\n\nprintln(\"Expected: 1\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/ORF": {
+  "sha256": "87fab53804a36d3ca738dafa51dc95a8ba8b43edfa98f28c53ece3ebcb0fb168",
+  "masked": 38,
+  "code": "# Rosalind: ORF — Open Reading Frames\n# https://rosalind.info/problems/orf/\n\n████████████████████████ 4 lines masked\n\nlet s = \"AGCCATGTAGCTAACTCAGGTTACATGGGGATGACCCCGCGACTTGGATTAGAGTCTCTTTTGGAATAAGCCTGAATGATCCGAGTAGCATCTCAG\"\n\n████████████████████████ 34 lines masked"
+ },
+ "Bioinformatics Stronghold/OSYM": {
+  "sha256": "f58e60e75e96b4e4eb46eaa990c25dfc3f1f31bee4202ee2f58f4c7bb9220701",
+  "masked": 63,
+  "code": "# Rosalind: OSYM — Isolating Symbols in Alignments\n# https://rosalind.info/problems/osym/\n\n████████████████████████ 5 lines masked\n\nlet first_string = \"ATAGATA\"\nlet second_string = \"ACAGGTA\"\n\n████████████████████████ 41 lines masked\n\nprintln(\"Expected: 3\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Bioinformatics Stronghold/PCOV": {
+  "sha256": "183d422f4181df1f7e0e14afb8de8532ed98b969e727d9c80bea881061478494",
+  "masked": 35,
+  "code": "# Rosalind: PCOV — Genome Assembly with Perfect Coverage\n# https://rosalind.info/problems/pcov/\n\n████████████████████████ 4 lines masked\n\nlet reads = [\"ATTAC\", \"TTACC\", \"TACCA\", \"ACCAT\", \"CCATC\", \"CATCA\", \"ATCAT\", \"TCATT\", \"CATTA\"]\n\n████████████████████████ 31 lines masked"
+ },
+ "Bioinformatics Stronghold/PDPL": {
+  "sha256": "4b975ef7005cc57dce7333d1d58c87b7ae4ead16583a83129bb8f138c8b5860a",
+  "masked": 47,
+  "code": "# Rosalind: PDPL — Creating a Restriction Map\n# https://rosalind.info/problems/pdpl/\n\n████████████████████████ 38 lines masked\n\nprintln(\"Expected: 0 2 4 7 10\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Bioinformatics Stronghold/PDST": {
+  "sha256": "45e11e7c156f7b172f05dd4dfb2cee2cac290b9ab6a1e18e69367ab0b8e51ec8",
+  "masked": 24,
+  "code": "# Rosalind: PDST — Creating a Distance Matrix\n# https://rosalind.info/problems/pdst/\n\n████████████████████████ 15 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Bioinformatics Stronghold/PERM": {
+  "sha256": "d5672c421a063d98b77d63556b294bebc71eccbc434b1ea5db06ea1c61a2ec34",
+  "masked": 29,
+  "code": "# Rosalind: PERM — Enumerating Gene Orders\n# https://rosalind.info/problems/perm/\n\n████████████████████████ 4 lines masked\n\nlet n = 3\n\n████████████████████████ 13 lines masked\n\nprintln(\"Expected: 6\")\n\n████████████████████████ 12 lines masked"
+ },
+ "Bioinformatics Stronghold/PMCH": {
+  "sha256": "4093dda2d7057874ca18d5d349a70d7000f98c8b7898677004e92b8215e92492",
+  "masked": 16,
+  "code": "# Rosalind: PMCH — Perfect Matchings and RNA Secondary Structures\n# https://rosalind.info/problems/pmch/\n\n████████████████████████ 3 lines masked\n\nlet s = \"AGCUAGUCAU\"\n\n████████████████████████ 11 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 12\")\n\n████████████████████████ 1 line masked\n\n    assert result == 12, \"PMCH: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/PPER": {
+  "sha256": "3370113515982b0c468656e56621b936ff94677bf00d3b6cc6917fe6c8817464",
+  "masked": 7,
+  "code": "# Rosalind: PPER — Partial Permutations\n# https://rosalind.info/problems/pper/\n\n████████████████████████ 3 lines masked\n\nlet n = 21\nlet k = 7\nlet modulus = 1000000\n\n████████████████████████ 2 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 51200\")\n\n████████████████████████ 1 line masked\n\n    assert result == 51200, \"PPER: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/PROB": {
+  "sha256": "41d866bc69b5ac073e6b9009a7b844d01d51bb4282cd23b08f2fa469684715c7",
+  "masked": 25,
+  "code": "# Rosalind: PROB — Introduction to Random Strings\n# https://rosalind.info/problems/prob/\n\n████████████████████████ 4 lines masked\n\nlet s = \"ACGATACAA\"\nlet gc_contents = [0.129, 0.287, 0.423, 0.476, 0.641, 0.742, 0.783]\n\n████████████████████████ 16 lines masked\n\nprintln(\"Expected: -5.737 -5.217 -5.263 -5.36 -5.958 -6.628 -7.009\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Bioinformatics Stronghold/PROT": {
+  "sha256": "28bd05f7bf4b2dd12cd347423fd872267f0a071b8606dd512b1ba3ae2d990b58",
+  "masked": 9,
+  "code": "# Rosalind: PROT — Translating RNA into Protein\n# https://rosalind.info/problems/prot/\n\n████████████████████████ 3 lines masked\n\nlet s = rna\"AUGGCCAUGGCGCCCAGAACUGAGAUCAAUAGUACCCGUAUUAACGGGUGA\"\n\n████████████████████████ 3 lines masked\n\nprintln(\"Expected: MAMAPRTEINSTRING\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/PRSM": {
+  "sha256": "9245f3cd1b916a5ec3910b72ebe2a6bcf550a81477c16ef5e07f4766126c33d5",
+  "masked": 48,
+  "code": "# Rosalind: PRSM — Matching a Spectrum to a Protein\n# https://rosalind.info/problems/prsm/\n\n████████████████████████ 4 lines masked\n\nlet proteins = [\"GSDMQS\", \"VWICN\", \"IASMQS\", \"PVSMGAD\"]\nlet spectrum = [445.17838, 115.02694, 186.07931, 314.13789, 317.1198, 215.09061]\n\n████████████████████████ 30 lines masked\n\nprintln(\"Expected: 3 and IASMQS\")\n\n████████████████████████ 14 lines masked"
+ },
+ "Bioinformatics Stronghold/PRTM": {
+  "sha256": "f1ef32d13e829da824a05ae26ea792a26abc1fa2102ef6b8458d974b08f09c7a",
+  "masked": 16,
+  "code": "# Rosalind: PRTM — Calculating Protein Mass\n# https://rosalind.info/problems/prtm/\n\n████████████████████████ 3 lines masked\n\nlet protein_string = \"SKADYEK\"\n\n████████████████████████ 10 lines masked\n\nprintln(\"Expected: 821.392\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/QRT": {
+  "sha256": "ea6f1e346cf5b8fca04fe586bacc624ad3be953f438b6ac4c8b431867032b693",
+  "masked": 77,
+  "code": "# Rosalind: QRT — Quartets\n# https://rosalind.info/problems/qrt/\n\n████████████████████████ 3 lines masked\n\nlet taxa = [\"cat\", \"dog\", \"elephant\", \"ostrich\", \"mouse\", \"rabbit\", \"robot\"]\n\n████████████████████████ 46 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 28 lines masked"
+ },
+ "Bioinformatics Stronghold/QRTD": {
+  "sha256": "806309639cc1203b3154180b6ec0db4b49bbad0a130dd4658f1a24752b885c8c",
+  "masked": 59,
+  "code": "# Rosalind: QRTD — Quartet Distance\n# https://rosalind.info/problems/qrtd/\n\n████████████████████████ 3 lines masked\n\nlet taxa = [\"A\", \"B\", \"C\", \"D\", \"E\"]\n\n████████████████████████ 39 lines masked\n\nprintln(\"Expected: 4\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Bioinformatics Stronghold/REAR": {
+  "sha256": "cc8c9b21819cbc04f89ed9ca75c25a2a632f3dd6dd262956926e4b39ebb9976c",
+  "masked": 31,
+  "code": "# Rosalind: REAR — Reversal Distance\n# https://rosalind.info/problems/rear/\n\n████████████████████████ 19 lines masked\n\nprintln(\"Expected: 9 4 5 7 0\")\n\n████████████████████████ 12 lines masked"
+ },
+ "Bioinformatics Stronghold/REVC": {
+  "sha256": "ef5c5c005d6d50499e945f13b652bdd0c0b778ee46d1ca35b0a3823c8c34c589",
+  "masked": 8,
+  "code": "# Rosalind: REVC — Complementing a Strand of DNA\n# https://rosalind.info/problems/revc/\n\n████████████████████████ 3 lines masked\n\nlet s = dna\"AAAACCCGGT\"\n\n████████████████████████ 2 lines masked\n\nprintln(\"Expected: ACCGGGTTTT\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/REVP": {
+  "sha256": "5a3cccde2536cde5af261f18e572fa3bf58f4929f4d995daa15ed3a1b5f0cfc0",
+  "masked": 21,
+  "code": "# Rosalind: REVP — Locating Restriction Sites\n# https://rosalind.info/problems/revp/\n\n████████████████████████ 4 lines masked\n\nlet s = \"TCAATGCATGCGGGTCTATATGCAT\"\n\n████████████████████████ 17 lines masked"
+ },
+ "Bioinformatics Stronghold/RNA": {
+  "sha256": "fc2f30693b96d9972138b0ec8b689e5006d764897685544743876120e3289a71",
+  "masked": 8,
+  "code": "# Rosalind: RNA — Transcribing DNA into RNA\n# https://rosalind.info/problems/rna/\n\n████████████████████████ 3 lines masked\n\nlet t = dna\"GATGGAACTTGACTACGTAAATT\"\n\n████████████████████████ 2 lines masked\n\nprintln(\"Expected: GAUGGAACUUGACUACGUAAAUU\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/RNAS": {
+  "sha256": "83e85ee92e2002f81d026d4af00f6f6bdeb5d4232d8dc309de562f5c4ce9c7e7",
+  "masked": 58,
+  "code": "# Rosalind: RNAS — Wobble Bonding and RNA Secondary Structures\n# https://rosalind.info/problems/rnas/\n\n████████████████████████ 5 lines masked\n\nlet rna_string = \"AUGCUAGUACGGAGCGAGUCUAGCGAGCGAUGUCGUGAGUACUAUAUAUGCGCAUAAGCCACGU\"\n\n████████████████████████ 38 lines masked\n\nprintln(\"Expected: 284850219977421\")\n\n████████████████████████ 15 lines masked"
+ },
+ "Bioinformatics Stronghold/ROOT": {
+  "sha256": "c9d91bf2508b69682aa496d96a9038cf1f07c03bcd3e405607167f9e3e7e9ef4",
+  "masked": 11,
+  "code": "# Rosalind: ROOT — Counting Rooted Binary Trees\n# https://rosalind.info/problems/root/\n\n████████████████████████ 4 lines masked\n\nlet n = 5\nlet modulus = 1000000\n\n████████████████████████ 4 lines masked\n\nprintln(\"Result:   \" + str(result))\n\n████████████████████████ 2 lines masked\n\n    assert result == 105, \"ROOT: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/RSTR": {
+  "sha256": "23eb86536064e7922baf1f1bb76ad3d43665db91eb6d5dc55ce4e1a0674d9fa5",
+  "masked": 26,
+  "code": "# Rosalind: RSTR — Matching Random Motifs\n# https://rosalind.info/problems/rstr/\n\n████████████████████████ 4 lines masked\n\nlet n = 90\nlet gc_fraction = 0.6\nlet s = \"ATAGCCGA\"\n\n████████████████████████ 22 lines masked"
+ },
+ "Bioinformatics Stronghold/RSUB": {
+  "sha256": "5e2ec09289bb1c8907750b36c1ea55fb1c4b532423f667af998408c7b8488f02",
+  "masked": 88,
+  "code": "# Rosalind: RSUB — Identifying Reversing Substitutions\n# https://rosalind.info/problems/rsub/\n\n████████████████████████ 64 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 24 lines masked"
+ },
+ "Bioinformatics Stronghold/SCSP": {
+  "sha256": "f8700fe1a02f9813894767c7d88c46e0db19c44b8cf40e8d82429b32d022f40d",
+  "masked": 66,
+  "code": "# Rosalind: SCSP — Interleaving Two Motifs\n# https://rosalind.info/problems/scsp/\n\n████████████████████████ 3 lines masked\n\nlet s = \"ATCTGAT\"\nlet t = \"TGCATA\"\n\n████████████████████████ 63 lines masked"
+ },
+ "Bioinformatics Stronghold/SETO": {
+  "sha256": "36ea4810b7c3e517ff16e18a37a6051156d84c813a9262e78944c37f2fd51998",
+  "masked": 29,
+  "code": "# Rosalind: SETO — Introduction to Set Operations\n# https://rosalind.info/problems/seto/\n\n████████████████████████ 3 lines masked\n\nlet n = 10\nlet a = [1, 2, 3, 4, 5]\nlet b = [2, 8, 5, 10]\n\n████████████████████████ 11 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 15 lines masked"
+ },
+ "Bioinformatics Stronghold/SEXL": {
+  "sha256": "5f9e78ab2c2cedbbfe6ff6c1997d9b37558a640271ffff88e44bdba758a39cc3",
+  "masked": 14,
+  "code": "# Rosalind: SEXL — Sex-Linked Inheritance\n# https://rosalind.info/problems/sexl/\n\n████████████████████████ 4 lines masked\n\nlet freqs = [0.1, 0.5, 0.8]\n\n████████████████████████ 5 lines masked\n\nprintln(\"Expected: 0.18 0.5 0.32\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Bioinformatics Stronghold/SGRA": {
+  "sha256": "2ac27bf134fea0cad16de93a7dffffc16c8376ee8428e9a82d3c2d71d09fc9a3",
+  "masked": 64,
+  "code": "# Rosalind: SGRA — Using the Spectrum Graph to Infer Peptides\n# https://rosalind.info/problems/sgra/\n\n████████████████████████ 49 lines masked\n\nprintln(\"Expected: WMSPG\")\n\n████████████████████████ 15 lines masked"
+ },
+ "Bioinformatics Stronghold/SIGN": {
+  "sha256": "2c198ab63b2abcc64cb24c87a2256e95212ea69017638b397dff1c89995a9226",
+  "masked": 40,
+  "code": "# Rosalind: SIGN — Enumerating Oriented Gene Orderings\n# https://rosalind.info/problems/sign/\n\n████████████████████████ 4 lines masked\n\nlet n = 2\n\n████████████████████████ 21 lines masked\n\nprintln(\"Expected: 8\")\n\n████████████████████████ 15 lines masked"
+ },
+ "Bioinformatics Stronghold/SIMS": {
+  "sha256": "363ff9c80fdd265e52d30b0d4d976ae6a2fd5ef3af2535f2c4b6471294d9a8d9",
+  "masked": 46,
+  "code": "# Rosalind: SIMS — Finding a Motif with Modifications\n# https://rosalind.info/problems/sims/\n\n████████████████████████ 4 lines masked\n\nlet s = \"GCAAACCATAAGCCCTACGTGCCGCCTGTTTAAACTCGCGAACTGAATCTTCTGCTTCACGGTGAAAGTACCACAATGGTATCACACCCCAAGGAAAC\"\nlet t = \"GCCGTCAGGCTGGTGTCCG\"\n\n████████████████████████ 30 lines masked\n\nprintln(\"Result:   \" + str(result))\n\n████████████████████████ 12 lines masked"
+ },
+ "Bioinformatics Stronghold/SMGB": {
+  "sha256": "c9f317b4fe668225ce998836cc71cbf37a1b4319c66a8487c6043506d571dafb",
+  "masked": 19,
+  "code": "# Rosalind: SMGB — Semiglobal Alignment\n# https://rosalind.info/problems/smgb/\n\n████████████████████████ 4 lines masked\n\nlet s = dna\"CAGCACTTGGATTCTCGG\"\nlet t = dna\"CAGCGTGG\"\n\n████████████████████████ 6 lines masked\n\nprintln(\"Expected: 4\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Bioinformatics Stronghold/SORT": {
+  "sha256": "545f4291cbf2795384031fce8fff9d5a7d1d9e4508e7837051f40d1975ac5f3c",
+  "masked": 40,
+  "code": "# Rosalind: SORT — Sorting by Reversals\n# https://rosalind.info/problems/sort/\n\n████████████████████████ 4 lines masked\n\nlet from_order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nlet to_order = [1, 8, 9, 3, 2, 7, 6, 5, 4, 10]\n\n████████████████████████ 36 lines masked"
+ },
+ "Bioinformatics Stronghold/SPEC": {
+  "sha256": "6c0eba720014f6648e91c94dcfc734b10d3684b288ee866886497e3717f620ef",
+  "masked": 36,
+  "code": "# Rosalind: SPEC — Inferring Protein from Spectrum\n# https://rosalind.info/problems/spec/\n\n████████████████████████ 3 lines masked\n\nlet spectrum = [3524.8542, 3710.9335, 3841.974, 3970.0326, 4041.0697]\n\n████████████████████████ 33 lines masked"
+ },
+ "Bioinformatics Stronghold/SPLC": {
+  "sha256": "ad70d0652ccce0860042a4daafd40101cba84b63ab7c9e621b1b196d4ca98456",
+  "masked": 14,
+  "code": "# Rosalind: SPLC — RNA Splicing\n# https://rosalind.info/problems/splc/\n\n████████████████████████ 3 lines masked\n\nlet pre_mrna = \"ATGGTCTACATAGCTGACAAACAGCACGTAGCAATCGGTCGAATCTCGAGAGGCATATGGTCACATGATCGGTCGAGCGTGTTTCAAAGTTTGCGCCTAG\"\n\n████████████████████████ 8 lines masked\n\nprintln(\"Expected: MVYIADKQHVASREAYGHMFKVCA\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/SPTD": {
+  "sha256": "ecebb50795cb5951d403f210dc4b06301b1dc1087de69cf4dc4583a668c2fb93",
+  "masked": 110,
+  "code": "# Rosalind: SPTD — Phylogeny Comparison with Split Distance\n# https://rosalind.info/problems/sptd/\n\n████████████████████████ 94 lines masked\n\nprintln(\"Result:   \" + str(result))\n\n████████████████████████ 12 lines masked\n\n    assert result == 6, \"SPTD: got \" + str(result)\n\n████████████████████████ 4 lines masked"
+ },
+ "Bioinformatics Stronghold/SSEQ": {
+  "sha256": "ad3eb1d8746bcb51369ee84eae43b43d5b2109254993cd085bd97519d951b49f",
+  "masked": 22,
+  "code": "# Rosalind: SSEQ — Finding a Spliced Motif\n# https://rosalind.info/problems/sseq/\n\n████████████████████████ 4 lines masked\n\nlet s = \"ACGTACGTGACG\"\nlet t = \"GTA\"\n\n████████████████████████ 13 lines masked\n\nprintln(\"Expected: 3 4 5\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Bioinformatics Stronghold/SSET": {
+  "sha256": "f702c774b76b9f297b3f37cfebc0b6ee8d5c50384fc99f2c03bf83e0ca539ee0",
+  "masked": 7,
+  "code": "# Rosalind: SSET — Counting Subsets\n# https://rosalind.info/problems/sset/\n\n████████████████████████ 3 lines masked\n\nlet n = 3\nlet modulus = 1000000\n\n████████████████████████ 2 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 8\")\n\n████████████████████████ 1 line masked\n\n    assert result == 8, \"SSET: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/SUBS": {
+  "sha256": "1c65680ba4989df11c5cfe78b1a8141df9db79b15202f0f6609d1c055f29ebb3",
+  "masked": 9,
+  "code": "# Rosalind: SUBS — Finding a Motif in DNA\n# https://rosalind.info/problems/subs/\n\n████████████████████████ 3 lines masked\n\nlet s = dna\"GATATATGCATATACTT\"\nlet t = dna\"ATAT\"\n\n████████████████████████ 3 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 2 4 10\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/SUFF": {
+  "sha256": "cf736e37d83cd2ad83662816c8bb15bb115439ec3369ac8fc2738a5d08eb4a03",
+  "masked": 70,
+  "code": "# Rosalind: SUFF — Encoding Suffix Trees\n# https://rosalind.info/problems/suff/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ATAAATG$\"\n\n████████████████████████ 67 lines masked"
+ },
+ "Bioinformatics Stronghold/TRAN": {
+  "sha256": "e22d9abf088323fd7f92763539258e2393c4cabe4a32d5df800b085d691575a5",
+  "masked": 15,
+  "code": "# Rosalind: TRAN — Transitions and Transversions\n# https://rosalind.info/problems/tran/\n\n████████████████████████ 3 lines masked\n\nlet s1 = \"GCAACGCACAACGAAAACCCTTAGGGACTGGATTATTTCGTGATCGTTGTAGTTATTGGAAGTACGGGCATCAACCCAGTT\"\nlet s2 = \"TTATCTGACAAAGAAAGCCGTCAACGGCTGGATAATTTCGCGATCGTGCTGGTTACTGGCGGTACGAGTGTTCCTTTGGGT\"\n\n████████████████████████ 9 lines masked\n\nprintln(\"Expected: 1.21428571429\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Bioinformatics Stronghold/TREE": {
+  "sha256": "de9df7744cc646c1b5a5700e4d21e1b28e2b13d16ae9b429d6c48e8b2a7e73e6",
+  "masked": 10,
+  "code": "# Rosalind: TREE — Completing a Tree\n# https://rosalind.info/problems/tree/\n\n████████████████████████ 4 lines masked\n\nlet n = 10\n\n████████████████████████ 4 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 3\")\n\n████████████████████████ 1 line masked\n\n    assert result == 3, \"TREE: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Bioinformatics Stronghold/TRIE": {
+  "sha256": "6c9897a4978f3f32eabe88e36ce0798d0b1e90b1b3bdcec6f724d076848bc8db",
+  "masked": 47,
+  "code": "# Rosalind: TRIE — Introduction to Pattern Matching\n# https://rosalind.info/problems/trie/\n\n████████████████████████ 4 lines masked\n\nlet patterns = [\"ATAGA\", \"ATC\", \"GAT\"]\n\n████████████████████████ 35 lines masked\n\nprintln(\"Expected: 9 edge_list, 10 node_list, starting 1 2 A\")\n\n████████████████████████ 8 lines masked"
+ },
+ "Bioinformatics Stronghold/WFMD": {
+  "sha256": "4ddcdb24b4585b066ac9334e2342227484881c701ee0f7149aaf5dc258386d63",
+  "masked": 26,
+  "code": "# Rosalind: WFMD — The Wright-Fisher Model of Genetic Drift\n# https://rosalind.info/problems/wfmd/\n\n████████████████████████ 5 lines masked\n\nlet n = 4\nlet m = 6\nlet g = 2\nlet k = 1\n\n████████████████████████ 18 lines masked\n\nprintln(\"Expected: 0.772\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Textbook Track/BA10A": {
+  "sha256": "d36af1b8690425ccca94429e2b56b4c730dbace4301e0d8194813cea007ae4d0",
+  "masked": 30,
+  "code": "# Rosalind: BA10A — Compute the Probability of a Hidden Path\n# https://rosalind.info/problems/ba10a/\n\n████████████████████████ 20 lines masked\n\nprintln(\"Expected: 5.017329e-19\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA10B": {
+  "sha256": "2ef3d981046b00f7670550a906369193c1a9202dd8ebc745933ff8eaefcc83cd",
+  "masked": 31,
+  "code": "# Rosalind: BA10B — Compute the Probability of an Outcome Given a Hidden Path\n# https://rosalind.info/problems/ba10b/\n\n████████████████████████ 20 lines masked\n\nprintln(\"Expected: 1.931571e-28\")\n\n████████████████████████ 11 lines masked"
+ },
+ "Textbook Track/BA10C": {
+  "sha256": "080021dba55aab91b788dbaea81f26a1daf40d32b39c0284a52c8e825869663d",
+  "masked": 38,
+  "code": "# Rosalind: BA10C — Implement the Viterbi Algorithm\n# https://rosalind.info/problems/ba10c/\n\n████████████████████████ 26 lines masked\n\nprintln(\"Expected: AAABBAAAAA\")\n\n████████████████████████ 12 lines masked"
+ },
+ "Textbook Track/BA10D": {
+  "sha256": "f50756944c313c0cb0bb721112e72e7e990122ae1fb4f92f17247070a3d7b73e",
+  "masked": 43,
+  "code": "# Rosalind: BA10D — Compute the Probability of a String Emitted by an HMM\n# https://rosalind.info/problems/ba10d/\n\n████████████████████████ 23 lines masked\n\nprintln(\"Expected: 1.100551e-06\")\n\n████████████████████████ 20 lines masked"
+ },
+ "Textbook Track/BA10E": {
+  "sha256": "a86564f675942a0c8f387624e9dd9d93b6c906bc125d3b4417dd2c87380af7c7",
+  "masked": 54,
+  "code": "# Rosalind: BA10E — Construct a Profile HMM\n# https://rosalind.info/problems/ba10e/\n\n████████████████████████ 3 lines masked\n\nlet threshold = 0.289\nlet alphabet = [\"A\", \"B\", \"C\", \"D\", \"E\"]\n\n████████████████████████ 29 lines masked\n\nprintln(\"Expected: S->M1 1.0, M1->M2 0.875, M1->D2 0.125, M2->M3 0.857, M2->D3 0.143\")\n\n████████████████████████ 22 lines masked"
+ },
+ "Textbook Track/BA10F": {
+  "sha256": "353beed0cc6a9ed721e97acb774ba8947e13efe890f950c89ea4dfdf3ae2ee1c",
+  "masked": 58,
+  "code": "# Rosalind: BA10F — Construct a Profile HMM with Pseudocounts\n# https://rosalind.info/problems/ba10f/\n\n████████████████████████ 4 lines masked\n\nlet threshold = 0.358\n\n████████████████████████ 54 lines masked"
+ },
+ "Textbook Track/BA10G": {
+  "sha256": "c58efc1996172f912bf24cd3b39bdd247e7f73734383a5057f588d9ae8277afa",
+  "masked": 32,
+  "code": "# Rosalind: BA10G — Perform a Multiple Sequence Alignment with a Profile HMM\n# https://rosalind.info/problems/ba10g/\n\n████████████████████████ 4 lines masked\n\nlet text = \"AEFDFDC\"\nlet threshold = 0.4\n\n████████████████████████ 19 lines masked\n\nprintln(\"Expected: M1 D2 D3 M4 M5 I5 M6 M7 M8\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Textbook Track/BA10H": {
+  "sha256": "545d3b23456aadcd64c739912023a7681f2eb87718dd7618f63e652fe402d9eb",
+  "masked": 44,
+  "code": "# Rosalind: BA10H — Estimate the Parameters of an HMM\n# https://rosalind.info/problems/ba10h/\n\n████████████████████████ 44 lines masked"
+ },
+ "Textbook Track/BA10I": {
+  "sha256": "392edb596f7ce3d4a48f2d7e4c1891ca23d00f57cb8b2b556d38f63d33b4991f",
+  "masked": 49,
+  "code": "# Rosalind: BA10I — Implement Viterbi Learning\n# https://rosalind.info/problems/ba10i/\n\n████████████████████████ 49 lines masked"
+ },
+ "Textbook Track/BA10J": {
+  "sha256": "8af98aa8c50cb3dc1abb189e0013586813068c66278818f8315268e36c4d4b6e",
+  "masked": 41,
+  "code": "# Rosalind: BA10J — Solve the Soft Decoding Problem\n# https://rosalind.info/problems/ba10j/\n\n████████████████████████ 22 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 19 lines masked"
+ },
+ "Textbook Track/BA10K": {
+  "sha256": "7e6fed1e3d62ed6af27f0cf01c1399046d64edcf304665a209f15641a7bf0011",
+  "masked": 53,
+  "code": "# Rosalind: BA10K — Implement Baum-Welch Learning\n# https://rosalind.info/problems/ba10k/\n\n████████████████████████ 53 lines masked"
+ },
+ "Textbook Track/BA11A": {
+  "sha256": "389a7fb90705eab6456ca3665f53f46de776e963de5225f48a36f2e415765f40",
+  "masked": 56,
+  "code": "# Rosalind: BA11A — Construct the Graph of a Spectrum\n# https://rosalind.info/problems/ba11a/\n\n████████████████████████ 4 lines masked\n\nlet spectrum = [57, 71, 154, 185, 301, 332, 415, 429, 486]\n\n████████████████████████ 31 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 0->57:G 0->71:A 57->154:P 57->185:K 71->185:N 154->301:F\")\n\n████████████████████████ 20 lines masked"
+ },
+ "Textbook Track/BA11B": {
+  "sha256": "b2c9eda1b5ad0c1a2c8a005b6259500dce6907d2638bb194bfd45c4542ee6b8d",
+  "masked": 84,
+  "code": "# Rosalind: BA11B — Implement DecodingIdealSpectrum\n# https://rosalind.info/problems/ba11b/\n\n████████████████████████ 3 lines masked\n\nlet spectrum = [57, 71, 154, 185, 301, 332, 415, 429, 486]\n\n████████████████████████ 81 lines masked"
+ },
+ "Textbook Track/BA11C": {
+  "sha256": "75db78c95c9796a25c600a99fced6559c9a1b13c8b0c1e2282ccc7d95c69ad81",
+  "masked": 32,
+  "code": "# Rosalind: BA11C — Convert a Peptide into a Peptide Vector\n# https://rosalind.info/problems/ba11c/\n\n████████████████████████ 21 lines masked\n\nprintln(\"Expected: 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0 0 0 1\")\n\n████████████████████████ 11 lines masked"
+ },
+ "Textbook Track/BA11D": {
+  "sha256": "4242e8b4935852acd954e86035f1691abb6a2859aa2efb3aa164cb5afd044c7a",
+  "masked": 28,
+  "code": "# Rosalind: BA11D — Convert a Peptide Vector into a Peptide\n# https://rosalind.info/problems/ba11d/\n\n████████████████████████ 14 lines masked\n\nprintln(\"Expected: XZZXX\")\n\n████████████████████████ 14 lines masked"
+ },
+ "Textbook Track/BA11E": {
+  "sha256": "313e21fa1d0e88f60181bf9300b02bce00e7b4058547553015fb7cec03aa4905",
+  "masked": 63,
+  "code": "# Rosalind: BA11E — Sequence a Peptide\n# https://rosalind.info/problems/ba11e/\n\n████████████████████████ 37 lines masked\n\nprintln(\"Expected: XZZXX\")\n\n████████████████████████ 26 lines masked"
+ },
+ "Textbook Track/BA11F": {
+  "sha256": "53f64ba22aa7f70b780cec90989269a75962d2a0eb46dba57639308f82b71019",
+  "masked": 45,
+  "code": "# Rosalind: BA11F — Find a Highest-Scoring Peptide in a Proteome against a Spectrum\n# https://rosalind.info/problems/ba11f/\n\n████████████████████████ 32 lines masked\n\nprintln(\"Expected: ZXZXX\")\n\n████████████████████████ 13 lines masked"
+ },
+ "Textbook Track/BA11G": {
+  "sha256": "24b78bf98c0b4cd83df1b29635c98276232396ca16eccaee99a29216da1f449b",
+  "masked": 53,
+  "code": "# Rosalind: BA11G — Implement PSMSearch\n# https://rosalind.info/problems/ba11g/\n\n████████████████████████ 42 lines masked\n\nprintln(\"Expected: XZXZ\")\n\n████████████████████████ 11 lines masked"
+ },
+ "Textbook Track/BA11H": {
+  "sha256": "8f54d57357b29f4850946e5c2ed9426e673af86aa57bac248aad3b13f76174e3",
+  "masked": 81,
+  "code": "# Rosalind: BA11H — Compute the Size of a Spectral Dictionary\n# https://rosalind.info/problems/ba11h/\n\n████████████████████████ 45 lines masked\n\nprintln(\"Expected: 3\")\n\n████████████████████████ 36 lines masked"
+ },
+ "Textbook Track/BA11I": {
+  "sha256": "21a452ea2ed0e1ac7da6f10c9ce95bb7c7122fbc0d65498580b88c397bc7316f",
+  "masked": 59,
+  "code": "# Rosalind: BA11I — Compute the Probability of a Spectral Dictionary\n# https://rosalind.info/problems/ba11i/\n\n████████████████████████ 43 lines masked\n\nprintln(\"Expected: 0.375\")\n\n████████████████████████ 16 lines masked"
+ },
+ "Textbook Track/BA11J": {
+  "sha256": "4a070f37f9cf1dd56ff2d82f2c8866e4b71567a4622c04b2b0bf77909be5fa38",
+  "masked": 83,
+  "code": "# Rosalind: BA11J — Find a Highest-Scoring Modified Peptide against a Spectrum\n# https://rosalind.info/problems/ba11j/\n\n████████████████████████ 83 lines masked"
+ },
+ "Textbook Track/BA1A": {
+  "sha256": "9e8e5df553012ae99e5ec5b1a24a9b13e2feb49e874c5f9757da5da01784c7b0",
+  "masked": 9,
+  "code": "# Rosalind: BA1A — Compute the Number of Times a Pattern Appears in a Text\n# https://rosalind.info/problems/ba1a/\n\n████████████████████████ 3 lines masked\n\nlet text = \"GCGCG\"\n\n████████████████████████ 4 lines masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 2\")\n\n████████████████████████ 1 line masked\n\n    assert result == 2, \"BA1A: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Textbook Track/BA1B": {
+  "sha256": "d49fe87fb21d01895c7c5881912e1d891f65f5c32d85f316bb29e51b95d03b35",
+  "masked": 22,
+  "code": "# Rosalind: BA1B — Find the Most Frequent Words in a String\n# https://rosalind.info/problems/ba1b/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ACGTTGCATGTCGCATGATGCATGAGAGCT\"\nlet k = 4\n\n████████████████████████ 10 lines masked\n\nprintln(\"Expected: CATG GCAT\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Textbook Track/BA1C": {
+  "sha256": "fbaebc1586ce596bcefae523332da0e87fd0a737c883be0ad7b22311c4bbfa40",
+  "masked": 7,
+  "code": "# Rosalind: BA1C — Find the Reverse Complement of a String\n# https://rosalind.info/problems/ba1c/\n\n████████████████████████ 5 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: ACCGGGTTTT\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"ACCGGGTTTT\", \"BA1C: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Textbook Track/BA1D": {
+  "sha256": "e506d16ea0f708797c19ada42d6e7ce6e673fa0c079a5a4a86a4549c06b68e89",
+  "masked": 10,
+  "code": "# Rosalind: BA1D — Find All Occurrences of a Pattern in a String\n# https://rosalind.info/problems/ba1d/\n\n████████████████████████ 7 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 1 3 9\")\n\n████████████████████████ 3 lines masked"
+ },
+ "Textbook Track/BA1E": {
+  "sha256": "bd675bb38bd5115d07a322eefca55cf07ee02f09de1010e371285265c08150f3",
+  "masked": 34,
+  "code": "# Rosalind: BA1E — Find Patterns Forming Clumps in a String\n# https://rosalind.info/problems/ba1e/\n\n████████████████████████ 3 lines masked\n\nlet sequence = \"CGGACTCGACAGATGTGAAGAAATGTGAAGACTGAGTGAAGAGAAGAGGAAACACGACACGACATTGCGACATAATGTACGAATGTAATGTGCCTATGGC\"\nlet k = 5\n\n████████████████████████ 24 lines masked\n\nprintln(\"Result:   \" + result)\n\n████████████████████████ 7 lines masked"
+ },
+ "Textbook Track/BA1F": {
+  "sha256": "357287e21f6b64b2c61f63d32a303b6cfec51e34faf5582cd0215a10d0288344",
+  "masked": 19,
+  "code": "# Rosalind: BA1F — Find a Position in a Genome Minimizing the Skew\n# https://rosalind.info/problems/ba1f/\n\n████████████████████████ 3 lines masked\n\nlet sequence = \"CCTATCGGTGGATTAGCATGTCCCTGTACGTTTCGCCGCGAACTAGTTCACACGGCTTGATGGCAAATGGTTTTTCCGGCGACCGTAATCGTCCACCGAG\"\n\n████████████████████████ 14 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 53 97\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"53 97\", \"BA1F: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Textbook Track/BA1G": {
+  "sha256": "d4ee9d868b61050ef25e6dc19b0daacbb145fab485de8072da822a4e9921a082",
+  "masked": 6,
+  "code": "# Rosalind: BA1G — Compute the Hamming Distance Between Two Strings\n# https://rosalind.info/problems/ba1g/\n\n████████████████████████ 3 lines masked\n\nlet p = \"GGGCCGTTGGT\"\nlet q = \"GGACCGTTGAC\"\n\n████████████████████████ 1 line masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 3\")\n\n████████████████████████ 1 line masked\n\n    assert result == 3, \"BA1G: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Textbook Track/BA1H": {
+  "sha256": "fbb5692a50e24851aace90d8b9211b7b0dcb5c8b408228227b14ce195726409d",
+  "masked": 14,
+  "code": "# Rosalind: BA1H — Find All Approximate Occurrences of a Pattern in a String\n# https://rosalind.info/problems/ba1h/\n\n████████████████████████ 12 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 6 7 26 27 78\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"6 7 26 27 78\", \"BA1H: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Textbook Track/BA1I": {
+  "sha256": "bc8ed27173b2f82e21ad8c2a2d814cd1779548fa421533924430803cfdc3fb23",
+  "masked": 46,
+  "code": "# Rosalind: BA1I — Find the Most Frequent Words with Mismatches in a String\n# https://rosalind.info/problems/ba1i/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ACGTTGCATGTCGCATGATGCATGAGAGCT\"\nlet k = 4\n\n████████████████████████ 43 lines masked"
+ },
+ "Textbook Track/BA1J": {
+  "sha256": "e0ea50b16b07db86031fa3dca4815b93adb180a59917c382aea0044a075a63b3",
+  "masked": 57,
+  "code": "# Rosalind: BA1J — Find Frequent Words with Mismatches and Reverse Complements\n# https://rosalind.info/problems/ba1j/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ACGTTGCATGTCGCATGATGCATGAGAGCT\"\nlet k = 4\n\n████████████████████████ 54 lines masked"
+ },
+ "Textbook Track/BA1K": {
+  "sha256": "3e6454b99283be4019524b7c53ca0e1c92e5e4f681f66ccc6e96014fff06dbe8",
+  "masked": 31,
+  "code": "# Rosalind: BA1K — Generate the Frequency Array of a String\n# https://rosalind.info/problems/ba1k/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ACGCGGCTCTGAAA\"\nlet k = 2\n\n████████████████████████ 24 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 2 1 0 0 0 0 2 2 1 2 1 0 0 1 1 0\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"2 1 0 0 0 0 2 2 1 2 1 0 0 1 1 0\", \"BA1K: got \" + result\n\n████████████████████████ 3 lines masked"
+ },
+ "Textbook Track/BA1L": {
+  "sha256": "a8bfe616f90317989ff122184251765fad726070d6b6229d7e4251ee3a76e43e",
+  "masked": 20,
+  "code": "# Rosalind: BA1L — Implement PatternToNumber\n# https://rosalind.info/problems/ba1l/\n\n████████████████████████ 15 lines masked\n\nprintln(\"Expected: 11\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Textbook Track/BA1M": {
+  "sha256": "b738a77c1fc77fb0859fc9c03565350bc44d1145a201411a8695bd2f2d68c9b3",
+  "masked": 28,
+  "code": "# Rosalind: BA1M — Implement NumberToPattern\n# https://rosalind.info/problems/ba1m/\n\n████████████████████████ 24 lines masked\n\nprintln(\"Expected: AGTC\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Textbook Track/BA1N": {
+  "sha256": "c498c681bd0640e620d95f6ec769a4012baad198d6c2574f3f2d00fd99aebfdb",
+  "masked": 40,
+  "code": "# Rosalind: BA1N — Generate the d-Neighborhood of a String\n# https://rosalind.info/problems/ba1n/\n\n████████████████████████ 30 lines masked\n\nprintln(\"Expected: 10\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA2A": {
+  "sha256": "5c1550894ce2a775c66c9c9f5f992bb8a3733a5eb7ac4707906549d5cb510c0a",
+  "masked": 47,
+  "code": "# Rosalind: BA2A — Implement MotifEnumeration\n# https://rosalind.info/problems/ba2a/\n\n████████████████████████ 3 lines masked\n\nlet k = 3\n\n████████████████████████ 42 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: ATA ATT GTT TTT\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"ATA ATT GTT TTT\", \"BA2A: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Textbook Track/BA2B": {
+  "sha256": "b5e6afdd0c81f44a64370ae38245009628b54de8159a8697035247326bed7e3f",
+  "masked": 49,
+  "code": "# Rosalind: BA2B — Find a Median String\n# https://rosalind.info/problems/ba2b/\n\n████████████████████████ 3 lines masked\n\nlet k = 3\nlet strings = [\"AAATTGACGCAT\", \"GACGACCACGTT\", \"CGTCAGCGCCTG\", \"GCTGAGCACCGG\", \"AGTACGGGACAG\"]\n\n████████████████████████ 46 lines masked"
+ },
+ "Textbook Track/BA2C": {
+  "sha256": "bf49ca37d50d3b82207a4bb564089b2e909987c440eaf9ddff60bb4ee1ff8911",
+  "masked": 31,
+  "code": "# Rosalind: BA2C — Find a Profile-most Probable k-mer in a String\n# https://rosalind.info/problems/ba2c/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ACCTGTTTATTGCCTAAGTTCCGAACAAACCCAATATAGCCCGAGGGCCT\"\nlet k = 5\n\n████████████████████████ 24 lines masked\n\nprintln(\"Expected: CCGAG\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Textbook Track/BA2D": {
+  "sha256": "d0d314a954e8c80b4393d9019a86e7734cc41ec80a60a1682350f23f1b1f0013",
+  "masked": 41,
+  "code": "# Rosalind: BA2D — Implement GreedyMotifSearch\n# https://rosalind.info/problems/ba2d/\n\n████████████████████████ 4 lines masked\n\nlet k = 3\nlet t = 5\n\n████████████████████████ 26 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: CAG CAG CAA CAA CAA\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA2E": {
+  "sha256": "6becbf271a9f009c53308299abc2ae77b03b95cd0cd726f43bef9393e448dd91",
+  "masked": 50,
+  "code": "# Rosalind: BA2E — Implement GreedyMotifSearch with Pseudocounts\n# https://rosalind.info/problems/ba2e/\n\n████████████████████████ 3 lines masked\n\nlet k = 3\nlet t = 5\n\n████████████████████████ 28 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: TTC ATC TTC ATC TTC\")\n\n████████████████████████ 18 lines masked"
+ },
+ "Textbook Track/BA2F": {
+  "sha256": "063f16a79f4d4dd206cf60ba900f532ac754cfcdeca1598b167ed809ec72effc",
+  "masked": 61,
+  "code": "# Rosalind: BA2F — Implement RandomizedMotifSearch\n# https://rosalind.info/problems/ba2f/\n\n████████████████████████ 3 lines masked\n\nlet k = 8\nlet t = 5\n\n████████████████████████ 39 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 19 lines masked"
+ },
+ "Textbook Track/BA2G": {
+  "sha256": "28d45e6c8d394c7d94f0beb8cee136836fbe40071bda5ed427f5cc6f436c92d4",
+  "masked": 82,
+  "code": "# Rosalind: BA2G — Implement GibbsSampler\n# https://rosalind.info/problems/ba2g/\n\n████████████████████████ 3 lines masked\n\nlet k = 8\nlet t = 5\n\n████████████████████████ 61 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 18 lines masked"
+ },
+ "Textbook Track/BA2H": {
+  "sha256": "1fd415aac00e9887e04e28a1ff74d21bb6dcc975638601167a0c105521db7a07",
+  "masked": 20,
+  "code": "# Rosalind: BA2H — Implement DistanceBetweenPatternAndStrings\n# https://rosalind.info/problems/ba2h/\n\n████████████████████████ 15 lines masked\n\nprintln(\"Expected: 5\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Textbook Track/BA3A": {
+  "sha256": "d812b8dc4e8415db8a34e993963679774b25d9bb4f9badb3affb0709081ad4f9",
+  "masked": 10,
+  "code": "# Rosalind: BA3A — Generate the k-mer Composition of a String\n# https://rosalind.info/problems/ba3a/\n\n████████████████████████ 3 lines masked\n\nlet text = \"CAATCCAAC\"\nlet k = 5\n\n████████████████████████ 1 line masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: AATCC ATCCA CAATC CCAAC TCCAA\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Textbook Track/BA3B": {
+  "sha256": "882b36f234d89513df72d52c981da1f4530d1785258882b2b4ca9b4a51f3702e",
+  "masked": 14,
+  "code": "# Rosalind: BA3B — Reconstruct a String from its Genome Path\n# https://rosalind.info/problems/ba3b/\n\n████████████████████████ 10 lines masked\n\nprintln(\"Expected: ACCGAAGCT\")\n\n████████████████████████ 4 lines masked"
+ },
+ "Textbook Track/BA3C": {
+  "sha256": "0507e255c0a8ef01beb171d4119b9986a57590565ed0afc0078b66fd71ee55f5",
+  "masked": 26,
+  "code": "# Rosalind: BA3C — Construct the Overlap Graph of a Collection of k-mers\n# https://rosalind.info/problems/ba3c/\n\n████████████████████████ 3 lines masked\n\nlet patterns = [\"ATGCG\", \"GCATG\", \"CATGC\", \"AGGCA\", \"GGCAT\"]\n\n████████████████████████ 14 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 3 lines masked\n\nprintln(\"Expected: AGGCA -> GGCAT / CATGC -> ATGCG / GCATG -> CATGC / GGCAT -> GCATG\")\n\n████████████████████████ 6 lines masked"
+ },
+ "Textbook Track/BA3D": {
+  "sha256": "b17a76c957c22701334d070fc13092b3744e24061e0e60517f46ba09eab548c3",
+  "masked": 32,
+  "code": "# Rosalind: BA3D — Construct the De Bruijn Graph of a String\n# https://rosalind.info/problems/ba3d/\n\n████████████████████████ 3 lines masked\n\nlet k = 4\nlet text = \"AAGATTCTCTAC\"\n\n████████████████████████ 17 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 12 lines masked"
+ },
+ "Textbook Track/BA3E": {
+  "sha256": "ee83c3ee48b82ea9c5b1837e1d66a0b822e85e58a2039152c66a689667ead404",
+  "masked": 26,
+  "code": "# Rosalind: BA3E — Construct the De Bruijn Graph of a Collection of k-mers\n# https://rosalind.info/problems/ba3e/\n\n████████████████████████ 3 lines masked\n\nlet patterns = [\"GAGG\", \"CAGG\", \"GGGG\", \"GGGA\", \"CAGG\", \"AGGG\", \"GGAG\"]\n\n████████████████████████ 15 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 3 lines masked\n\nprintln(\"Expected: AGG -> GGG / CAG -> AGG,AGG / GAG -> AGG / GGA -> GAG / GGG -> GGA,GGG\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Textbook Track/BA3F": {
+  "sha256": "cbc00cb9f7d52bea5069c08f070bbde78d8ffd6040b836cf0eeb75a462099af0",
+  "masked": 38,
+  "code": "# Rosalind: BA3F — Find an Eulerian Cycle in a Graph\n# https://rosalind.info/problems/ba3f/\n\n████████████████████████ 21 lines masked\n\nprintln(\"Expected: 6->8->7->9->6->5->4->2->1->0->3->2->6\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Textbook Track/BA3G": {
+  "sha256": "1c5b25abc5eda7ec07201cc93a7b32fea96f3e61dd056ef7c0b835e1e57c50d7",
+  "masked": 37,
+  "code": "# Rosalind: BA3G — Find an Eulerian Path in a Graph\n# https://rosalind.info/problems/ba3g/\n\n████████████████████████ 20 lines masked\n\nprintln(\"Expected: 6->7->8->9->6->3->0->2->1->3->4\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Textbook Track/BA3H": {
+  "sha256": "929a603531460ea64a8e19a78a621438a974b8a147364252600b64f0e54cdb2c",
+  "masked": 33,
+  "code": "# Rosalind: BA3H — Reconstruct a String from its k-mer Composition\n# https://rosalind.info/problems/ba3h/\n\n████████████████████████ 3 lines masked\n\nlet k = 4\nlet patterns = [\"CTTA\", \"ACCA\", \"TACC\", \"GGCT\", \"GCTT\", \"TTAC\"]\n\n████████████████████████ 21 lines masked\n\nprintln(\"Expected: GGCTTACCA\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Textbook Track/BA3I": {
+  "sha256": "f12eda6cd675aec94b03b00c627ba1274d8a6b8f42f09d97cd321f53c1fb4c8c",
+  "masked": 45,
+  "code": "# Rosalind: BA3I — Find a k-Universal Circular String\n# https://rosalind.info/problems/ba3i/\n\n████████████████████████ 4 lines masked\n\nlet k = 4\n\n████████████████████████ 41 lines masked"
+ },
+ "Textbook Track/BA3J": {
+  "sha256": "7daba9f89ea8ec88386da2dd88c604310d0d19f53319e6062a905893165c83a1",
+  "masked": 51,
+  "code": "# Rosalind: BA3J — Reconstruct a String from its Paired Composition\n# https://rosalind.info/problems/ba3j/\n\n████████████████████████ 3 lines masked\n\nlet k = 4\n\n████████████████████████ 36 lines masked\n\nprintln(\"Expected: GTGGTCGTGAGATGTTGA\")\n\n████████████████████████ 12 lines masked"
+ },
+ "Textbook Track/BA3K": {
+  "sha256": "074809e286f84ca3287cc1ffc1507722e9f46ef7928adc1b7bf56437e8b006c1",
+  "masked": 66,
+  "code": "# Rosalind: BA3K — Generate Contigs from a Collection of Reads\n# https://rosalind.info/problems/ba3k/\n\n████████████████████████ 3 lines masked\n\nlet patterns = [\"ATG\", \"ATG\", \"TGT\", \"TGG\", \"CAT\", \"GGA\", \"GAT\", \"AGA\"]\nlet k = 3\n\n████████████████████████ 45 lines masked\n\nprintln(\"Expected: AGA ATG ATG CAT GAT TGGA TGT\")\n\n████████████████████████ 18 lines masked"
+ },
+ "Textbook Track/BA3L": {
+  "sha256": "efe4cd7f0fc3b8ddd352903c8913b1a219a55dacdd1777a68b407d30a273737c",
+  "masked": 36,
+  "code": "# Rosalind: BA3L — Construct a String Spelled by a Gapped Genome Path\n# https://rosalind.info/problems/ba3l/\n\n████████████████████████ 3 lines masked\n\nlet k = 4\n\n████████████████████████ 20 lines masked\n\nprintln(\"Expected: GACCGAGCGCCGGA\")\n\n████████████████████████ 13 lines masked"
+ },
+ "Textbook Track/BA3M": {
+  "sha256": "68803b84ec79bf66916197d932a2b2beb0418b821b7271a7baf920804c6e472a",
+  "masked": 82,
+  "code": "# Rosalind: BA3M — Generate All Maximal Non-Branching Paths in a Graph\n# https://rosalind.info/problems/ba3m/\n\n████████████████████████ 59 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 1 -> 2 -> 3 / 3 -> 4 / 3 -> 5 / 7 -> 6 -> 7\")\n\n████████████████████████ 22 lines masked"
+ },
+ "Textbook Track/BA4A": {
+  "sha256": "35e0647e66d7d10e002b32724d153d9ae362b79eba0237b8817d0c28b28a7cfc",
+  "masked": 7,
+  "code": "# Rosalind: BA4A — Translate an RNA String into an Amino Acid String\n# https://rosalind.info/problems/ba4a/\n\n████████████████████████ 5 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: MAMAPRTEINSTRING\")\n\n████████████████████████ 1 line masked\n\n    assert result == \"MAMAPRTEINSTRING\", \"BA4A: got \" + result\n\n████████████████████████ 1 line masked"
+ },
+ "Textbook Track/BA4B": {
+  "sha256": "1c107f4a731546111841a5acc6f4bbf02c434c1a7e5da37b9ee971c32d932661",
+  "masked": 27,
+  "code": "# Rosalind: BA4B — Find Substrings of a Genome Encoding a Given Amino Acid String\n# https://rosalind.info/problems/ba4b/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ATGGCCATGGCCCCCAGAACTGAGATCAATAGTACCCGTATTAACGGGTGA\"\n\n████████████████████████ 13 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: ATGGCC GGCCAT ATGGCC\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA4C": {
+  "sha256": "54bcd0229dd3dc94c5340a8b9b8c1438b37abb50b038c5d9fecf213e0a612b73",
+  "masked": 26,
+  "code": "# Rosalind: BA4C — Generate the Theoretical Spectrum of a Cyclic Peptide\n# https://rosalind.info/problems/ba4c/\n\n████████████████████████ 10 lines masked\n\nprintln(\"Expected: 0 113 114 128 129 227 242 242 257 355 356 370 371 484\")\n\n████████████████████████ 16 lines masked"
+ },
+ "Textbook Track/BA4D": {
+  "sha256": "548c45459493e17f1d22798131a896e7d995741d629ec03c2a0ac484d82fedfb",
+  "masked": 31,
+  "code": "# Rosalind: BA4D — Compute the Number of Peptides of Given Total Mass\n# https://rosalind.info/problems/ba4d/\n\n████████████████████████ 21 lines masked\n\nprintln(\"Expected: 14712706211\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA4E": {
+  "sha256": "176add98c8999d293d078c54cd8b1553683c4495104cabb8d89bfbad758d0a0d",
+  "masked": 62,
+  "code": "# Rosalind: BA4E — Find a Cyclic Peptide with Theoretical Spectrum Matching an\n\n████████████████████████ 1 line masked\n\n# https://rosalind.info/problems/ba4e/\n\n████████████████████████ 3 lines masked\n\nlet spectrum = [0, 113, 128, 186, 241, 299, 314, 427]\n\n████████████████████████ 44 lines masked\n\nprintln(\"Expected: 113-128-186 113-186-128 128-113-186 128-186-113 186-113-128 186-128-113\")\n\n████████████████████████ 14 lines masked"
+ },
+ "Textbook Track/BA4F": {
+  "sha256": "c7959ece3c6ffda7a8c5f9efdff05c451fe8af9195db65f9125be7b66eed0399",
+  "masked": 25,
+  "code": "# Rosalind: BA4F — Compute the Score of a Cyclic Peptide Against a Spectrum\n# https://rosalind.info/problems/ba4f/\n\n████████████████████████ 14 lines masked\n\nprintln(\"Expected: 11\")\n\n████████████████████████ 11 lines masked"
+ },
+ "Textbook Track/BA4G": {
+  "sha256": "4a05f6d2614f68fc1ae4963fa55fe8c7b8cdb5734ceb1d382e612dc2e9e2e224",
+  "masked": 53,
+  "code": "# Rosalind: BA4G — Implement LeaderboardCyclopeptideSequencing\n# https://rosalind.info/problems/ba4g/\n\n████████████████████████ 53 lines masked"
+ },
+ "Textbook Track/BA4H": {
+  "sha256": "7f8a386e8fc63b41d4b934d77619455b08a818305f9aec887237fe245cea570c",
+  "masked": 32,
+  "code": "# Rosalind: BA4H — Generate the Convolution of a Spectrum\n# https://rosalind.info/problems/ba4h/\n\n████████████████████████ 4 lines masked\n\nlet spectrum = [0, 137, 186, 323]\n\n████████████████████████ 12 lines masked\n\nprintln(\"Expected: 137 137 186 186 323 49\")\n\n████████████████████████ 16 lines masked"
+ },
+ "Textbook Track/BA4I": {
+  "sha256": "6ca9cfbca77fb62c584d70db688f39a315c84c7d089a3f5eb4a0622aebbc5f1f",
+  "masked": 68,
+  "code": "# Rosalind: BA4I — Implement ConvolutionCyclopeptideSequencing\n# https://rosalind.info/problems/ba4i/\n\n████████████████████████ 68 lines masked"
+ },
+ "Textbook Track/BA4J": {
+  "sha256": "a205c43c33a11fda37e5fb4c95ad5951ef4bfe849dbb0958adba7aa2ce7fd1bc",
+  "masked": 24,
+  "code": "# Rosalind: BA4J — Generate the Theoretical Spectrum of a Linear Peptide\n# https://rosalind.info/problems/ba4j/\n\n████████████████████████ 10 lines masked\n\nprintln(\"Expected: 0 113 114 128 129 242 242 257 370 371 484\")\n\n████████████████████████ 14 lines masked"
+ },
+ "Textbook Track/BA4K": {
+  "sha256": "4488a509014f621eab578106a2ddfa175d2879433f0afe7e86cd949b1588d5f8",
+  "masked": 21,
+  "code": "# Rosalind: BA4K — Compute the Score of a Linear Peptide Against a Spectrum\n# https://rosalind.info/problems/ba4k/\n\n████████████████████████ 13 lines masked\n\nprintln(\"Expected: 8\")\n\n████████████████████████ 8 lines masked"
+ },
+ "Textbook Track/BA4L": {
+  "sha256": "43ec3a8e7134cf1002ce1227f78c6297de2976fbba41bb14988384c4c045306d",
+  "masked": 37,
+  "code": "# Rosalind: BA4L — Trim a Peptide Leaderboard\n# https://rosalind.info/problems/ba4l/\n\n████████████████████████ 18 lines masked\n\nprintln(\"Expected: LAST ALST\")\n\n████████████████████████ 19 lines masked"
+ },
+ "Textbook Track/BA4M": {
+  "sha256": "3fc4c528d2b0b7073c9bf1bd09a8c6127f2be7538157fc63d8c7ca0f71bdfdaa",
+  "masked": 65,
+  "code": "# Rosalind: BA4M — Solve the Turnpike Problem\n# https://rosalind.info/problems/ba4m/\n\n████████████████████████ 55 lines masked\n\nprintln(\"Expected: 0 2 4 7 10\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA5A": {
+  "sha256": "ded1f6f0b062171a8e636e481728e3c10f535528c67e157309a59b3cb441c17b",
+  "masked": 24,
+  "code": "# Rosalind: BA5A — Find the Minimum Number of Coins Needed to Make Change\n# https://rosalind.info/problems/ba5a/\n\n████████████████████████ 24 lines masked"
+ },
+ "Textbook Track/BA5B": {
+  "sha256": "b4bc6a2de9d4e2f493bd02e9c6663acd57e75874ad32e2f9e6a6fe3b94f16b13",
+  "masked": 49,
+  "code": "# Rosalind: BA5B — Find the Length of a Longest Path in a Manhattan-like Grid\n# https://rosalind.info/problems/ba5b/\n\n████████████████████████ 3 lines masked\n\nlet n = 4\nlet m = 4\n\n████████████████████████ 36 lines masked\n\nprintln(\"Expected: 34\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA5C": {
+  "sha256": "365865f7e2518cbf5e464c254bf30e91bc76e4428a7457679e6f3890ce2ffc31",
+  "masked": 16,
+  "code": "# Rosalind: BA5C — Find a Longest Common Subsequence of Two Strings\n# https://rosalind.info/problems/ba5c/\n\n████████████████████████ 3 lines masked\n\nlet s = \"AACCTTGG\"\nlet t = \"ACACTGTGA\"\n\n████████████████████████ 13 lines masked"
+ },
+ "Textbook Track/BA5D": {
+  "sha256": "48bde6733d30a77f7c9e1e8e3a85a48e39a92053450b594d1a210db1b4164a58",
+  "masked": 78,
+  "code": "# Rosalind: BA5D — Find the Longest Path in a DAG\n# https://rosalind.info/problems/ba5d/\n\n████████████████████████ 62 lines masked\n\nprintln(\"Expected: 9\")\n\n████████████████████████ 16 lines masked"
+ },
+ "Textbook Track/BA5E": {
+  "sha256": "5151fd2eac964161b17003473d6f3b669817c3f5f6ef99c6a5e9ce6f9daba436",
+  "masked": 17,
+  "code": "# Rosalind: BA5E — Find a Highest-Scoring Alignment of Two Strings\n# https://rosalind.info/problems/ba5e/\n\n████████████████████████ 4 lines masked\n\nlet s = \"PLEASANTLY\"\nlet t = \"MEANLY\"\n\n████████████████████████ 5 lines masked\n\nprintln(\"Expected: 8\")\n\n████████████████████████ 8 lines masked"
+ },
+ "Textbook Track/BA5F": {
+  "sha256": "49adbab1209892d9279a7e102470683477a516b3c1a8769cc3927956f91b759a",
+  "masked": 18,
+  "code": "# Rosalind: BA5F — Find a Highest-Scoring Local Alignment of Two Strings\n# https://rosalind.info/problems/ba5f/\n\n████████████████████████ 4 lines masked\n\nlet s = \"MEANLY\"\nlet t = \"PENALTY\"\n\n████████████████████████ 4 lines masked\n\nprintln(\"Expected: 15\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA5G": {
+  "sha256": "00c3dddea425cf5812c8647579e30a02208984566ce8e478357829db1db3cea5",
+  "masked": 6,
+  "code": "# Rosalind: BA5G — Compute the Edit Distance Between Two Strings\n# https://rosalind.info/problems/ba5g/\n\n████████████████████████ 3 lines masked\n\nlet s = \"PLEASANTLY\"\nlet t = \"MEANLY\"\n\n████████████████████████ 1 line masked\n\nprintln(\"Result:   \" + str(result))\nprintln(\"Expected: 5\")\n\n████████████████████████ 1 line masked\n\n    assert result == 5, \"BA5G: got \" + str(result)\n\n████████████████████████ 1 line masked"
+ },
+ "Textbook Track/BA5H": {
+  "sha256": "fb41b341fc0d4f83d3c419616311b53beb31a73c4af52ee55a19efcf343a0236",
+  "masked": 26,
+  "code": "# Rosalind: BA5H — Find a Highest-Scoring Fitting Alignment of Two Strings\n# https://rosalind.info/problems/ba5h/\n\n████████████████████████ 16 lines masked\n\nprintln(\"Expected: 2\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA5I": {
+  "sha256": "77206d3ae0665a1ef05d8267db6e395659126a92788411287ca78b57130eb8d4",
+  "masked": 26,
+  "code": "# Rosalind: BA5I — Find a Highest-Scoring Overlap Alignment of Two Strings\n# https://rosalind.info/problems/ba5i/\n\n████████████████████████ 14 lines masked\n\nprintln(\"Expected: 1\")\n\n████████████████████████ 12 lines masked"
+ },
+ "Textbook Track/BA5J": {
+  "sha256": "90852fb83b6b5a2d039e2c7124726a1b520b370ad06724c8f99aa71375f117a2",
+  "masked": 22,
+  "code": "# Rosalind: BA5J — Align Two Strings Using Affine Gap Penalties\n# https://rosalind.info/problems/ba5j/\n\n████████████████████████ 13 lines masked\n\nprintln(\"Expected: 8\")\n\n████████████████████████ 9 lines masked"
+ },
+ "Textbook Track/BA5K": {
+  "sha256": "882d7c680f5a673127c39eed5f3b3f489214e01a89516d2f4d09a6a8af53166e",
+  "masked": 79,
+  "code": "# Rosalind: BA5K — Find a Middle Edge in an Alignment Graph in Linear Space\n# https://rosalind.info/problems/ba5k/\n\n████████████████████████ 4 lines masked\n\nlet first_string = \"PLEASANTLY\"\nlet second_string = \"MEASNLY\"\n\n████████████████████████ 75 lines masked"
+ },
+ "Textbook Track/BA5L": {
+  "sha256": "56b8a15e499d3151c00e376ee846fcc6f256beb09256bedfdb81b805ff86b4e6",
+  "masked": 86,
+  "code": "# Rosalind: BA5L — Align Two Strings Using Linear Space\n# https://rosalind.info/problems/ba5l/\n\n████████████████████████ 4 lines masked\n\nlet first_string = \"PLEASANTLY\"\nlet second_string = \"MEANLY\"\n\n████████████████████████ 63 lines masked\n\nprintln(\"Expected: 8\")\n\n████████████████████████ 19 lines masked"
+ },
+ "Textbook Track/BA5M": {
+  "sha256": "c708911863bec8652433cb15e76a4d3572eb20dfe6121b70757baab556fa8f01",
+  "masked": 81,
+  "code": "# Rosalind: BA5M — Find a Highest-Scoring Multiple Sequence Alignment\n# https://rosalind.info/problems/ba5m/\n\n████████████████████████ 63 lines masked\n\nprintln(\"Expected: 3\")\n\n████████████████████████ 18 lines masked"
+ },
+ "Textbook Track/BA5N": {
+  "sha256": "577310303070a44e783585e9e01dfe21210ee290c992fc5e32739adff3e92abd",
+  "masked": 54,
+  "code": "# Rosalind: BA5N — Find a Topological Ordering of a DAG\n# https://rosalind.info/problems/ba5n/\n\n████████████████████████ 40 lines masked\n\nprintln(\"Expected: 1, 4, 5, 2, 3\")\n\n████████████████████████ 14 lines masked"
+ },
+ "Textbook Track/BA6A": {
+  "sha256": "7a3ffacf3e943ff805940d8fa0f8cfb2e1ae760ba467ae6824eb166210d377e4",
+  "masked": 57,
+  "code": "# Rosalind: BA6A — Implement GreedySorting to Sort a Permutation by Reversals\n# https://rosalind.info/problems/ba6a/\n\n████████████████████████ 36 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 21 lines masked"
+ },
+ "Textbook Track/BA6B": {
+  "sha256": "22a5cfdf75292f65e0d69dc426a72f80101d47793a510a4aa57c096cffc94e81",
+  "masked": 35,
+  "code": "# Rosalind: BA6B — Compute the Number of Breakpoints in a Permutation\n# https://rosalind.info/problems/ba6b/\n\n████████████████████████ 3 lines masked\n\nlet permutation = [3, 4, 5, -12, -8, -7, -6, 1, 2, 10, 9, -11, 13, 14]\n\n████████████████████████ 12 lines masked\n\nprintln(\"Expected: 8\")\n\n████████████████████████ 20 lines masked"
+ },
+ "Textbook Track/BA6C": {
+  "sha256": "351d0d1d2b6c2f25ae229a533f15584e1c3597c43ccbee23fdf0a183cfa323d5",
+  "masked": 98,
+  "code": "# Rosalind: BA6C — Compute the 2-Break Distance Between a Pair of Genomes\n# https://rosalind.info/problems/ba6c/\n\n████████████████████████ 59 lines masked\n\nprintln(\"Expected: 3\")\n\n████████████████████████ 39 lines masked"
+ },
+ "Textbook Track/BA6D": {
+  "sha256": "7a90bc54e34b56ef5bd5dce854a2d6cc429788112f169a341c09284fef33950e",
+  "masked": 106,
+  "code": "# Rosalind: BA6D — Find a Shortest Transformation of One Genome into Another by 2-Breaks\n# https://rosalind.info/problems/ba6d/\n\n████████████████████████ 86 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 20 lines masked"
+ },
+ "Textbook Track/BA6E": {
+  "sha256": "8cbc212ac91da1805c1a18b85fefd773d1be883ad40a1279bf38045cf9215d8b",
+  "masked": 42,
+  "code": "# Rosalind: BA6E — Find All Shared k-mers of a Pair of Strings\n# https://rosalind.info/problems/ba6e/\n\n████████████████████████ 4 lines masked\n\nlet k = 3\n\n████████████████████████ 38 lines masked"
+ },
+ "Textbook Track/BA6F": {
+  "sha256": "6789de325dff71b158edbb817b94b84448991c83b0e9c8f98cc764665c05cd3f",
+  "masked": 24,
+  "code": "# Rosalind: BA6F — Implement ChromosomeToCycle\n# https://rosalind.info/problems/ba6f/\n\n████████████████████████ 24 lines masked"
+ },
+ "Textbook Track/BA6G": {
+  "sha256": "913fda8228c167233dab8a23eaea24d751d7188d5b66afbfdef9fb391419dfc2",
+  "masked": 25,
+  "code": "# Rosalind: BA6G — Implement CycleToChromosome\n# https://rosalind.info/problems/ba6g/\n\n████████████████████████ 25 lines masked"
+ },
+ "Textbook Track/BA6H": {
+  "sha256": "271112583452ef2ad7fe6baf3b10236ee7e4f6c5f42f37c8809a0f283f0b81dd",
+  "masked": 34,
+  "code": "# Rosalind: BA6H — Implement ColoredEdges\n# https://rosalind.info/problems/ba6h/\n\n████████████████████████ 34 lines masked"
+ },
+ "Textbook Track/BA6I": {
+  "sha256": "2ad3297584022e6c9085cb9969757921ff5672a7bcd5518ee6ad7eb78d852a6b",
+  "masked": 71,
+  "code": "# Rosalind: BA6I — Implement GraphToGenome\n# https://rosalind.info/problems/ba6i/\n\n████████████████████████ 71 lines masked"
+ },
+ "Textbook Track/BA6J": {
+  "sha256": "393dad40d3f6baa1b2722eddf3fce0094576996675b6655ea5fa9f97198decef",
+  "masked": 38,
+  "code": "# Rosalind: BA6J — Implement 2-BreakOnGenomeGraph\n# https://rosalind.info/problems/ba6j/\n\n████████████████████████ 38 lines masked"
+ },
+ "Textbook Track/BA6K": {
+  "sha256": "51784186d4f7853efa94a60df84e45170a370bd6200d2d5ede5e905ddc1e8f9e",
+  "masked": 86,
+  "code": "# Rosalind: BA6K — Implement 2-BreakOnGenome\n# https://rosalind.info/problems/ba6k/\n\n████████████████████████ 86 lines masked"
+ },
+ "Textbook Track/BA7A": {
+  "sha256": "df91f8a5c75cc309dfaf2c4e2061dbf817e4af46b21d8052184294d531adec76",
+  "masked": 56,
+  "code": "# Rosalind: BA7A — Compute Distances Between Leaves\n# https://rosalind.info/problems/ba7a/\n\n████████████████████████ 37 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected:\")\n\n████████████████████████ 18 lines masked"
+ },
+ "Textbook Track/BA7B": {
+  "sha256": "175d8de669bee79ccbb1834569b87fae012296f7863764d7720332c72c292a44",
+  "masked": 43,
+  "code": "# Rosalind: BA7B — Compute Limb Length\n# https://rosalind.info/problems/ba7b/\n\n████████████████████████ 25 lines masked\n\nprintln(\"Expected: 2\")\n\n████████████████████████ 18 lines masked"
+ },
+ "Textbook Track/BA7C": {
+  "sha256": "44f9b22c8d10897f12105eb7ba55df55445caac68fe78e664045b86617b2a306",
+  "masked": 162,
+  "code": "# Rosalind: BA7C — Implement AdditivePhylogeny\n# https://rosalind.info/problems/ba7c/\n\n████████████████████████ 144 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 0->4:11, 1->4:2, 2->5:6, 3->5:7, 4->5:4\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Textbook Track/BA7D": {
+  "sha256": "e3a13fcce7aebe1135fc30390b8318acd20ccf80287380139c5e69d553f6a8b8",
+  "masked": 98,
+  "code": "# Rosalind: BA7D — Implement UPGMA\n# https://rosalind.info/problems/ba7d/\n\n████████████████████████ 77 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 0->5:7.000, 1->6:8.833, 2->4:5.000, 3->4:5.000, 4->5:2.000, 5->6:1.833\")\n\n████████████████████████ 20 lines masked"
+ },
+ "Textbook Track/BA7E": {
+  "sha256": "3194c7e91b5d3f639e52fda04405aeb14f624a41d625ec7f329f4e0aa39859f1",
+  "masked": 122,
+  "code": "# Rosalind: BA7E — Implement the Neighbor Joining Algorithm\n# https://rosalind.info/problems/ba7e/\n\n████████████████████████ 93 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 0->4:8, 1->5:13.5, 2->5:16.5, 3->4:12, 4->5:2\")\n\n████████████████████████ 28 lines masked"
+ },
+ "Textbook Track/BA7F": {
+  "sha256": "45bc90e993dc2850cc47a179e67da134cee6659c381a54d4b9b8696eae083bc2",
+  "masked": 104,
+  "code": "# Rosalind: BA7F — Implement SmallParsimony\n# https://rosalind.info/problems/ba7f/\n\n████████████████████████ 87 lines masked\n\nprintln(\"Expected: 16\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Textbook Track/BA7G": {
+  "sha256": "fb97f84e9b301c0c538f2e7bc3b8eac72ad70c72c598d11233fad4b7b62c4c21",
+  "masked": 104,
+  "code": "# Rosalind: BA7G — Adapt SmallParsimony to Unrooted Trees\n# https://rosalind.info/problems/ba7g/\n\n████████████████████████ 87 lines masked\n\nprintln(\"Expected: 17\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Textbook Track/BA8A": {
+  "sha256": "a91e6f9d9accdb79073c2d6377e2fbca1ae43cf3824ab0dc5476092dd403d9ac",
+  "masked": 27,
+  "code": "# Rosalind: BA8A — Implement FarthestFirstTraversal\n# https://rosalind.info/problems/ba8a/\n\n████████████████████████ 4 lines masked\n\nlet k = 3\n\n████████████████████████ 17 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 0 0 / 5 5 / 0 5\")\n\n████████████████████████ 6 lines masked"
+ },
+ "Textbook Track/BA8B": {
+  "sha256": "06a121394a4a24a351af756b6e81c87cf25b309231b5b0972afad7ddadad4958",
+  "masked": 24,
+  "code": "# Rosalind: BA8B — Compute the Squared Error Distortion\n# https://rosalind.info/problems/ba8b/\n\n████████████████████████ 19 lines masked\n\nprintln(\"Expected: 18.246\")\n\n████████████████████████ 5 lines masked"
+ },
+ "Textbook Track/BA8C": {
+  "sha256": "03dd82bba26d17215ab5ac5255737dae440e4223033667d1f0b9469ba5c0bf34",
+  "masked": 43,
+  "code": "# Rosalind: BA8C — Implement the Lloyd Algorithm for k-Means Clustering\n# https://rosalind.info/problems/ba8c/\n\n████████████████████████ 4 lines masked\n\nlet k = 2\n\n████████████████████████ 32 lines masked\n\nprintln(\"Result:   \" + result)\n\n████████████████████████ 7 lines masked"
+ },
+ "Textbook Track/BA8D": {
+  "sha256": "bbb15ff5411d53044de800f41dcfa95126d521aa929c98f57d9857627b7a2ca1",
+  "masked": 59,
+  "code": "# Rosalind: BA8D — Implement the Soft k-Means Clustering Algorithm\n# https://rosalind.info/problems/ba8d/\n\n████████████████████████ 4 lines masked\n\nlet k = 2\n\n████████████████████████ 32 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected:\")\n\n████████████████████████ 22 lines masked"
+ },
+ "Textbook Track/BA8E": {
+  "sha256": "741e1ac90d0bdd879427d0995ae2d1489500808f4e78de037fb8a0efa9f89c4c",
+  "masked": 66,
+  "code": "# Rosalind: BA8E — Implement Hierarchical Clustering\n# https://rosalind.info/problems/ba8e/\n\n████████████████████████ 3 lines masked\n\nlet n = 7\n\n████████████████████████ 47 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected:\")\n\n████████████████████████ 15 lines masked"
+ },
+ "Textbook Track/BA9A": {
+  "sha256": "b831a1ae202009c856e7798140bbff372b292463d5792a194a3c3d186cd9d82e",
+  "masked": 56,
+  "code": "# Rosalind: BA9A — Construct a Trie from a Collection of Patterns\n# https://rosalind.info/problems/ba9a/\n\n████████████████████████ 3 lines masked\n\nlet patterns = [\"ATAGA\", \"ATC\", \"GAT\"]\n\n████████████████████████ 27 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 0->1:A 1->2:T 2->3:A 3->4:G 4->5:A 2->6:C 0->7:G 7->8:A 8->9:T\")\n\n████████████████████████ 25 lines masked"
+ },
+ "Textbook Track/BA9B": {
+  "sha256": "19fcb2f2327b6e4f6b35ace44f4f85826139dbc17ffb0091bd4b48ae54966776",
+  "masked": 71,
+  "code": "# Rosalind: BA9B — Implement TrieMatching\n# https://rosalind.info/problems/ba9b/\n\n████████████████████████ 3 lines masked\n\nlet text = \"AATCGGGTTCAATCGGGGT\"\nlet patterns = [\"ATCG\", \"GGGT\"]\n\n████████████████████████ 54 lines masked\n\nprintln(\"Expected: 1 4 11 15\")\n\n████████████████████████ 14 lines masked"
+ },
+ "Textbook Track/BA9C": {
+  "sha256": "c7acf5fb7910b94a8d9e0bdb7f992236b8dcae29bae8f0bc6ec6a13231bf5f86",
+  "masked": 59,
+  "code": "# Rosalind: BA9C — Construct the Suffix Tree of a String\n# https://rosalind.info/problems/ba9c/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ATAAATG$\"\n\n████████████████████████ 56 lines masked"
+ },
+ "Textbook Track/BA9D": {
+  "sha256": "639f8b34d243510d082bce5329cf5fc81f08cfb0e36b72f39f785ce218ec3b1d",
+  "masked": 21,
+  "code": "# Rosalind: BA9D — Find the Longest Repeat in a String\n# https://rosalind.info/problems/ba9d/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ATATCGTTTTATCGTT\"\n\n████████████████████████ 18 lines masked"
+ },
+ "Textbook Track/BA9E": {
+  "sha256": "dd8fb05a5ce7d40009f2e15640649008b42edfb1e2a29a0d2b00091a7257fe67",
+  "masked": 30,
+  "code": "# Rosalind: BA9E — Find the Longest Substring Shared by Two Strings\n# https://rosalind.info/problems/ba9e/\n\n████████████████████████ 30 lines masked"
+ },
+ "Textbook Track/BA9F": {
+  "sha256": "b873d1bd2bc76be9fe21dcf2e42d822fb3e03082d6607cc7331baacadcb09540",
+  "masked": 35,
+  "code": "# Rosalind: BA9F — Find the Shortest Non-Shared Substring of Two Strings\n# https://rosalind.info/problems/ba9f/\n\n████████████████████████ 35 lines masked"
+ },
+ "Textbook Track/BA9G": {
+  "sha256": "92eff1820c111918779a551043fb523d45f2f8563dd32a0841838917addfb49f",
+  "masked": 19,
+  "code": "# Rosalind: BA9G — Construct the Suffix Array of a String\n# https://rosalind.info/problems/ba9g/\n\n████████████████████████ 4 lines masked\n\nlet text = \"AACGATAGCGGTAGA$\"\n\n████████████████████████ 5 lines masked\n\nprintln(\"Result:   \" + result)\nprintln(\"Expected: 15, 14, 0, 1, 12, 6, 4, 2, 8, 13, 3, 7, 9, 10, 11, 5\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA9H": {
+  "sha256": "4bd21aceef2519038e2b45379bd176777768e94951a4be31e7848714bcc7ae53",
+  "masked": 54,
+  "code": "# Rosalind: BA9H — Pattern Matching with the Suffix Array\n# https://rosalind.info/problems/ba9h/\n\n████████████████████████ 3 lines masked\n\nlet text = \"AATCGGGTTCAATCGGGGT\"\nlet patterns = [\"ATCG\", \"GGGT\"]\n\n████████████████████████ 40 lines masked\n\nprintln(\"Expected: 1 4 11 15\")\n\n████████████████████████ 11 lines masked"
+ },
+ "Textbook Track/BA9I": {
+  "sha256": "3912a319619e1b9254752187ad485680e7ee34e0dbfcebda5637cd66a3f3f821",
+  "masked": 16,
+  "code": "# Rosalind: BA9I — Construct the Burrows-Wheeler Transform of a String\n# https://rosalind.info/problems/ba9i/\n\n████████████████████████ 3 lines masked\n\nlet text = \"GCGTGCCTGGTCA$\"\n\n████████████████████████ 7 lines masked\n\nprintln(\"Expected: ACTGGCT$TGCGGC\")\n\n████████████████████████ 6 lines masked"
+ },
+ "Textbook Track/BA9J": {
+  "sha256": "f917d976694b410cf13a49cb21fa4c6dc36a931eb9cb75002f3e4445a0c630f1",
+  "masked": 47,
+  "code": "# Rosalind: BA9J — Reconstruct a String from its Burrows-Wheeler Transform\n# https://rosalind.info/problems/ba9j/\n\n████████████████████████ 40 lines masked\n\nprintln(\"Expected: TACATCACGT$\")\n\n████████████████████████ 7 lines masked"
+ },
+ "Textbook Track/BA9K": {
+  "sha256": "f96770a0e6c67422fc3fefa8ba605269afcea783214f057916c17acc3fe69ea5",
+  "masked": 37,
+  "code": "# Rosalind: BA9K — Generate the Last-to-First Mapping of a String\n# https://rosalind.info/problems/ba9k/\n\n████████████████████████ 24 lines masked\n\nprintln(\"Expected: 1\")\n\n████████████████████████ 13 lines masked"
+ },
+ "Textbook Track/BA9L": {
+  "sha256": "f13cc32d20b80d816161e01389921baba95b4c0777d63e288203fa98efdbf319",
+  "masked": 67,
+  "code": "# Rosalind: BA9L — Implement BWMatching\n# https://rosalind.info/problems/ba9l/\n\n████████████████████████ 45 lines masked\n\nprintln(\"Expected: 2 1 1 0 1\")\n\n████████████████████████ 22 lines masked"
+ },
+ "Textbook Track/BA9M": {
+  "sha256": "165f9e28a13c6b1009787650c0a4db1754a1167175b28ee3653d90d7fd1a034f",
+  "masked": 87,
+  "code": "# Rosalind: BA9M — Implement BetterBWMatching\n# https://rosalind.info/problems/ba9m/\n\n████████████████████████ 63 lines masked\n\nprintln(\"Expected: 1 2 1\")\n\n████████████████████████ 24 lines masked"
+ },
+ "Textbook Track/BA9N": {
+  "sha256": "36bbe2980c7d4558cd61491797a53628d3eef8751201b673043e77a7c75502b6",
+  "masked": 44,
+  "code": "# Rosalind: BA9N — Find All Occurrences of a Collection of Patterns in a String\n# https://rosalind.info/problems/ba9n/\n\n████████████████████████ 3 lines masked\n\nlet text = \"AATCGGGTTCAATCGGGGT\"\nlet patterns = [\"ATCG\", \"GGGT\"]\n\n████████████████████████ 31 lines masked\n\nprintln(\"Expected: 1 4 11 15\")\n\n████████████████████████ 10 lines masked"
+ },
+ "Textbook Track/BA9O": {
+  "sha256": "76bd5538289b4a760b76b85f11a4f5b2e507f31d4ac220fca9d1e2de74c8c2bb",
+  "masked": 35,
+  "code": "# Rosalind: BA9O — Find All Approximate Occurrences of a Collection of Patterns\n# https://rosalind.info/problems/ba9o/\n\n████████████████████████ 3 lines masked\n\nlet text = \"ACATGCTACTTT\"\nlet patterns = [\"ATT\", \"GCC\", \"GCTA\", \"TATT\"]\n\n████████████████████████ 15 lines masked\n\nprintln(\"Expected: 2 4 4 6 7 8 9\")\n\n████████████████████████ 17 lines masked"
+ },
+ "Textbook Track/BA9P": {
+  "sha256": "da6c2f3fdd4ff5e1fda08202e52db426252c1144c404269af6520a99c591f58c",
+  "masked": 53,
+  "code": "# Rosalind: BA9P — Implement TreeColoring\n# https://rosalind.info/problems/ba9p/\n\n████████████████████████ 31 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 22 lines masked"
+ },
+ "Textbook Track/BA9Q": {
+  "sha256": "b28e055c72797f999ff61fd2a45c51af40e833235a89f2c76ebff816060eea1f",
+  "masked": 30,
+  "code": "# Rosalind: BA9Q — Construct the Partial Suffix Array of a String\n# https://rosalind.info/problems/ba9q/\n\n████████████████████████ 4 lines masked\n\nlet text = \"PANAMABANANAS$\"\n\n████████████████████████ 11 lines masked\n\nprintln(\"Result:\")\n\n████████████████████████ 1 line masked\n\nprintln(\"Expected: 1,5 / 11,10 / 12,0\")\n\n████████████████████████ 14 lines masked"
+ },
+ "Textbook Track/BA9R": {
+  "sha256": "19c404f3c32902c4cc164cae2e422a4a1ff608ef7af17943ffde7f6db0bfba05",
+  "masked": 71,
+  "code": "# Rosalind: BA9R — Construct a Suffix Tree from a Suffix Array\n# https://rosalind.info/problems/ba9r/\n\n████████████████████████ 3 lines masked\n\nlet text = \"GTAGT$\"\n\n████████████████████████ 68 lines masked"
+ }
+}
