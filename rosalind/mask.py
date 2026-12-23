@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes results/<version>/rosalind-masked.json from the private solutions.
 
-    python rosalind/mask.py <private repository> <commit that ran> <version>
+    python rosalind/mask.py <private repository> <commit that ran> <version> <branch of the SDK programs>
 
 Rosalind asks that solutions stay private, so the lines that solve the problem
 are masked and the rest of the program is shown. Masked are
@@ -84,7 +84,55 @@ def mask(text):
     return re.sub(r"\n{3,}", "\n\n", out).strip(), len(hidden), len(solving)
 
 
-def main(private, commit, version):
+# The SDK programs, with the results check.py wrote on the same branch.
+SDKS = {"python": "py", "r": "R", "javascript": "mjs", "dotnet": "cs", "go": "go", "dart": "dart"}
+# Reading, writing and the value types: calls into BioLang that solve nothing.
+READING = {"readfasta", "readfastq", "readtext", "writetext", "ncbisequence", "uniprotfasta", "dna", "rna", "protein", "close"}
+
+
+def mask_sdk(text, lang):
+    note = "#" if lang in ("python", "r") else "//"
+    lines = text.replace("\r\n", "\n").rstrip("\n").split("\n")
+    top = []
+    while lines and lines[0].startswith(note):
+        top.append(lines.pop(0)[len(note):].strip())
+    first = re.match(r".*?[.](?= |$)", " ".join(top[: top.index("") if "" in top else None]))[0]
+    lines = [re.sub(rf"\s*(?<![:\"']){note}(?= ).*$", "", x).rstrip() for x in lines if not x.strip().startswith(note)]
+    into = r"\bs\.([A-Z]\w*)" if lang == "go" else r"\bbl[.$]([A-Za-z]\w*)"
+    does = lambda s: {x.lower().replace("_", "") for x in re.findall(into, s)} - READING
+    head = re.compile(r"\s*(import |package |using |namespace |library|\[Problem|public static|func |def |Object |export |const biolang|solve <-|[{}\])]*[,;]?\s*$|\"|if err|return nil, err|return err)")
+    work = [i for i, x in enumerate(lines) if x.strip() and not head.match(x)]
+    hidden = {i for i, x in enumerate(lines) if does(x)}
+    for i in sorted(work, key=lambda i: -logic(lines[i])):
+        if hidden and len(hidden) * 4 >= len(work):
+            break
+        hidden.add(i)
+
+    def cover(line):
+        start = re.match(r"\s*(?:(?:(?:const|final|let|var|int|string|double) )?[A-Za-z_][\w, .\[\]]*? ?(?::=|<-|=(?![=>])) ?|return |if |for |foreach |while |\.)?", line)[0]
+        end = re.search(r"(\s*[{:]|;|,)?$", line)[0]
+        return start + BAR + end
+
+    out = "\n".join(cover(x) if i in hidden else x for i, x in enumerate(lines))
+    return f"{note} {first}\n" + re.sub(r"\n{3,}", "\n\n", out).strip("\n"), len(hidden)
+
+
+def add_sdks(found, private, branch):
+    folders = {"armory": "Armory", "stronghold": "Bioinformatics Stronghold", "textbook": "Textbook Track"}
+    files = zipfile.ZipFile(io.BytesIO(subprocess.run(["git", "-C", private, "archive", "--format=zip", branch, "sdk"], capture_output=True, check=True).stdout))
+    for lang, ext in SDKS.items():
+        results = json.loads(files.read(next(n for n in files.namelist() if re.fullmatch(rf"sdk/results-[\d.]+/{lang}\.json", n))))[lang]
+        for name, passed in results.items():
+            track, problem = name.split("/")
+            path = f"sdk/{lang}/{'lib/' if lang == 'dart' else ''}{name}.{ext}"
+            entry = found[f"{folders[track]}/{problem.upper()}"].setdefault("sdks", {})[lang] = {"result": "Pass" if passed else "Fail"}
+            if passed:
+                data = files.read(path)
+                code, masked = mask_sdk(data.decode("utf-8"), lang)
+                entry.update(sha256=hashlib.sha256(data).hexdigest(), masked=masked, code=code)
+
+
+def main(private, commit, version, branch):
     folder = Path(__file__).resolve().parent.parent / "results" / version
     ran = {(r["track"], r["problem"]) for r in csv.DictReader(open(folder / "rosalind.csv", encoding="utf-8"))}
     found = {}
@@ -100,6 +148,7 @@ def main(private, commit, version):
             if not masked:
                 raise SystemExit(f"{f}: nothing was masked")
             found[f"{track}/{f.stem.upper()}"] = {"sha256": hashlib.sha256(data).hexdigest(), "masked": masked, "of": of, "code": text}
+    add_sdks(found, private, branch)
     missing = ran - {tuple(k.split("/")) for k in found}
     print(len(found), "programs; no program for", [m[1] for m in missing] or "none")
     (folder / "rosalind-masked.json").write_text(json.dumps(found, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
