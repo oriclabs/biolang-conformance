@@ -84,13 +84,23 @@ function release(version) {
   for (const x of suites) if (!AREAS.includes(x.area)) throw new Error(`${x.id}: no area ${x.area}`);
   const masked = join(folder, "rosalind-masked.json");
   const rosalind = existsSync(masked) ? read(masked) : {};
-  const solved = Object.entries(rosalind).filter(([, x]) => x.sdks);
+  const place = (key) => [{ text: key.split("/")[1], href: `/${version}/rosalind/${key.split("/")[1].toLowerCase()}/#program` }, key.split("/")[0]];
+  const inJavascript = Object.entries(rosalind).filter(([, x]) => x.sdks?.javascript);
+  if (inJavascript.length) {
+    const passed = inJavascript.filter(([, x]) => x.sdks.javascript.result === "Pass");
+    suites.push({ id: "rosalind-javascript", area: "Algorithms", title: "Rosalind problems in JavaScript", with: "Rosalind's published sample answers", agree: `${passed.length} of ${inJavascript.length} programs`,
+      about: `Every <a href="/${version}/rosalind/">Rosalind problem</a> but MEME, which BioLang solves only in part. ${passed.filter(([, x]) => x.sdks.javascript.biolang).length} programs call the BioLang package. The others are plain JavaScript, where BioLang has no function for the problem or needs none, so they say nothing about the package. Where Rosalind accepts more than one answer, a separate check in Python decides whether ours is right. Open a problem for its program, with its key lines masked.`,
+      how: `The published npm package of ${version}, on Windows, 23 December 2026. The four problems that read NCBI or UniProt used recorded answers.`,
+      links: [["https://rosalind.info/", "Rosalind"]], failures: ["MPRT has no JavaScript program: the npm package of 1.9.2 has no UniProt reader."],
+      columns: ["Problem", "Track", "Calls BioLang", "Result"], rows: inJavascript.map(([key, x]) => [...place(key), x.sdks.javascript.biolang === undefined ? "No program" : x.sdks.javascript.biolang ? "Yes" : "No", x.sdks.javascript.result]) });
+  }
+  const solved = Object.entries(rosalind).filter(([, x]) => x.sdks && Object.keys(x.sdks).length > 1);
   if (solved.length) {
     const langs = Object.keys(solved[0][1].sdks);
-    const rows = solved.map(([key, x]) => [{ text: key.split("/")[1], href: `/${version}/rosalind/${key.split("/")[1].toLowerCase()}/#program` }, key.split("/")[0], ...langs.map((l) => x.sdks[l].result)]);
+    const rows = solved.map(([key, x]) => [...place(key), ...langs.map((l) => x.sdks[l].result)]);
     const cells = rows.flatMap((row) => row.slice(2));
     suites.push({ id: "rosalind-sdks", area: "SDKs", title: "Rosalind problems through the SDKs", with: "Rosalind's published sample answers", agree: `${cells.filter((c) => c === "Pass").length} of ${cells.length} programs`,
-      about: `${solved.length} of the <a href="/${version}/rosalind/">Rosalind problems</a>, those that BioLang's biology functions solve, in ${langs.length} languages. The others are mostly plain programming and would say little about an SDK. Open a problem for its programs, with their key lines masked.`,
+      about: `${solved.length} of the <a href="/${version}/rosalind/">Rosalind problems</a>, those that BioLang's biology functions solve, in ${langs.length} languages. The others are <a href="/${version}/rosalind-javascript/">in JavaScript only</a>. Open a problem for its programs, with their key lines masked.`,
       how: `The published packages of ${version}, on Windows, 23 December 2026. The four problems that read NCBI or UniProt used recorded answers.`,
       links: [["https://rosalind.info/", "Rosalind"]], failures: ["MPRT has no JavaScript program: the npm package of 1.9.2 has no UniProt reader."],
       columns: ["Problem", "Track", ...langs.map((l) => LANGUAGES[l][0])], rows });
@@ -170,7 +180,7 @@ function suitePage(r, all, s) {
   const rows = [...s.rows].sort((a, b) => isFail(b) - isFail(a));
   const cell = (c) => (c.href ? `<a href="${html(c.href)}">${html(c.text)}</a>` : html(c));
   // Suites whose cases have a page with programs: the last column goes to them.
-  const code = { "nist-sdks": "Code", rosalind: "Masked code", "rosalind-sdks": "Masked code" }[s.id];
+  const code = { "nist-sdks": "Code", rosalind: "Masked code", "rosalind-sdks": "Masked code", "rosalind-javascript": "Masked code" }[s.id];
   const program = (c) => (code && c.href?.startsWith("/") ? codeLink(c.href.replace(/#.*/, "") + (s.id === "nist-sdks" ? "#programs" : "#program"), c.text, code) : code ? "<td></td>" : "");
   const look = (c) => (c === "Pass" ? "" : /^Fail/.test(c) ? ' class="fail"' : ' class="dim"');
   return shell(`${s.title}, BioLang ${r.version}`, `${s.title}: BioLang ${r.version} compared with ${s.with}. ${s.agree} agree.`, `/${r.version}/${s.id}/`, `${opening(r, all, s)}
@@ -275,9 +285,9 @@ function rosalindPage(r, all, s, row) {
   const name = code.split("\n")[0].replace(/^# Rosalind: \w+ \S+ /, "");
   return shell(`${id}, Rosalind problems, BioLang ${r.version}`, `Rosalind's ${id}, ${name}, with BioLang ${r.version}: ${result}.`, `/${r.version}/rosalind/${id.toLowerCase()}/`, `<p><a href="/${r.version}/rosalind/">Rosalind problems, BioLang ${r.version}</a></p>
 <h1>${html(name)}</h1>
-<dl><dt>Problem</dt><dd><a href="${href}">${id} on Rosalind</a>, ${track}</dd><dt>Result</dt><dd${/^Fail/.test(result) ? ' class="fail"' : ""}>${html(result)}</dd><dt>Run</dt><dd>${s.how}</dd></dl>
+<dl><dt>Problem</dt><dd><a href="${href}">${id} on Rosalind</a>, ${track}</dd><dt>Result</dt><dd${/^Fail/.test(result) ? ' class="fail"' : ""}>${html(result)}</dd><dt>Run</dt><dd>${s.again?.problems.includes(id) ? s.again.how : s.how}</dd></dl>
 <h2 id="program">The program, with its key lines masked</h2>
-<p>Rosalind asks that solutions stay private, so the lines that do most of the work are masked. Comments and tests that explain the method are left out. The rest is the program as it ran.${Object.keys(sdks).length ? " The SDK programs ran on Windows, 23 December 2026, with the published packages." : ""}</p>
+<p>Rosalind asks that solutions stay private, so the lines that do most of the work are masked. Comments and tests that explain the method are left out. The rest is the program as it ran.${Object.keys(sdks).length ? ` The ${Object.keys(sdks).length === 1 ? "JavaScript program" : "SDK programs"} ran on Windows, 23 December 2026, with the published ${Object.keys(sdks).length === 1 ? "package" : "packages"}.${sdks.javascript?.biolang === false ? " The JavaScript program does not call BioLang." : ""}` : ""}</p>
 ${tabs("Language", [{ lang: "biolang", name: "BioLang", code, sha256, masked, result }, ...Object.entries(sdks).map(([lang, x]) => ({ lang, name: LANGUAGES[lang][0], ...x }))].map((x) => ({ lang: x.lang, name: x.name, body: x.code
     ? `<pre tabindex="0"><code>${html(x.code)}</code></pre>
 <p class="dim">${html(x.result)}, ${x.masked} ${x.masked === 1 ? "line" : "lines"} masked. SHA-256 of the whole file: <code class="hash">${x.sha256}</code></p>`

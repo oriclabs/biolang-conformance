@@ -67,7 +67,7 @@ test("JavaScript and BioLang come first, with what their Run buttons need", () =
 });
 
 test("every row of a table of programs links to its code", () => {
-  for (const [page, count, anchor] of [["nist", 58, "programs"], ["nist-sdks", 58, "programs"], ["rosalind", 278, "program"], ["rosalind-sdks", 65, "program"]]) {
+  for (const [page, count, anchor] of [["nist", 58, "programs"], ["nist-sdks", 58, "programs"], ["rosalind", 278, "program"], ["rosalind-sdks", 65, "program"], ["rosalind-javascript", 277, "program"]]) {
     const links = [...pages.get(`1.9.2/${page}/index.html`).matchAll(/<td><a href="\/([^"#]+)#(\w+)" aria-label="(?:Masked code|Code) for/g)];
     assert.equal(links.length, count, page);
     for (const [, to, id] of links) { assert.equal(id, anchor); assert.ok(pages.get(`${to}index.html`).includes(`id="${id}"`), to); }
@@ -99,6 +99,8 @@ test("the totals of a suite are those of its cases, and every failure is explain
   const documentation = suite("documentation");
   assert.deepEqual([1, 2].map((c) => `${passes(documentation, c)} of ${documentation.rows.length} with each`), [documentation.agree, documentation.agree]);
   assert.equal(`${passes(suite("rosalind"), 2)} of 275 answers`, suite("rosalind").agree);
+  assert.match(pages.get("1.9.2/rosalind-javascript/index.html"), /class="agree">276 of 277 programs/);
+  assert.match(pages.get("1.9.2/rosalind-sdks/index.html"), /class="agree">389 of 390 programs/);
   const samples = suite("samples").rows.flat().filter((c) => c === "Pass").length;
   assert.equal(`${samples} of ${samples} runs`, suite("samples").agree);
   for (const id of ["documentation", "rosalind", "samples", "tasks"]) {
