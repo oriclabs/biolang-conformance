@@ -1,0 +1,7 @@
+# NIST's Norris: linear regression. Norris.csv has NIST's numbers.
+let data = read_csv("Norris.csv")
+let fit = lm(data.x, data.y)
+
+println(f"coefficients [{fit.intercept}, {fit.slope}]")
+println(f"standard error of the slope {fit.std_error}")
+println(f"R squared {fit.r_squared}")

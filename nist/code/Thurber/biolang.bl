@@ -1,0 +1,11 @@
+# NIST's Thurber: nonlinear regression. Thurber.csv has NIST's numbers.
+let data = read_csv("Thurber.csv")
+let x = data.x
+let model = |x, b| (b[0] + b[1]*x + b[2]*x**2 + b[3]*x**3) / (1 + b[4]*x + b[5]*x**2 + b[6]*x**3)
+
+for start in [[1300.0, 1500.0, 500.0, 75.0, 1.0, 0.4, 0.05], [1000.0, 1000.0, 400.0, 40.0, 0.7, 0.3, 0.03]] {
+  let fit = nls(x, data.y, model, start)
+  println(f"parameters {fit.params}")
+  println(f"standard errors {fit.std_errors}")
+  println(f"residual sum of squares {fit.rss}")
+}

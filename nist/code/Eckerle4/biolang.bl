@@ -1,0 +1,11 @@
+# NIST's Eckerle4: nonlinear regression. Eckerle4.csv has NIST's numbers.
+let data = read_csv("Eckerle4.csv")
+let x = data.x
+let model = |x, b| (b[0]/b[1]) * exp(-0.5 * ((x - b[2])/b[1])**2)
+
+for start in [[1.5, 5.0, 450.0], [1.0, 10.0, 500.0]] {
+  let fit = nls(x, data.y, model, start)
+  println(f"parameters {fit.params}")
+  println(f"standard errors {fit.std_errors}")
+  println(f"residual sum of squares {fit.rss}")
+}

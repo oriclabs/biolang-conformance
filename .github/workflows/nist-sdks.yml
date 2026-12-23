@@ -1,0 +1,86 @@
+name: NIST datasets in every language
+
+# Runs the programs of nist/code/ in all eight languages with the published
+# packages of a release. Fails when a result differs from the recorded one.
+on:
+  push:
+    branches: [main]
+    paths: ['nist/**', '.github/workflows/nist-sdks.yml']
+  pull_request:
+    paths: ['nist/**', '.github/workflows/nist-sdks.yml', 'results/**']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: BioLang version
+        default: 1.9.2
+
+permissions:
+  contents: read
+
+jobs:
+  sdks:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, name: linux-x86_64, bl: biolang-linux-x86_64.tar.gz, c: biolang-c-linux-x64.tar.gz, library: libbiolang.so}
+          - {os: windows-latest, name: windows-x86_64, bl: biolang-windows-x86_64.zip, c: biolang-c-windows-x64.zip, library: biolang.dll}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ inputs.version || '1.9.2' }}
+      NAME: ${{ matrix.name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-go@v5
+        with: {go-version: stable, cache: false}
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: 8.0.x}
+      - uses: dart-lang/setup-dart@v1
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.5'}
+      - name: Get the released files
+        run: |
+          mkdir release && cd release
+          for f in "${{ matrix.bl }}" "${{ matrix.c }}" "biolang_$VERSION.zip" "biolang_${VERSION}_R_x86_64-pc-linux-gnu.tar.gz"; do
+            gh release download "v$VERSION" -R oriclabs/biolang -p "$f"
+          done
+          gh release download "v$VERSION" -R oriclabs/biolang -p checksums.sha256 -p sdk-checksums.sha256
+          cat checksums.sha256 sdk-checksums.sha256 | tr -d '\r' | sed 's/ \*/  /' | sort -u > all.sha256
+          sha256sum -c --ignore-missing all.sha256
+          for f in "${{ matrix.bl }}" "${{ matrix.c }}"; do
+            case "$f" in *.zip) 7z x "$f" > /dev/null ;; *) tar xzf "$f" ;; esac
+          done
+          here=$(pwd -W 2> /dev/null || pwd)
+          library=$(find "$here" -name "${{ matrix.library }}" | head -1)
+          {
+            echo "BL=$(find "$here" -type f \( -name bl -o -name bl.exe \) | head -1)"
+            echo "BIOLANG_LIBRARY=$library"
+            echo "BIOLANG_C_DIR=$(dirname "$(dirname "$library")")"
+          } >> "$GITHUB_ENV"
+          python -m pip install -q "biolang==$VERSION"
+          case "$RUNNER_OS" in
+            Windows) R CMD INSTALL "biolang_$VERSION.zip" ;;
+            *) R CMD INSTALL "biolang_${VERSION}_R_x86_64-pc-linux-gnu.tar.gz" ;;
+          esac
+      - name: The programs are what programs.py writes
+        run: |
+          python -X utf8 nist/programs.py
+          git diff --exit-code -- nist/code
+      - name: Run the programs
+        run: python -X utf8 nist/sdks.py --version "$VERSION" --out "nist-sdks-$NAME" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nist-sdks-${{ matrix.name }}
+          path: nist-sdks-${{ matrix.name }}.json
+      - name: Compare with the recorded results
+        run: diff --strip-trailing-cr "results/$VERSION/nist-sdks-$NAME.json" "nist-sdks-$NAME.json"

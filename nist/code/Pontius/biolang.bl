@@ -1,0 +1,9 @@
+# NIST's Pontius: linear regression. Pontius.csv has NIST's numbers.
+# Its columns x2 and on are the powers of x.
+let data = read_csv("Pontius.csv")
+let fit = lm("y ~ x + x2", data)
+
+println(f"coefficients {fit.coefficients}")
+println(f"standard errors {fit.std_errors}")
+println(f"R squared {fit.r_squared}")
+println(f"F statistic {fit.f_statistic}")

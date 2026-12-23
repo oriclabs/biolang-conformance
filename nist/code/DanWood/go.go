@@ -1,0 +1,35 @@
+// NIST's DanWood: nonlinear regression. DanWood.csv has NIST's numbers.
+package main
+
+import (
+	"fmt"
+	"log"
+	"os"
+
+	biolang "github.com/oriclabs/biolang/sdk/go"
+)
+
+// must gives the value, or stops the program on an error.
+func must[T any](value T, err error) T {
+	if err != nil {
+		log.Fatal(err)
+	}
+	return value
+}
+
+func main() {
+	bl := must(must(biolang.Open(os.Getenv("BIOLANG_LIBRARY"))).Session())
+	defer bl.Close()
+	data := must(bl.ReadCsv("DanWood.csv"))
+	x := must(bl.Col(data, "x"))
+	y := must(bl.Col(data, "y"))
+	// The model is written in BioLang: the engine calls it for every point.
+	model := must(bl.Eval("|x, b| b[0] * x**b[1]"))
+
+	for _, start := range [][]float64{{0.7, 4.0}, {1.0, 5.0}} {
+		fit := must(bl.Nls(x, y, model, start))
+		fmt.Println("parameters", fit["params"])
+		fmt.Println("standard errors", fit["std_errors"])
+		fmt.Println("residual sum of squares", fit["rss"])
+	}
+}

@@ -1,0 +1,11 @@
+# NIST's Lanczos1: nonlinear regression. Lanczos1.csv has NIST's numbers.
+let data = read_csv("Lanczos1.csv")
+let x = data.x
+let model = |x, b| b[0]*exp(-b[1]*x) + b[2]*exp(-b[3]*x) + b[4]*exp(-b[5]*x)
+
+for start in [[0.5, 0.7, 3.6, 4.2, 4.0, 6.3], [1.2, 0.3, 5.6, 5.5, 6.5, 7.6]] {
+  let fit = nls(x, data.y, model, start)
+  println(f"parameters {fit.params}")
+  println(f"standard errors {fit.std_errors}")
+  println(f"residual sum of squares {fit.rss}")
+}

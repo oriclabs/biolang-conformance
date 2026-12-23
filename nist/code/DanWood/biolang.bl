@@ -1,0 +1,11 @@
+# NIST's DanWood: nonlinear regression. DanWood.csv has NIST's numbers.
+let data = read_csv("DanWood.csv")
+let x = data.x
+let model = |x, b| b[0] * x**b[1]
+
+for start in [[0.7, 4.0], [1.0, 5.0]] {
+  let fit = nls(x, data.y, model, start)
+  println(f"parameters {fit.params}")
+  println(f"standard errors {fit.std_errors}")
+  println(f"residual sum of squares {fit.rss}")
+}
