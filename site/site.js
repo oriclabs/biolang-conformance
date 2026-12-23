@@ -10,6 +10,11 @@ show();
 button.addEventListener("click", () => BioLangTheme.toggle());
 document.addEventListener("biolang:theme", show);
 
+// A link to a program opens it.
+const opened = () => { const at = document.getElementById(location.hash.slice(1)); if (at?.tagName === "DETAILS") { at.open = true; at.scrollIntoView(); } };
+addEventListener("hashchange", opened);
+opened();
+
 for (const find of document.querySelectorAll(".find")) {
   const rows = [...document.getElementById(find.dataset.for).tBodies[0].rows];
   if (rows.length < 20) continue;

@@ -29,8 +29,13 @@ WINDOWS = os.name == "nt"
 EXE = ".exe" if WINDOWS else ""
 
 
+def found(program):
+    """The full path. Dart looks for dart.EXE.exe when it is started as dart.EXE."""
+    return re.sub(r"\.EXE$", ".exe", shutil.which(program) or program)
+
+
 def sh(*command, cwd=None):
-    done = subprocess.run([shutil.which(command[0]) or command[0], *map(str, command[1:])], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    done = subprocess.run([found(command[0]), *map(str, command[1:])], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if done.returncode:
         raise SystemExit(f"{' '.join(map(str, command))}\n{done.stdout[-3000:]}{done.stderr[-3000:]}")
     return done.stdout
@@ -159,7 +164,7 @@ def main():
             suite, kind, check, name = job
             at = work / "code" / name
             line = [str(c) for c in command(name)]
-            line[0] = shutil.which(line[0]) or line[0]
+            line[0] = found(line[0])
             done = subprocess.run(line, cwd=at, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
             refused = name in nist.REFUSED
             said = message(done.stderr) if done.returncode else ""

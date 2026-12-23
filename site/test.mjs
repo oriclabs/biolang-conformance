@@ -25,7 +25,12 @@ test("the front page is the newest release and says what its files say", () => {
   const report = JSON.parse(readFileSync(join(here, "../results/1.9.2/nist-linux-x86_64.json"), "utf8"));
   assert.equal(report.datasets.length, 58);
   assert.ok(pages.get("index.html").includes(`${report.datasets_passed} of 58 datasets`));
-  assert.equal(pages.get("1.9.2/nist/index.html").match(/<section>/g).length, 58);
+  for (const { dataset, checks } of report.datasets) {
+    const page = pages.get(`1.9.2/nist/${dataset.toLowerCase()}/index.html`);
+    assert.equal(page.match(/<details class="program"/g).length, 8, dataset);
+    for (const c of checks) assert.ok(page.includes(c.got === null ? "Refused: " : `>${c.got}<`), `${dataset} ${c.quantity}`);
+  }
+  assert.ok(pages.get("index.html").includes("461 of 464 programs"));
 });
 
 test("the format, interval and genome suites count what their rows say", () => {

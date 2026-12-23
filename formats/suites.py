@@ -60,7 +60,7 @@ def main(version, date):
     file_suite("alignment-files", {"SAM", "BAM", "CRAM"}, lambda v: expect(v, [
         (lambda r: r["result"] == "crashed", "{n} CRAM files crash the program: files whose reads are unmapped or lie on several chromosomes in one block, one with a header but no reads, and one whose read runs past the end of the reference."),
         (lambda r: r["file"].endswith("1003_qual.cram"), "In {n} CRAM file, three reads with a mate position but no mate chromosome are given the chromosome of the read."),
-    ]), title="SAM, BAM and CRAM files", **{"with": "The files' own SAM text, and samtools"},
+    ]) + ["Outside these files: a CRAM read without quality letters gets a row of <code>!</code>, the lowest quality, where samtools gives <code>*</code>. Two of <a href=\"https://github.com/samtools/htslib/tree/36f20e7c1f0bd4d094c4e91836f757caef16475a/test\">htslib's test files</a> show it: <code>auxf#values_java.cram</code> and <code>ce#5b_java.cram</code>."], title="SAM, BAM and CRAM files", **{"with": "The files' own SAM text, and samtools"},
         about="The test files that come with the <a href=\"https://github.com/samtools/hts-specs\">specifications of these formats</a>. The eleven columns of every read are compared, not the header or the optional tags, which BioLang's tables leave out. The set also has {invalid} files that break a rule. BioLang refuses {refused} of them and reads the others without a warning, so it is not a tool to validate files with. For comparison, samtools 1.25 refuses 49.",
         links=links("formats") + [[HTS, "Test files"], code("formats.py"), code("read.bl")])
     file_suite("variant-files", {"VCF"}, lambda v: expect(v, []), title="VCF files", **{"with": "The files' own text"},

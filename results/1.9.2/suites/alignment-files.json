@@ -5,7 +5,8 @@
  "how": "The released program, on Linux and Windows, 23 December 2026. Both gave the same results.",
  "failures": [
   "7 CRAM files crash the program: files whose reads are unmapped or lie on several chromosomes in one block, one with a header but no reads, and one whose read runs past the end of the reference.",
-  "In 1 CRAM file, three reads with a mate position but no mate chromosome are given the chromosome of the read."
+  "In 1 CRAM file, three reads with a mate position but no mate chromosome are given the chromosome of the read.",
+  "Outside these files: a CRAM read without quality letters gets a row of <code>!</code>, the lowest quality, where samtools gives <code>*</code>. Two of <a href=\"https://github.com/samtools/htslib/tree/36f20e7c1f0bd4d094c4e91836f757caef16475a/test\">htslib's test files</a> show it: <code>auxf#values_java.cram</code> and <code>ce#5b_java.cram</code>."
  ],
  "columns": [
   "File",
