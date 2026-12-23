@@ -72,8 +72,17 @@ MODELS = {
 REFUSED = {"BoxBOD": "flat region", "MGH10": "no minimum found"}
 
 
+def is_number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def not_answers(got, n):
+    """What is wrong when a program does not give its n answers, else None."""
+    return None if isinstance(got, list) and len(got) == n else f"{len(got) if isinstance(got, list) else 'no list of'} answers, expected {n}"
+
+
 def digits(got, certified, most=15.0):
-    if isinstance(got, bool) or not isinstance(got, (int, float)) or not math.isfinite(got):
+    if not is_number(got):
         return 0.0
     if got == certified:
         return most
@@ -130,7 +139,7 @@ def score(quantity, got, certified, required, most=15.0):
     got = got if isinstance(got, list) else [got]
     certified = certified if isinstance(certified, list) else [certified]
     if len(got) != len(certified):
-        raise SystemExit(f"{quantity}: {len(got)} values, {len(certified)} certified")
+        return failed(quantity, f"{len(got)} values, {len(certified)} certified")
     found = [digits(g, c, most) for g, c in zip(got, certified)]
     worst = min(range(len(found)), key=found.__getitem__)
     return {"quantity": quantity, "values": len(got), "digits": round(found[worst], 2),
@@ -158,11 +167,10 @@ let above = range(0, len(y) - 1) |> map(|i| d[i] * d[i + 1]) |> sum()
 let below = d |> map(|v| v * v) |> sum()
 println(json_stringify([m, stdev(y), above / below]))
 """)
+    names = [("mean", "ybar:"), ("standard deviation", "s:"), ("lag-1 autocorrelation", "r(1):")]
+    error = error or not_answers(got, 3)
     if error:
         return sha, len(y), [failed("mean", error)]
-    names = [("mean", "ybar:"), ("standard deviation", "s:"), ("lag-1 autocorrelation", "r(1):")]
-    if len(got) != len(names):
-        return sha, len(y), [failed("mean", f"{len(got)} values, expected {len(names)}")]
     return sha, len(y), [score(q, g, certified(p), r)
                          for (q, p), g, r in zip(names, got, UNIV[name])]
 
@@ -181,6 +189,7 @@ def anova(runner, name):
 println(json_stringify([r.df_between, r.df_within, r.ss_between, r.ss_within, r.f_statistic, r.eta_squared]))
 """)
     n = sum(map(len, groups.values()))
+    error = error or not_answers(got, 6)
     if error:
         return sha, n, [failed("anova", error)]
     need = ANOVA[name]
@@ -227,6 +236,7 @@ let fit = lm("y ~ {terms}", d)
 println(json_stringify([fit.coefficients, fit.std_errors, fit.r_squared, fit.f_statistic]))
 """
     got, error = runner.run(code)
+    error = error or not_answers(got, 4)
     if error:
         return sha, len(y), [failed("coefficients", error)]
     out = [score("coefficients", got[0], estimates, need[0])]
@@ -272,12 +282,15 @@ println(json_stringify([fit.params, fit.std_errors, fit.rss]))
             else:
                 out.append(failed(f"{label}: fit", error))
             continue
+        if not_answers(got, 3):
+            out.append(failed(f"{label}: fit", not_answers(got, 3)))
+            continue
         out.append(score(f"{label}: parameters", got[0], certified, NLS[0], 11.0))
         if name == "Lanczos1":
             # Certified at 1.4e-25, rounding in the data's last digit: it has
             # only to be as small, and the standard errors follow from it.
             row = score(f"{label}: residual sum of squares below 1e-22", got[2], rss, 0, 11.0)
-            row.update(digits=None, required=None, status="pass" if got[2] < 1e-22 else "fail")
+            row.update(digits=None, required=None, status="pass" if is_number(got[2]) and 0 <= got[2] < 1e-22 else "fail")
             out.append(row)
             continue
         out.append(score(f"{label}: standard errors", got[1], errors, NLS[1], 11.0))

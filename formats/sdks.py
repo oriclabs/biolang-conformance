@@ -84,6 +84,11 @@ def plain(x):
     return [plain(v) for v in x] if isinstance(x, list) else x
 
 
+def whole(x):
+    """1.0 as 1. Anything that is not a whole number stays as it is, and fails."""
+    return int(x) if isinstance(x, float) and x.is_integer() else x
+
+
 def as_rows(kind, d):
     """The rows formats.py expects, from the table or list a program saved."""
     rows = d["rows"]
@@ -94,10 +99,12 @@ def as_rows(kind, d):
         at = [rows["columns"].index(c) for c in COLUMNS[kind]] if rows["rows"] else []
         rows = [[r[i] for i in at] for r in rows["rows"]]
     rows = plain(rows)
+    if not isinstance(rows, list):
+        return {"rows": rows}
     if kind == "vcf":  # an empty INFO is a list in R, and a missing quality has no text
-        rows = [[*r[:7], r[7] or {}] for r in rows]
+        rows = [[*r[:7], {} if r[7] == [] else r[7], *r[8:]] if isinstance(r, list) and len(r) > 7 else r for r in rows]
     elif kind in ("sam", "bam", "cram"):  # numbers are whole in every language
-        rows = [[int(x) if i in formats.INTS and x == int(x) else x for i, x in enumerate(r)] for r in rows]
+        rows = [[whole(x) if i in formats.INTS else x for i, x in enumerate(r)] if isinstance(r, list) else r for r in rows]
     return {"rows": rows}
 
 

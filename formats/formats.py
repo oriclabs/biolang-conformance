@@ -28,6 +28,8 @@ INTS = {1, 3, 4, 7, 8}
 SAM = ["QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT", "PNEXT", "TLEN", "SEQ", "QUAL"]
 FIELDS = {"sam": SAM, "bam": SAM, "cram": SAM, "vcf": ["CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER", "INFO"],
           "fasta": ["id", "description", "sequence"], "fastq": ["id", "description", "sequence", "quality"]}
+WHOLE = {"FLAG", "POS", "MAPQ", "PNEXT", "TLEN"}
+MAY_BE_NULL = {"ID", "QUAL", "FILTER", "INFO", "description"}  # of VCF, FASTA and FASTQ
 MARK = ".biolang-conformance"
 
 
@@ -147,6 +149,15 @@ def jobs(hts, bio):
             yield "fasta", p, True, p.name, None
 
 
+def saved(path):
+    """Whether the program finished this file. One it was writing when it stopped is not JSON."""
+    try:
+        json.loads(path.read_text(encoding="utf-8", errors="surrogateescape"))
+        return True
+    except (FileNotFoundError, ValueError):
+        return False
+
+
 def read_all(command, todo, work, env={}):
     """One run of the program reads every file; after a crash it goes on with the next."""
     left = list(range(len(todo)))
@@ -157,7 +168,7 @@ def read_all(command, todo, work, env={}):
         lines = [f"{todo[i][0]}\t{todo[i][1].as_posix()}\t{i}.json\t{todo[i][4].as_posix() if todo[i][4] else '-'}" for i in left]
         (work / "jobs.txt").write_text("\n".join(lines), encoding="utf-8", newline="\n")
         r = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
-        missing = [i for i in left if not (work / f"{i}.json").exists()]
+        missing = [i for i in left if not saved(work / f"{i}.json")]
         if not missing:
             if r.returncode:
                 raise SystemExit(f"{command} read every file and then failed: {(r.stderr or r.stdout)[-1500:]}")
@@ -186,8 +197,14 @@ def incomplete(kind, rows):
         if not isinstance(r, list) or len(r) != len(FIELDS[kind]):
             return f"record {n} has {len(r) if isinstance(r, list) else 'no'} fields, expected {len(FIELDS[kind])}"
         for i, name in enumerate(FIELDS[kind]):
-            if name in ("FLAG", "POS", "MAPQ", "PNEXT", "TLEN") and type(r[i]) is not int:
-                return f"record {n}, {name}: {str(r[i])[:60]!r} is not a whole number"
+            x = r[i]
+            if name in WHOLE:
+                if type(x) is not int:
+                    return f"record {n}, {name}: {str(x)[:60]!r} is not a whole number"
+            elif x is None and name in MAY_BE_NULL and kind in ("vcf", "fasta", "fastq"):
+                pass
+            elif type(x) not in ((str, dict) if name == "INFO" else (str, int, float) if name == "QUAL" and kind == "vcf" else (str,)):
+                return f"record {n}, {name}: {str(x)[:60]!r} is not text"
     return None
 
 
