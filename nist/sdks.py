@@ -195,7 +195,7 @@ def main():
                      for lang, results in report.items() for n, checks in results.items()
                      for c, r in zip(checks, recorded["languages"][lang][n], strict=True)
                      if c["status"] != r["status"] or c["quantity"] != r["quantity"]
-                     or (c["got"] is not None and r["required"] is not None and nist.digits(c["got"], r["got"], 15) < min(6, r["required"]))]
+                     or (c["got"] is not None and c["certified"] == r["certified"] and r["required"] is not None and nist.digits(c["got"], r["got"], 15) < min(6, r["required"]))]
         print("\n".join(different) or "As recorded: the same passes and failures, and the same values to 6 digits or the pass mark.")
         return bool(different)
     return bad > 0

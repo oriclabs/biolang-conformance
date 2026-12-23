@@ -167,7 +167,7 @@ ${datasets.filter((d) => d.suite === suite).map((d) => `<tr id="${anchor(d)}"><t
 </tbody></table></div>`;
   return shell(`${s.title}, BioLang ${version}`, `The 58 NIST Statistical Reference Datasets: each certified value, what BioLang ${version} gives, and the digits that agree.`, `/${version}/nist/`, `${opening(r, all, s)}
 <h2 id="datasets">The lowest score of each dataset</h2>
-<p>A score is the number of digits that agree with the certified value, at most 15. Pass marks were set in the release's tests, before these runs. The systems differ in the last digits, because their mathematical functions do.</p>
+<p>Open a dataset for its values and the program in each of eight languages. A score is the number of digits that agree with the certified value, at most 15. Pass marks were set in the release's tests, before these runs. The systems differ in the last digits, because their mathematical functions do.</p>
 ${[...new Set(datasets.map((d) => d.suite))].map(table).join("\n")}
 <h3 id="refused">The two refused fits</h3>
 <p>NIST gives a far and a near starting point for each nonlinear dataset. From the far one, BoxBOD leads to a flat region and MGH10 finds no minimum in 1,000 steps. <code>nls</code> stops with an error that says so and returns no fit. It solves both from the near one.</p>`);
