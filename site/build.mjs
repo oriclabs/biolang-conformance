@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 const GITHUB = "https://github.com/oriclabs/biolang-conformance";
-const PLATFORMS = { "linux-x86_64": "Linux", "windows-x86_64": "Windows", "macos-aarch64": "macOS" };
+const PLATFORMS = { "linux-x86_64": "Linux", "windows-x86_64": "Windows", "macos-aarch64": "macOS", "linux-aarch64": "Linux on ARM64" };
 
 const html = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
