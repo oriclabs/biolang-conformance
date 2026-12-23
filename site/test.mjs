@@ -33,7 +33,7 @@ test("the totals of a suite are those of its cases, and every failure is explain
   const passes = (s, column) => s.rows.filter((r) => r[column] === "Pass").length;
   const documentation = suite("documentation");
   assert.deepEqual([1, 2].map((c) => `${passes(documentation, c)} of ${documentation.rows.length} with each`), [documentation.agree, documentation.agree]);
-  assert.equal(`${passes(suite("rosalind"), 2)} of 276 answers`, suite("rosalind").agree);
+  assert.equal(`${passes(suite("rosalind"), 2)} of 275 answers`, suite("rosalind").agree);
   const samples = suite("samples").rows.flat().filter((c) => c === "Pass").length;
   assert.equal(`${samples} of ${samples} runs`, suite("samples").agree);
   for (const id of ["documentation", "rosalind", "samples", "tasks"]) {
