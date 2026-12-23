@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 const GITHUB = "https://github.com/oriclabs/biolang-conformance";
-const PLATFORMS = { "linux-x86_64": "Linux", "windows-x86_64": "Windows", "macos-aarch64": "macOS" };
+const PLATFORMS = { "linux-x86_64": "Linux", "windows-x86_64": "Windows", "macos-aarch64": "macOS", "linux-aarch64": "Linux on ARM64" };
 
 const html = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -128,7 +128,7 @@ function reportPage(r, all, path) {
   const { version, suites, summary } = r;
   const area = (name) => {
     const rows = [
-      ...suites.filter((s) => s.area === name).map((s) => `<tr><th scope="row"><a href="/${version}/${s.id}/">${s.title}</a></th><td class="dim">${s.with}</td><td class="agree">${s.agree}</td></tr>`),
+      ...suites.filter((s) => s.area === name).map((s) => `<tr><th scope="row"><a href="/${version}/${s.id}/">${s.title}</a></th><td class="dim">${s.with}</td><td class="agree">${s.agree}${s.rest ? `<br><span class="dim">${s.rest}</span>` : ""}</td></tr>`),
       ...summary.untested.filter((u) => u.area === name).map((u) => `<tr><th scope="row">${u.title}</th><td class="dim">${u.with}</td><td class="dim">Not tested yet</td></tr>`),
     ];
     return rows.length ? `<tbody><tr class="area"><th colspan="3" scope="rowgroup">${name}</th></tr>\n${rows.join("\n")}\n</tbody>` : "";
@@ -153,7 +153,7 @@ const opening = (r, all, s) => `<p><a href="/${r.version}/">Conformance of BioLa
 <h1>${s.title}</h1>
 ${switcher(r, all, s.id)}
 <p>${s.about}</p>
-<dl><dt>Agree</dt><dd class="agree">${s.agree}</dd><dt>Compared with</dt><dd>${s.with}</dd><dt>Run</dt><dd>${s.how}</dd><dt>Files</dt><dd>${s.links.map(linker(`/${r.version}/`)).join(", ")}</dd></dl>
+<dl><dt>Agree</dt><dd class="agree">${s.agree}${s.rest ? `<br><span class="dim">${s.rest}</span>` : ""}</dd><dt>Compared with</dt><dd>${s.with}</dd><dt>Run</dt><dd>${s.how}</dd><dt>Files</dt><dd>${s.links.map(linker(`/${r.version}/`)).join(", ")}</dd></dl>
 ${s.failures.length ? `<h2 id="failures">Failures</h2>\n${s.failures.map((f) => `<p>${f}</p>`).join("\n")}` : ""}`;
 
 /** A link to the programs of a row, for the reader who came for the code. */

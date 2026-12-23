@@ -26,6 +26,8 @@ jobs:
         include:
           - {os: ubuntu-latest, file: biolang-linux-x86_64.tar.gz, name: linux-x86_64}
           - {os: windows-latest, file: biolang-windows-x86_64.zip, name: windows-x86_64}
+          - {os: ubuntu-24.04-arm, file: biolang-linux-aarch64.tar.gz, name: linux-aarch64}
+          - {os: macos-latest, file: biolang-macos-aarch64.tar.gz, name: macos-aarch64}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     defaults:
@@ -54,6 +56,8 @@ jobs:
           tr -d '\r' < checksums.sha256 | grep -E "[ *]$FILE\$" | sha256sum -c -
           case "$FILE" in *.zip) 7z x "$FILE" > /dev/null ;; *) tar xzf "$FILE" ;; esac
           pip install -q biopython==1.87
+      - name: Damaged results must not pass
+        run: python -X utf8 -m unittest discover -s formats -p "test_*.py"
       - name: Run
         run: |
           bl=$(find "$PWD/program" -type f \( -name bl -o -name bl.exe \) | head -1)
@@ -66,4 +70,9 @@ jobs:
           path: out
       - name: Compare with the recorded results
         run: |
-          for x in formats intervals genome; do diff --strip-trailing-cr "results/$VERSION/$x-$NAME.csv" "out/$x-$NAME.csv"; done
+          # A system without a record of its own must give what Linux gives.
+          for x in formats intervals genome; do
+            recorded="results/$VERSION/$x-$NAME.csv"
+            [ -f "$recorded" ] || recorded="results/$VERSION/$x-linux-x86_64.csv"
+            diff --strip-trailing-cr "$recorded" "out/$x-$NAME.csv"
+          done

@@ -2,6 +2,7 @@
  "id": "alignment-files",
  "area": "File formats",
  "agree": "145 of 153 valid files",
+ "rest": "20 of 109 invalid files refused",
  "how": "The released program, on Linux and Windows, 23 December 2026. Both gave the same results.",
  "failures": [
   "7 CRAM files crash the program: files whose reads are unmapped or lie on several chromosomes in one block, one with a header but no reads, and one whose read runs past the end of the reference.",

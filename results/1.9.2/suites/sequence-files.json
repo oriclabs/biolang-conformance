@@ -2,6 +2,7 @@
  "id": "sequence-files",
  "area": "File formats",
  "agree": "40 of 57 valid files",
+ "rest": "12 of 22 invalid files refused",
  "how": "The released program, on Linux and Windows, 23 December 2026. Both gave the same results.",
  "failures": [
   "3 FASTQ files have sequences wrapped over several lines. BioLang refuses them. The original format allows this, though sequencers no longer write it.",

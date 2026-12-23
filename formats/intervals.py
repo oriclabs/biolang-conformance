@@ -92,9 +92,12 @@ def table(op, rows, want):
             row = [r["chrom"], r["start"], r["end"], *([r["name"]] if "name" in r else []), r["b_chrom"], r["b_start"], r["b_end"], *([r["b_name"]] if "b_name" in r else []), r["distance"]]
         elif op == "genomecov-bg":
             row = [r["chrom"], r["start"], r["end"], r["depth"]]
+        elif op == "merge":  # BioLang adds the first interval's name, score and strand; the site says so
+            row = [r["chrom"], r["start"], r["end"]]
         else:
             row = [r["chrom"], r["start"], r["end"], *[r.get(k) for k in ("name", "score", "strand")]]
-        out.append([str(x) for x in row[:width]])
+        # Columns that bedtools leaves out may only be empty ones.
+        out.append([str(x) for x in row[:width] + [x for x in row[width:] if x not in (None, ".")]])
     return out
 
 

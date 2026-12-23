@@ -84,20 +84,27 @@ def plain(x):
     return [plain(v) for v in x] if isinstance(x, list) else x
 
 
+def whole(x):
+    """1.0 as 1. Anything that is not a whole number stays as it is, and fails."""
+    return int(x) if isinstance(x, float) and x.is_integer() else x
+
+
 def as_rows(kind, d):
     """The rows formats.py expects, from the table or list a program saved."""
     rows = d["rows"]
     if isinstance(rows, dict):
         rows = rows.get("$table", rows)
         if "by_column" in rows:  # R: a data frame is a list of columns
-            rows["rows"] = [list(r) for r in zip(*rows["by_column"])]
+            rows["rows"] = [list(r) for r in zip(*rows["by_column"], strict=True)]
         at = [rows["columns"].index(c) for c in COLUMNS[kind]] if rows["rows"] else []
         rows = [[r[i] for i in at] for r in rows["rows"]]
     rows = plain(rows)
+    if not isinstance(rows, list):
+        return {"rows": rows}
     if kind == "vcf":  # an empty INFO is a list in R, and a missing quality has no text
-        rows = [[*r[:7], r[7] or {}] for r in rows]
+        rows = [[*r[:7], {} if r[7] == [] else r[7], *r[8:]] if isinstance(r, list) and len(r) > 7 else r for r in rows]
     elif kind in ("sam", "bam", "cram"):  # numbers are whole in every language
-        rows = [[int(x) if i in formats.INTS else x for i, x in enumerate(r)] for r in rows]
+        rows = [[whole(x) if i in formats.INTS else x for i, x in enumerate(r)] if isinstance(r, list) else r for r in rows]
     return {"rows": rows}
 
 
@@ -110,6 +117,8 @@ def main():
     ask.add_argument("--cache", default=str(Path.home() / ".cache/biolang-conformance"))
     ask.add_argument("--compare", help="recorded results: succeeds when these are the same")
     a = ask.parse_args()
+    if set(a.only.split(",")) - set(LANGS):
+        ask.error(f"--only takes {', '.join(LANGS)}")
     cache = Path(a.cache).resolve()
     cache.mkdir(parents=True, exist_ok=True)
     todo = list(formats.jobs(formats.fetch("hts-specs", cache), formats.fetch("biopython", cache)))
@@ -117,8 +126,7 @@ def main():
     langs, table = a.only.split(","), [[k.upper(), n, "valid" if v else "invalid"] for k, _, v, n, _ in todo]
     for lang in langs:
         work = Path(a.work).resolve() / lang
-        shutil.rmtree(work, ignore_errors=True)  # only this script writes there
-        work.mkdir(parents=True)
+        formats.new_folder(work)
         began = time.time()
         command = prepare(lang, work, a.version, cache)
         ready = time.time()
@@ -137,6 +145,8 @@ def main():
     if a.compare:
         with open(a.compare, encoding="utf-8", newline="") as h:
             before = {(r["format"], r["file"]): r for r in csv.DictReader(h)}
+        if set(before) != {(r[0], r[1]) for r in table}:
+            raise SystemExit(f"{a.compare} is not about the same files")
         different = [f"{r[0]} {r[1]}, {l}: {r[3 + 2 * i]}, recorded {before[r[0], r[1]][l]}" for r in table for i, l in enumerate(langs) if r[3 + 2 * i] != before[r[0], r[1]][l]]
         print("\n".join(different) or "As recorded.")
         return bool(different)

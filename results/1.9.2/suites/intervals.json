@@ -4,7 +4,8 @@
  "title": "BED and GFF intervals",
  "with": "bedtools",
  "agree": "24 of 33 tests",
- "about": "bedtools' own tests of <code>intersect</code>, <code>subtract</code>, <code>merge</code>, <code>closest</code>, <code>flank</code> and <code>genomecov</code>: a command and the output it must give. BioLang can do 33 of the 279. The others use an option BioLang has no function for, read BAM or a pipe, or test an error message. The <a href=\"/1.9.2/genome/\">human genome</a> page has the same operations on a million real intervals.",
+ "rest": "246 more tests not run",
+ "about": "bedtools' own tests of <code>intersect</code>, <code>subtract</code>, <code>merge</code>, <code>closest</code>, <code>flank</code> and <code>genomecov</code>: a command and the output it must give. BioLang can do 33 of the 279. The others use an option BioLang has no function for, read BAM or a pipe, or test an error message. For <code>merge</code> only the positions are compared: BioLang also gives the name, score and strand of the first interval, which bedtools leaves out. The <a href=\"/1.9.2/genome/\">human genome</a> page has the same operations on a million real intervals.",
  "how": "The released program, on Linux and Windows, 23 December 2026. Both gave the same results.",
  "failures": [
   "3 tests of <code>closest</code>: bedtools counts one base more. Two intervals that touch are 1 apart in bedtools and 0 in BioLang.",
