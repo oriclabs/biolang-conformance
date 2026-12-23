@@ -76,7 +76,20 @@ function release(version) {
   const programs = nistPrograms(version, folder);
   const suites = [nist, ...(programs ? [programs.suite] : []), ...readdirSync(join(folder, "suites")).sort().map((f) => read(join(folder, "suites", f)))];
   for (const x of suites) if (!AREAS.includes(x.area)) throw new Error(`${x.id}: no area ${x.area}`);
-  return { version, folder, runs, datasets, programs, suites, summary: read(join(folder, "summary.json")) };
+  const masked = join(folder, "rosalind-masked.json");
+  const rosalind = existsSync(masked) ? read(masked) : {};
+  const solved = Object.entries(rosalind).filter(([, x]) => x.sdks);
+  if (solved.length) {
+    const langs = Object.keys(solved[0][1].sdks);
+    const rows = solved.map(([key, x]) => [{ text: key.split("/")[1], href: `/${version}/rosalind/${key.split("/")[1].toLowerCase()}/#program` }, key.split("/")[0], ...langs.map((l) => x.sdks[l].result)]);
+    const cells = rows.flatMap((row) => row.slice(2));
+    suites.push({ id: "rosalind-sdks", area: "SDKs", title: "Rosalind problems through the SDKs", with: "Rosalind's published sample answers", agree: `${cells.filter((c) => c === "Pass").length} of ${cells.length} programs`,
+      about: `${solved.length} of the <a href="/${version}/rosalind/">Rosalind problems</a>, those that BioLang's biology functions solve, in ${langs.length} languages. The others are mostly plain programming and would say little about an SDK. Open a problem for its programs, with their key lines masked.`,
+      how: `The published packages of ${version}, on Windows, 23 December 2026. The four problems that read NCBI or UniProt used recorded answers.`,
+      links: [["https://rosalind.info/", "Rosalind"]], failures: ["MPRT has no JavaScript program: the npm package of 1.9.2 has no UniProt reader."],
+      columns: ["Problem", "Track", ...langs.map((l) => LANGUAGES[l][0])], rows });
+  }
+  return { version, folder, runs, datasets, programs, suites, rosalind, summary: read(join(folder, "summary.json")) };
 }
 
 /** The programs of nist/code/ in every language: their scores, and a suite of them. */
@@ -201,10 +214,9 @@ ${d.checks.map((c) => `<tr><th scope="row">${html(c.quantity)}</th><td class="nu
 </tbody></table></div>
 <h2 id="programs">The programs</h2>
 <p>These are the files that ran, unchanged, beside <a href="${GITHUB}/blob/main/nist/code/${d.dataset}/${d.dataset}.csv">${d.dataset}.csv</a>. <a href="https://biolang.dev/docs/getting-started/index.html">Install BioLang ${version}</a> or its package for your language, or run them all with <a href="${GITHUB}/blob/main/nist/sdks.py"><code>sdks.py</code></a>. The output is from ${shown.name}. The browser column is the JavaScript program in a page, in Chromium.</p>
-${Object.entries(LANGUAGES).filter(([, [, file]]) => file).map(([lang, [name, file]]) => `<details class="program" id="${lang}"${lang === "biolang" ? " open" : ""}><summary>${name}</summary>
-<pre tabindex="0"><code>${html(source(file).trimEnd())}</code></pre>
+${tabs("Language", Object.entries(LANGUAGES).filter(([, [, file]]) => file).map(([lang, [name, file]]) => ({ lang, name, body: `<pre tabindex="0"><code>${html(source(file).trimEnd())}</code></pre>
 <p class="dim">It prints</p>
-<pre tabindex="0"><code>${html(shown.report.printed[lang][d.dataset])}</code></pre></details>`).join("\n")}`;
+<pre tabindex="0"><code>${html(shown.report.printed[lang][d.dataset])}</code></pre>` })))}`;
   }
   return shell(`${d.dataset}, NIST datasets, BioLang ${version}`, `NIST's ${d.dataset}: the certified values, what BioLang ${version} gives, and the program in every language.`, at, `<p><a href="/${version}/nist/">NIST datasets, BioLang ${version}</a></p>
 <h1>${d.dataset}</h1>
@@ -218,6 +230,27 @@ ${d.checks.map((c) => c.status === "refused" ? `<tr><th scope="row">${html(c.qua
 ${more}`);
 }
 
+/** Programs in several languages: a row of tabs with site.js, a list to open without it. */
+const tabs = (label, programs) => `<div class="programs" data-label="${label}">
+${programs.map(({ lang, name, body }, i) => `<details class="program" id="${lang}"${i === 0 ? " open" : ""}><summary>${name}</summary>
+${body}</details>`).join("\n")}
+</div>`;
+
+/** A Rosalind problem: its result, and its program with the solution masked. */
+function rosalindPage(r, all, s, row) {
+  const [{ text: id, href }, track, result] = row, { code, sha256, masked, sdks = {} } = r.rosalind[`${track}/${id}`];
+  const name = code.split("\n")[0].replace(/^# Rosalind: \w+ \S+ /, "");
+  return shell(`${id}, Rosalind problems, BioLang ${r.version}`, `Rosalind's ${id}, ${name}, with BioLang ${r.version}: ${result}.`, `/${r.version}/rosalind/${id.toLowerCase()}/`, `<p><a href="/${r.version}/rosalind/">Rosalind problems, BioLang ${r.version}</a></p>
+<h1>${html(name)}</h1>
+<dl><dt>Problem</dt><dd><a href="${href}">${id} on Rosalind</a>, ${track}</dd><dt>Result</dt><dd${/^Fail/.test(result) ? ' class="fail"' : ""}>${html(result)}</dd><dt>Run</dt><dd>${s.how}</dd></dl>
+<h2 id="program">The program, with its key lines masked</h2>
+<p>Rosalind asks that solutions stay private, so the lines that do most of the work are masked. Comments and tests that explain the method are left out. The rest is the program as it ran.${Object.keys(sdks).length ? " The SDK programs ran on Windows, 23 December 2026, with the published packages." : ""}</p>
+${tabs("Language", [{ lang: "biolang", name: "BioLang", code, sha256, masked, result }, ...Object.entries(sdks).map(([lang, x]) => ({ lang, name: LANGUAGES[lang][0], ...x }))].map((x) => ({ lang: x.lang, name: x.name, body: x.code
+    ? `<pre tabindex="0"><code>${html(x.code)}</code></pre>
+<p class="dim">${html(x.result)}, ${x.masked} ${x.masked === 1 ? "line" : "lines"} masked. SHA-256 of the whole file: <code class="hash">${x.sha256}</code></p>`
+    : `<p>There is no ${x.name} program for this problem: the ${r.version} package has no UniProt reader.</p>` })))}`);
+}
+
 /** Every file of the site: its path and its text, or the file to copy. */
 export function build() {
   const versions = readdirSync(join(root, "results")).sort(later);
@@ -227,6 +260,13 @@ export function build() {
     const newest = r === all[0];
     if (newest) pages.set("index.html", reportPage(r, all, "/"));
     pages.set(`${r.version}/index.html`, reportPage(r, all, newest ? "/" : `/${r.version}/`));
+    for (const s of r.suites) if (s.id === "rosalind" && Object.keys(r.rosalind).length) {
+      s.rows = s.rows.map((row) => {
+        const id = row[0].text.toLowerCase();
+        pages.set(`${r.version}/rosalind/${id}/index.html`, rosalindPage(r, all, s, row));
+        return [{ text: row[0].text, href: `/${r.version}/rosalind/${id}/` }, ...row.slice(1)];
+      });
+    }
     for (const s of r.suites) pages.set(`${r.version}/${s.id}/index.html`, s.rows ? suitePage(r, all, s) : nistPage(r, all, s));
     for (const d of r.datasets) pages.set(`${r.version}/nist/${anchor(d)}/index.html`, datasetPage(r, d));
     for (const f of readdirSync(r.folder)) if (/\.(csv|txt)$|^nist-.*\.json$/.test(f)) pages.set(`${r.version}/${f}`, readFileSync(join(r.folder, f), "utf8").replace(/\r\n/g, "\n"));

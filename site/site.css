@@ -35,3 +35,7 @@ footer { border-top: 1px solid var(--bl-border); padding: 1.2rem; text-align: ce
   .summary .area { border: 0; padding-bottom: 0; } .summary .area th { padding-top: 0.8rem; }
   dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 0.6rem; }
 }
+.hash { overflow-wrap: anywhere; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 1.2rem; border-bottom: 1px solid var(--bl-border); margin-top: 1rem; }
+.tabs button { padding: 0.5rem 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.tabs button[aria-selected="true"] { border-bottom-color: currentColor; font-weight: 700; }

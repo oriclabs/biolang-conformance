@@ -4,7 +4,7 @@
  "title": "Rosalind problems",
  "with": "Rosalind's published sample answers",
  "agree": "275 of 275 answers",
- "about": "All 278 problems of four <a href=\"https://rosalind.info/\">Rosalind</a> tracks ran. Two, FRMT and GBK, ran without an answer to compare. MEME is solved only in part, and its test checks our own answer, so it isn't counted. Rosalind asks that solutions stay private, so you can see the results but not our programs.",
+ "about": "All 278 problems of four <a href=\"https://rosalind.info/\">Rosalind</a> tracks ran. Two, FRMT and GBK, ran without an answer to compare. MEME is solved only in part, and its test checks our own answer, so it isn't counted. Rosalind asks that solutions stay private, so each problem's page shows our program with its key lines masked.",
  "how": "Built from the release and run on Linux, 17 December 2026.",
  "failures": [],
  "links": [

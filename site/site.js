@@ -10,8 +10,56 @@ show();
 button.addEventListener("click", () => BioLangTheme.toggle());
 document.addEventListener("biolang:theme", show);
 
-// A link to a program opens it.
-const opened = () => { const at = document.getElementById(location.hash.slice(1)); if (at?.tagName === "DETAILS") { at.open = true; at.scrollIntoView(); } };
+// Programs in several languages become tabs. The language chosen stays for the next page.
+const remembered = { get() { try { return localStorage.getItem("language"); } catch { return null; } }, set(v) { try { localStorage.setItem("language", v); } catch { /* private window */ } } };
+const choose = new Map();
+for (const box of document.querySelectorAll(".programs")) {
+  const panels = [...box.children];
+  if (panels.length < 2) { panels[0].open = true; continue; }
+  const list = document.createElement("div");
+  list.className = "tabs";
+  list.setAttribute("role", "tablist");
+  list.setAttribute("aria-label", box.dataset.label);
+  const tabs = panels.map((panel) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.id = `tab-${panel.id}`;
+    tab.textContent = panel.firstElementChild.textContent;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    const body = document.createElement("div");
+    body.append(...[...panel.childNodes].slice(1));
+    body.id = panel.id;
+    body.setAttribute("role", "tabpanel");
+    body.setAttribute("aria-labelledby", tab.id);
+    panel.replaceWith(body);
+    list.append(tab);
+    return { tab, body };
+  });
+  const show = (id) => tabs.forEach(({ tab, body }) => {
+    const on = body.id === id;
+    tab.setAttribute("aria-selected", on);
+    tab.tabIndex = on ? 0 : -1;
+    body.hidden = !on;
+  });
+  tabs.forEach(({ tab, body }, i) => {
+    tab.addEventListener("click", () => { show(body.id); remembered.set(body.id); });
+    tab.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length].tab;
+      next.click();
+      next.focus();
+    });
+    choose.set(body.id, show);
+  });
+  box.prepend(list);
+  show(tabs.some(({ body }) => body.id === remembered.get()) ? remembered.get() : tabs[0].body.id);
+}
+
+// A link to a program shows it.
+const opened = () => { const id = location.hash.slice(1); if (choose.has(id)) { choose.get(id)(id); document.getElementById(id).parentElement.scrollIntoView(); } };
 addEventListener("hashchange", opened);
 opened();
 

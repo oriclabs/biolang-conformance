@@ -31,6 +31,7 @@ test("the front page is the newest release and says what its files say", () => {
     for (const c of checks) assert.ok(page.includes(c.got === null ? "Refused: " : `>${c.got}<`), `${dataset} ${c.quantity}`);
   }
   assert.ok(pages.get("index.html").includes("516 of 522 programs"));
+  assert.ok(pages.get("index.html").includes("389 of 390 programs"));
 });
 
 test("the format, interval and genome suites count what their rows say", () => {
@@ -51,6 +52,25 @@ test("every valid file is counted in every language", () => {
   assert.equal(cells.length, 286 * 8);
   assert.equal(s.agree, `${cells.filter((c) => c === "Pass").length} of ${cells.length} readings`);
   assert.ok(readFileSync(join(here, "../results/1.9.2/README.md"), "utf8").includes(s.agree));
+});
+
+test("Rosalind programs hide every call that does the work", () => {
+  const masked = JSON.parse(readFileSync(join(here, "../results/1.9.2/rosalind-masked.json"), "utf8"));
+  const plain = new Set(readFileSync(join(here, "../rosalind/mask.py"), "utf8").match(/PLAIN = set\("""([^"]+)"""/)[1].split(/\s+/));
+  assert.equal(Object.keys(masked).length, 278);
+  for (const [id, { code, sha256, masked: lines, sdks = {} }] of Object.entries(masked)) {
+    assert.ok(lines > 0 && code.split("\u2588".repeat(12)).length === lines + 1 && /^[0-9a-f]{64}$/.test(sha256), id);
+    const body = code.split("\n").filter((l) => !l.startsWith("#")).join("\n").replace(/"(?:[^"\\]|\\.)*"/g, '""');
+    const own = new Set([...body.matchAll(/\b(?:fn|let) (\w+)/g)].map((m) => m[1]));
+    for (const [, name] of body.matchAll(/(\w+)\(/g)) assert.ok(plain.has(name) || own.has(name), `${id} shows ${name}()`);
+    for (const [lang, x] of Object.entries(sdks)) {
+      if (!x.code) { assert.equal(x.result, "Fail"); continue; }
+      const reading = new Set(readFileSync(join(here, "../rosalind/mask.py"), "utf8").match(/READING = \{([^}]+)\}/)[1].match(/\w+/g));
+      assert.ok(x.masked > 0 && x.code.includes("\u2588"), `${id} ${lang}`);
+      for (const [, name] of x.code.matchAll(lang === "go" ? /\bs\.([A-Z]\w*)/g : /\bbl[.$]([A-Za-z]\w*)/g)) assert.ok(reading.has(name.toLowerCase().replaceAll("_", "")), `${id} shows ${name} in ${lang}`);
+    }
+    assert.ok(pages.get(`1.9.2/rosalind/${id.split("/")[1].toLowerCase()}/index.html`).includes(sha256), id);
+  }
 });
 
 test("the totals of a suite are those of its cases, and every failure is explained", () => {
