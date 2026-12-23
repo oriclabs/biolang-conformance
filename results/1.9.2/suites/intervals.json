@@ -3,14 +3,13 @@
  "area": "File formats",
  "title": "BED and GFF intervals",
  "with": "bedtools",
- "agree": "24 of 33 tests",
+ "agree": "25 of 33 tests",
  "rest": "246 more tests not run",
  "about": "bedtools' own tests of <code>intersect</code>, <code>subtract</code>, <code>merge</code>, <code>closest</code>, <code>flank</code> and <code>genomecov</code>: a command and the output it must give. BioLang can do 33 of the 279. The others use an option BioLang has no function for, read BAM or a pipe, or test an error message. For <code>merge</code> only the positions are compared: BioLang also gives the name, score and strand of the first interval, which bedtools leaves out. The <a href=\"/1.9.2/genome/\">human genome</a> page has the same operations on a million real intervals.",
  "how": "The released program, on Linux and Windows, 23 December 2026. Both gave the same results.",
  "failures": [
   "3 tests of <code>closest</code>: bedtools counts one base more. Two intervals that touch are 1 apart in bedtools and 0 in BioLang.",
   "3 tests of <code>flank</code>: BioLang doesn't know where a chromosome ends, so flanks run past it.",
-  "1 test of <code>intersect</code>: BioLang keeps the first six columns of a BED file and drops the rest.",
   "1 BED file writes a position as <code>8e02</code>. BioLang refuses it.",
   "1 GFF file starts with display lines of the UCSC browser. BioLang refuses it."
  ],
@@ -75,7 +74,7 @@
   [
    "intersect intersect.t83",
    "bedtools intersect -wa -a issue-919.bed -b issue-919.region.bed",
-   "Fail: 1 rows, expected 1; gives chr1 46626685 46645317 1527 4.01 ., expected chr1 46626685 46645317 1527 4.01 . 46626685 46645317 128,0,128 102 1,104,89,167,139,135,140,141,107,94,153,178,132,162,163,147,131,133,187,146,201,242,98,156,171,167,163,153,143,143,156,143,155,119,142,139,157,94,201,163,163,160,"
+   "Pass"
   ],
   [
    "subtract subtract.t1",

@@ -102,7 +102,6 @@ def main(version, date):
     failures = expect(ran, [
         (lambda r: r["test"].startswith("closest"), "{n} tests of <code>closest</code>: bedtools counts one base more. Two intervals that touch are 1 apart in bedtools and 0 in BioLang."),
         (lambda r: r["test"].startswith("flank"), "{n} tests of <code>flank</code>: BioLang doesn't know where a chromosome ends, so flanks run past it."),
-        (lambda r: "issue-919" in r["command"], "{n} test of <code>intersect</code>: BioLang keeps the first six columns of a BED file and drops the rest."),
         (lambda r: "expFormat" in r["command"], "{n} BED file writes a position as <code>8e02</code>. BioLang refuses it."),
         (lambda r: "a.gff" in r["command"], "{n} GFF file starts with display lines of the UCSC browser. BioLang refuses it."),
     ])
