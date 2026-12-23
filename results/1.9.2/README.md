@@ -8,6 +8,11 @@
 | Analysis tasks through 5 SDKs | Biopython or Bioconductor | 14 of 14 in each | The same log |
 | Samples in every language | Biopython and Bioconductor | 359 of 359 runs | [Every sample](https://biolang.dev/docs/examples/sdk-validation.html) |
 | Rosalind problems | Rosalind's published sample answers | 275 of 275 answers; 278 problems run | [Every problem](rosalind.csv) |
+| SAM, BAM and CRAM files | The files' own SAM text, and samtools | 145 of 153 valid files | Linux [CSV](formats-linux-x86_64.csv), Windows [CSV](formats-windows-x86_64.csv) |
+| VCF files | The files' own text | 76 of 76 valid files | Linux [CSV](formats-linux-x86_64.csv), Windows [CSV](formats-windows-x86_64.csv) |
+| FASTA and FASTQ files | Biopython | 40 of 57 valid files | Linux [CSV](formats-linux-x86_64.csv), Windows [CSV](formats-windows-x86_64.csv) |
+| BED and GFF intervals | bedtools | 24 of 33 tests | Linux [CSV](intervals-linux-x86_64.csv), Windows [CSV](intervals-windows-x86_64.csv) |
+| Variants of a known human genome | bcftools and bedtools | 164 of 180 numbers | Linux [CSV](genome-linux-x86_64.csv), Windows [CSV](genome-windows-x86_64.csv) |
 
 **The example that failed** gave its records a `header`, but `write_fasta` needs an `id`. BioLang stopped with
 an error that says so. The mistake was in the language book's example.

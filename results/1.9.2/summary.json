@@ -8,18 +8,8 @@
   },
   {
    "area": "File formats",
-   "title": "SAM, BAM, CRAM, VCF, FASTA and FASTQ",
-   "with": "The test files of htslib"
-  },
-  {
-   "area": "File formats",
-   "title": "BED and GFF intervals",
-   "with": "The test files of bedtools"
-  },
-  {
-   "area": "Variants",
-   "title": "Variants of a known human genome",
-   "with": "Genome in a Bottle"
+   "title": "The same files through every SDK and the browser",
+   "with": "The files' own text"
   }
  ]
 }

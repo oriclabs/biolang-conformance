@@ -112,11 +112,11 @@ def digest(rows):
 def jobs(hts, bio):
     ref = hts / "test/cram/ce.fa"
     for kind, base, pattern in (("sam", "test/sam", "*/*.sam"), ("bam", "test/bam", "*/*.bam"), ("cram", "test/cram", "3.*/*/*.cram"), ("vcf", "test/vcf", "*/*/*.vcf")):
-        for p in sorted((hts / base).glob(pattern)):
+        for p in sorted((hts / base).glob(pattern), key=Path.as_posix):
             yield kind, p, "/failed/" not in p.as_posix(), p.relative_to(hts / "test").as_posix(), ref
-    for p in sorted((bio / "Tests/Quality").glob("*.fastq")):
+    for p in sorted((bio / "Tests/Quality").glob("*.fastq"), key=Path.as_posix):
         yield "fastq", p, not p.name.startswith("error_"), p.name, None
-    for p in sorted([*(bio / "Tests/Fasta").glob("*.nu"), *(bio / "Tests/Fasta").glob("*.pro"), *(bio / "Tests/Fasta").glob("*.fa*"), *(bio / "Tests/GFF").glob("*.fna")]):
+    for p in sorted([*(bio / "Tests/Fasta").glob("*.nu"), *(bio / "Tests/Fasta").glob("*.pro"), *(bio / "Tests/Fasta").glob("*.fa*"), *(bio / "Tests/GFF").glob("*.fna")], key=Path.as_posix):
         if p.name not in OTHER_DIALECTS:
             yield "fasta", p, True, p.name, None
 

@@ -1,0 +1,4138 @@
+{
+ "id": "variant-files",
+ "area": "File formats",
+ "agree": "76 of 76 valid files",
+ "how": "The released program, on Linux and Windows, 23 December 2026. Both gave the same results.",
+ "failures": [],
+ "columns": [
+  "File",
+  "Format",
+  "The file is",
+  "Result"
+ ],
+ "rows": [
+  [
+   "vcf/4.1/failed/failed_body_alt_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_alt_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_chrom_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_chrom_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_chrom_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_chrom_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_contiguous_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_contiguous_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_duplicated_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_duplicated_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_duplicated_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_duplicated_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_filter_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_format_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_id_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_id_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_id_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_030.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_031.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_033.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_034.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_035.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_info_036.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_pos_000.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_pos_001.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_pos_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_qual_000.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_qual_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_ref_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_ref_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_ref_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_sample_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_samples_ploidy_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_samples_ploidy_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_samples_ploidy_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_samples_ploidy_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_body_unsorted_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_fileformat_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_fileformat_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_header_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_header_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_002.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_004.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_005.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_alt_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_assembly_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_assembly_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_contig_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_contig_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_contig_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_format_030.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_030.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_031.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_032.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_033.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_034.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_035.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_036.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_info_037.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigree_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigree_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigreedb_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigreedb_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_pedigreedb_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_sample_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/failed/failed_meta_sample_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.1/passed/complexfile_passed_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_alt.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_chrom.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_filter.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_format.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_id.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_info.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_pos.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_qual.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_ref.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_body_samples.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_fileformat_header_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_fileformat_header_001.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_fileformat_header_002.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_alt.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_assembly.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_contig.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_format.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_info.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_pedigree.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_pedigreedb.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_meta_sample.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_ploidy_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_ploidy_001.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.1/passed/passed_symbolic_duplicates.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_alt_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_chrom_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_chrom_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_chrom_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_chrom_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_contiguous_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_contiguous_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_duplicated_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_duplicated_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_duplicated_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_duplicated_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_filter_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_format_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_id_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_id_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_id_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_030.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_031.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_033.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_info_036.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_pos_000.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_pos_001.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_pos_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_qual_000.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_qual_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_ref_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_ref_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_ref_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_sample_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_samples_ploidy_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_samples_ploidy_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_samples_ploidy_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_samples_ploidy_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_body_unsorted_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_fileformat_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_fileformat_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_header_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_header_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_002.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_004.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_005.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_alt_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_assembly_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_assembly_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_contig_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_contig_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_contig_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_format_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_030.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_031.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_032.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_033.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_034.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_035.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_info_036.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigree_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigree_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigreedb_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigreedb_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_pedigreedb_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_sample_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/failed/failed_meta_sample_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.2/passed/complexfile_passed_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_alt.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_chrom.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_filter.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_format.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_id.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_info.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_pos.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_qual.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_ref.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_body_samples.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_fileformat_header_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_fileformat_header_001.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_fileformat_header_002.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_alt.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_assembly.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_contig.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_format.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_info.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_pedigree.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_pedigreedb.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_meta_sample.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_ploidy_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_ploidy_001.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.2/passed/passed_symbolic_duplicates.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_alt_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_chrom_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_contiguous_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_contiguous_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_duplicated_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_duplicated_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_duplicated_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_duplicated_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_filter_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_format_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_id_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_id_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_id_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_id_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_030.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_031.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_033.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_036.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_integer_overflow.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_integer_reserved.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_info_integer_underflow.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_no_newline_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_pos_000.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_pos_001.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_pos_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_qual_000.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_qual_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_ref_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_ref_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_ref_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_sample_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_samples_ploidy_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_samples_ploidy_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_samples_ploidy_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_samples_ploidy_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_body_unsorted_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_empty.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_empty_sample.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_fileformat_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_fileformat_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_header_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_header_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_002.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_004.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_005.vcf",
+   "VCF",
+   "Invalid",
+   "Refused"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_alt_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_assembly_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_assembly_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_contig_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_contig_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_contig_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_contig_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_030.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_031.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_032.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_format_033.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_004.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_005.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_006.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_007.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_008.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_009.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_010.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_011.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_012.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_013.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_014.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_015.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_016.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_017.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_018.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_019.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_020.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_021.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_022.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_023.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_024.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_025.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_026.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_027.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_028.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_029.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_030.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_031.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_032.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_033.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_034.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_035.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_036.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_037.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_038.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_039.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_040.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_041.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_info_042.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_meta_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_meta_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_meta_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_meta_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigree_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigree_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigree_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigree_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigreedb_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigreedb_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_pedigreedb_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_sample_000.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_sample_001.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_sample_002.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/failed/failed_meta_sample_003.vcf",
+   "VCF",
+   "Invalid",
+   "Read without an error"
+  ],
+  [
+   "vcf/4.3/passed/complexfile_passed_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_alt.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_chrom.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_filter.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_id.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_info.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_pos.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_qual.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_ref.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_body_samples.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_fileformat_header_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_fileformat_header_001.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_fileformat_header_002.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_alt.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_assembly.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_contig.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_format.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_info.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_meta.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_pedigree.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_pedigreedb.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_meta_sample.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_ploidy_000.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_ploidy_001.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.3/passed/passed_symbolic_duplicates.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ],
+  [
+   "vcf/4.5/passed/zero_length_LAA.vcf",
+   "VCF",
+   "Valid",
+   "Pass"
+  ]
+ ],
+ "title": "VCF files",
+ "with": "The files' own text",
+ "about": "The VCF 4.1, 4.2, 4.3 and 4.5 test files that come with the <a href=\"https://github.com/samtools/hts-specs\">specification</a>. The eight fixed columns of every variant are compared, with INFO taken apart into its fields. The set also has 607 files that break a rule. BioLang refuses 18 of them and reads the others without a warning, so it is not a tool to validate files with. For comparison, bcftools 1.23.1 refuses 62.",
+ "links": [
+  [
+   "formats-linux-x86_64.csv",
+   "Linux CSV"
+  ],
+  [
+   "formats-windows-x86_64.csv",
+   "Windows CSV"
+  ],
+  [
+   "https://github.com/samtools/hts-specs/tree/510c107ba89aa13113818c9e4fa3071283cb7f7b/test/vcf",
+   "Test files"
+  ],
+  [
+   "https://github.com/oriclabs/biolang-conformance/blob/main/formats/formats.py",
+   "<code>formats.py</code>"
+  ],
+  [
+   "https://github.com/oriclabs/biolang-conformance/blob/main/formats/read.bl",
+   "<code>read.bl</code>"
+  ]
+ ]
+}
