@@ -20,6 +20,7 @@ BioLang, and neither has anyone else.
 | `formats/test_harness.py` | Tests of the tests: damages results in every way it knows, and requires each one to fail |
 | `results/<version>` | The results of each release |
 | `site` | Builds conformance.biolang.dev from the results: `node site/build.mjs` |
+| `site/run-test.mjs` | Presses every Run button of the built site and compares what is printed with the results |
 
 ## Results
 
@@ -42,7 +43,7 @@ ours is worth [reporting](https://github.com/oriclabs/biolang/issues).
 
 Run the workflows *NIST datasets*, *NIST datasets and files in every language* and the one for file formats with its version, put the files they make in `results/<version>`. Each other
 suite is a file in `suites/` there, and `summary.json` lists what is not tested yet. The site gets a new
-overview and keeps the old ones.
+overview and keeps the old ones. For its Run buttons, add the npm package's hash to `site/packages.json`.
 
 ## Licence
 

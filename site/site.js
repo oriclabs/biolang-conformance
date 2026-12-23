@@ -63,6 +63,34 @@ const opened = () => { const id = location.hash.slice(1); if (choose.has(id)) { 
 addEventListener("hashchange", opened);
 opened();
 
+// The JavaScript and BioLang programs run here, in a worker, with the release's npm package.
+for (const box of document.querySelectorAll(".run")) {
+  const { lang, version } = box.dataset;
+  box.innerHTML = `<button type="button">Run</button> <span class="dim" role="status">Runs in your browser with BioLang ${version}, a download of about 5 MB the first time.</span><pre tabindex="0" hidden><code></code></pre>`;
+  box.hidden = false;
+  const [run, says, printed] = box.children;
+  let worker = null;
+  const end = (text) => { worker.terminate(); worker = null; run.textContent = "Run"; says.textContent = text; };
+  run.addEventListener("click", () => {
+    if (worker) return end("Stopped.");
+    const began = performance.now(), lines = [];
+    run.textContent = "Stop";
+    says.textContent = "Running";
+    printed.hidden = true;
+    printed.firstChild.textContent = "";
+    worker = new Worker(new URL("run.mjs", location.href), { type: "module" });
+    worker.onerror = () => end("BioLang could not be loaded. Check the connection and try again.");
+    worker.onmessage = ({ data }) => {
+      if (data.text !== undefined) lines.push(data.text);
+      if (data.error) lines.push(data.error);
+      printed.hidden = !lines.length;
+      printed.firstChild.textContent = lines.join("\n");
+      if (data.done) end(`${data.error ? "Stopped with an error" : "Done"} after ${((performance.now() - began) / 1000).toFixed(1)} seconds, in your browser.`);
+    };
+    worker.postMessage({ lang, base: new URL(".", location.href).href });
+  });
+}
+
 for (const find of document.querySelectorAll(".find")) {
   const rows = [...document.getElementById(find.dataset.for).tBodies[0].rows];
   if (rows.length < 20) continue;

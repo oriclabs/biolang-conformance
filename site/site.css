@@ -38,4 +38,5 @@ footer { border-top: 1px solid var(--bl-border); padding: 1.2rem; text-align: ce
 .hash { overflow-wrap: anywhere; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 1.2rem; border-bottom: 1px solid var(--bl-border); margin-top: 1rem; }
 .tabs button { padding: 0.5rem 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.run { margin: 0.8rem 0 1.2rem; } .run pre { margin-top: 0.7rem; }
 .tabs button[aria-selected="true"] { border-bottom-color: currentColor; font-weight: 700; }
