@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 // Builds conformance.biolang.dev from results/: an overview of each release,
-// the newest one also as the front page, and a page for each suite.
+// the newest one also as the front page, and a page for each suite. It gets the
+// npm packages in packages.json for the Run buttons.
 //
 //   node site/build.mjs [folder]      default: site/dist
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +18,8 @@ const PLATFORMS = { "linux-x86_64": "Linux", "windows-x86_64": "Windows", "macos
 
 const html = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
+// The npm packages the Run buttons use: release and hash. A release without one has no Run buttons.
+const PACKAGES = read(join(here, "packages.json"));
 const day = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const list = (words) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
 const later = (a, b) => b.localeCompare(a, "en", { numeric: true });
@@ -212,6 +218,9 @@ function datasetPage(r, d) {
     };
     const both = programs.runs.length > 1 ? ` Where ${list(programs.runs.map((x) => x.name))} differ, it is the lower number.` : "";
     const shown = programs.runs[0];
+    // JavaScript and BioLang run in the browser, so they come first, with a Run button.
+    const first = (lang) => ({ javascript: 0, biolang: 1 })[lang] ?? 2, runs = (lang) => first(lang) < 2 && PACKAGES[version];
+    const stopped = of(shown, "javascript").some((c) => /unsafe JavaScript integer/.test(c.note)) ? `<p>JavaScript fails from one of the two starting points. On its way the fit asks the JavaScript model for a value that is a whole number above 2<sup>53</sup>, and the ${version} package refuses it instead of taking it as a decimal number. From the other start it gives NIST's values, and so does a model written in BioLang, <code>bl.evalValue("|x, b| ...")</code>.</p>\n` : "";
     more = `<h2 id="languages">Scores in every language</h2>
 <p>The digits that agree with the certified value.${both}</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Scores in every language"><table class="results">
@@ -220,8 +229,8 @@ ${d.checks.map((c) => `<tr><th scope="row">${html(c.quantity)}</th><td class="nu
 </tbody></table></div>
 <h2 id="programs">The programs</h2>
 <p>These are the files that ran, unchanged, beside <a href="${GITHUB}/blob/main/nist/code/${d.dataset}/${d.dataset}.csv">${d.dataset}.csv</a>. <a href="https://biolang.dev/docs/getting-started/index.html">Install BioLang ${version}</a> or its package for your language, or run them all with <a href="${GITHUB}/blob/main/nist/sdks.py"><code>sdks.py</code></a>. The output is from ${shown.name}. The browser column is the JavaScript program in a page, in Chromium.</p>
-${tabs("Language", Object.entries(LANGUAGES).filter(([, [, file]]) => file).map(([lang, [name, file]]) => ({ lang, name, body: `<pre tabindex="0"><code>${html(source(file).trimEnd())}</code></pre>
-<p class="dim">It prints</p>
+${stopped}${tabs("Language", Object.entries(LANGUAGES).filter(([, [, file]]) => file).sort(([a], [b]) => first(a) - first(b)).map(([lang, [name, file]]) => ({ lang, name, body: `<pre tabindex="0"><code>${html(source(file).trimEnd())}</code></pre>
+${runs(lang) ? `<div class="run" data-lang="${lang}" data-version="${version}" hidden></div>\n` : ""}<p class="dim">Recorded output</p>
 <pre tabindex="0"><code>${html(shown.report.printed[lang][d.dataset])}</code></pre>` })))}`;
   }
   return shell(`${d.dataset}, NIST datasets, BioLang ${version}`, `NIST's ${d.dataset}: the certified values, what BioLang ${version} gives, and the program in every language.`, at, `<p><a href="/${version}/nist/">NIST datasets, BioLang ${version}</a></p>
@@ -234,6 +243,24 @@ ${head([["Quantity"], ["Values", "number"], ["Certified", "number"], [`BioLang, 
 ${d.checks.map((c) => c.status === "refused" ? `<tr><th scope="row">${html(c.quantity)}</th><td colspan="3" class="dim">Refused: ${html(c.note)}</td></tr>` : `<tr><th scope="row">${html(c.quantity)}</th><td class="number dim">${c.values || ""}</td><td class="number dim">${value(c.certified)}</td><td class="number">${value(c.got)}</td></tr>`).join("\n")}
 </tbody></table></div>
 ${more}`);
+}
+
+/** The npm package of a release, as published: its hash must be the one in packages.json. */
+async function unpack(version, integrity, to) {
+  const answer = await fetch(`https://registry.npmjs.org/biolang/-/biolang-${version}.tgz`);
+  if (!answer.ok) throw new Error(`biolang ${version}: npm answered ${answer.status}`);
+  const bytes = Buffer.from(await answer.arrayBuffer());
+  const hash = `sha512-${createHash("sha512").update(bytes).digest("base64")}`;
+  if (hash !== integrity) throw new Error(`biolang ${version}: the package is not the one in packages.json`);
+  const work = mkdtempSync(join(tmpdir(), "biolang-"));
+  try {
+    writeFileSync(join(work, "package.tgz"), bytes);
+    execFileSync("tar", ["-xzf", "package.tgz"], { cwd: work });
+    // The browser's part: the modules, their licences and the WebAssembly build for the web.
+    cpSync(join(work, "package"), to, { recursive: true, filter: (from) => !/[\\/]pkg-node$|\.d\.ts$/.test(from) });
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
 }
 
 /** Programs in several languages: a row of tabs with site.js, a list to open without it. */
@@ -274,7 +301,18 @@ export function build() {
       });
     }
     for (const s of r.suites) pages.set(`${r.version}/${s.id}/index.html`, s.rows ? suitePage(r, all, s) : nistPage(r, all, s));
-    for (const d of r.datasets) pages.set(`${r.version}/nist/${anchor(d)}/index.html`, datasetPage(r, d));
+    for (const d of r.datasets) {
+      const at = `${r.version}/nist/${anchor(d)}/`;
+      pages.set(`${at}index.html`, datasetPage(r, d));
+      if (!r.programs || !PACKAGES[r.version]) continue;
+      // What the Run buttons need: the same programs and data, the package's name replaced by its address.
+      const own = (file) => readFileSync(join(root, "nist/code", d.dataset, file), "utf8").replace(/\r\n/g, "\n");
+      const address = `/packages/biolang-${r.version}/browser.js`;
+      pages.set(`${at}${d.dataset}.csv`, own(`${d.dataset}.csv`));
+      pages.set(`${at}biolang.bl`, own("biolang.bl"));
+      pages.set(`${at}javascript.run.mjs`, own("javascript.mjs").replace('from "biolang"', `from "${address}"`));
+      pages.set(`${at}run.mjs`, `self.biolangPackage = "${address}";\nimport "/run/worker.mjs";\n`);
+    }
     for (const f of readdirSync(r.folder)) if (/\.(csv|txt)$|^nist-.*\.json$/.test(f)) pages.set(`${r.version}/${f}`, readFileSync(join(r.folder, f), "utf8").replace(/\r\n/g, "\n"));
   }
   pages.set("nist.py", readFileSync(join(root, "nist/nist.py"), "utf8").replace(/\r\n/g, "\n"));
@@ -290,6 +328,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     mkdirSync(dirname(join(out, path)), { recursive: true });
     writeFileSync(join(out, path), text);
   }
-  for (const own of ["site.css", "site.js", "favicon.svg", "design"]) cpSync(join(here, own), join(out, own), { recursive: true });
+  for (const [version, integrity] of Object.entries(PACKAGES)) await unpack(version, integrity, join(out, "packages", `biolang-${version}`));
+  for (const own of ["site.css", "site.js", "favicon.svg", "design", "run"]) cpSync(join(here, own), join(out, own), { recursive: true });
   console.log(`built ${out}`);
 }

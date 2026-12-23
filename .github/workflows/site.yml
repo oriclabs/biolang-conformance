@@ -16,7 +16,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Apart from the job that publishes: it installs a browser and needs no secrets.
+  buttons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site/build.mjs "$RUNNER_TEMP/site"
+      - name: Press every Run button
+        run: |
+          mkdir "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser" && npm init -y > /dev/null && npm install --silent playwright@1.66.1
+          npx playwright install --with-deps chromium
+          node "$GITHUB_WORKSPACE/site/run-test.mjs" "$RUNNER_TEMP/site" "$RUNNER_TEMP/browser"
+
   site:
+    needs: buttons
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

@@ -54,6 +54,18 @@ test("every valid file is counted in every language", () => {
   assert.ok(readFileSync(join(here, "../results/1.9.2/README.md"), "utf8").includes(s.agree));
 });
 
+test("JavaScript and BioLang come first, with what their Run buttons need", () => {
+  const { datasets } = JSON.parse(readFileSync(join(here, "../results/1.9.2/nist-linux-x86_64.json"), "utf8"));
+  for (const { dataset } of datasets) {
+    const at = `1.9.2/nist/${dataset.toLowerCase()}/`, page = pages.get(`${at}index.html`);
+    assert.deepEqual([...page.matchAll(/class="program" id="(\w+)"/g)].slice(0, 2).map((m) => m[1]), ["javascript", "biolang"], dataset);
+    assert.equal(page.match(/<div class="run"/g).length, 2, dataset);
+    for (const file of [`${dataset}.csv`, "biolang.bl", "javascript.run.mjs", "run.mjs"]) assert.ok(pages.has(at + file), at + file);
+    assert.match(pages.get(`${at}javascript.run.mjs`), /from "\/packages\/biolang-1\.9\.2\/browser\.js"/, dataset);
+    assert.equal(/unsafe|2<sup>53/.test(page.split('id="programs"')[1].split('class="programs"')[0]), ["Nelson", "MGH17", "BoxBOD"].includes(dataset), dataset);
+  }
+});
+
 test("every row of a table of programs links to its code", () => {
   for (const [page, count, anchor] of [["nist", 58, "programs"], ["nist-sdks", 58, "programs"], ["rosalind", 278, "program"], ["rosalind-sdks", 65, "program"]]) {
     const links = [...pages.get(`1.9.2/${page}/index.html`).matchAll(/<td><a href="\/([^"#]+)#(\w+)" aria-label="(?:Masked code|Code) for/g)];
