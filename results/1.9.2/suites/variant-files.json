@@ -2,6 +2,7 @@
  "id": "variant-files",
  "area": "File formats",
  "agree": "76 of 76 valid files",
+ "rest": "18 of 607 invalid files refused",
  "how": "The released program, on Linux and Windows, 23 December 2026. Both gave the same results.",
  "failures": [],
  "columns": [

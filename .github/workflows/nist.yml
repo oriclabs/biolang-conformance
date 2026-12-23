@@ -25,6 +25,8 @@ jobs:
         include:
           - {os: ubuntu-latest, file: biolang-linux-x86_64.tar.gz, name: linux-x86_64}
           - {os: windows-latest, file: biolang-windows-x86_64.zip, name: windows-x86_64}
+          - {os: ubuntu-24.04-arm, file: biolang-linux-aarch64.tar.gz, name: linux-aarch64}
+          - {os: macos-latest, file: biolang-macos-aarch64.tar.gz, name: macos-aarch64}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     defaults:

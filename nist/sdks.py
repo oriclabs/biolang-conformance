@@ -144,6 +144,8 @@ def main():
     ask.add_argument("--out", default="nist-sdks")
     ask.add_argument("--compare", help="recorded results: succeeds when these are the same")
     options = ask.parse_args()
+    if set(options.only.split(",")) - {*LANGS, "browser"}:
+        ask.error(f"--only takes {', '.join([*LANGS, 'browser'])}")
     work = Path(options.work).resolve()
     shutil.copytree(HERE / "code", work / "code", dirs_exist_ok=True)
     datasets = [(suite, kind, check, name) for suite, kind, check, names in nist.SUITES for name in names]

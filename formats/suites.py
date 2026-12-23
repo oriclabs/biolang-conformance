@@ -41,7 +41,8 @@ def main(version, date):
         word = {"pass": "Pass", "refused": "Refused", "read": "Read without an error"}
         rows = [[r["file"], r["format"], r["file_is"].capitalize(), word.get(r["result"]) or ("Fail, crashed: " if r["result"] == "crashed" else "Fail: ") + r["note"]] for r in mine]
         suite["about"] = suite["about"].replace("{invalid}", str(len(invalid))).replace("{refused}", str(sum(r["result"] == "refused" for r in invalid)))
-        save(name, area="File formats", agree=f"{good} of {len(valid)} valid files", how=how, failures=failures(valid), columns=["File", "Format", "The file is", "Result"], rows=rows, **suite)
+        refused = sum(r["result"] == "refused" for r in invalid)
+        save(name, area="File formats", agree=f"{good} of {len(valid)} valid files", rest=f"{refused} of {len(invalid)} invalid files refused", how=how, failures=failures(valid), columns=["File", "Format", "The file is", "Result"], rows=rows, **suite)
 
     def expect(rows, groups):
         """Every failing file belongs to one explanation, with the number it covers."""
@@ -105,8 +106,8 @@ def main(version, date):
         (lambda r: "expFormat" in r["command"], "{n} BED file writes a position as <code>8e02</code>. BioLang refuses it."),
         (lambda r: "a.gff" in r["command"], "{n} GFF file starts with display lines of the UCSC browser. BioLang refuses it."),
     ])
-    save("intervals", area="File formats", title="BED and GFF intervals", **{"with": "bedtools"}, agree=f"{sum(r['result'] == 'pass' for r in ran)} of {len(ran)} tests",
-         about=f"bedtools' own tests of <code>intersect</code>, <code>subtract</code>, <code>merge</code>, <code>closest</code>, <code>flank</code> and <code>genomecov</code>: a command and the output it must give. BioLang can do {len(ran)} of the {len(tests)}. The others use an option BioLang has no function for, read BAM or a pipe, or test an error message. The <a href=\"/{version}/genome/\">human genome</a> page has the same operations on a million real intervals.",
+    save("intervals", area="File formats", title="BED and GFF intervals", **{"with": "bedtools"}, agree=f"{sum(r['result'] == 'pass' for r in ran)} of {len(ran)} tests", rest=f"{len(tests) - len(ran)} more tests not run",
+         about=f"bedtools' own tests of <code>intersect</code>, <code>subtract</code>, <code>merge</code>, <code>closest</code>, <code>flank</code> and <code>genomecov</code>: a command and the output it must give. BioLang can do {len(ran)} of the {len(tests)}. The others use an option BioLang has no function for, read BAM or a pipe, or test an error message. For <code>merge</code> only the positions are compared: BioLang also gives the name, score and strand of the first interval, which bedtools leaves out. The <a href=\"/{version}/genome/\">human genome</a> page has the same operations on a million real intervals.",
          how=how, failures=failures, links=links("intervals") + [["https://github.com/arq5x/bedtools2/tree/v2.31.1/test", "bedtools' tests"], code("intervals.py"), code("intervals.bl")],
          columns=["Test", "Command", "Result"], rows=[[r["test"], r["command"], {"pass": "Pass", "fail": "Fail: " + r["note"]}.get(r["result"], "Not run: " + r["note"])] for r in tests])
 

@@ -16,6 +16,7 @@ BioLang, and neither has anyone else.
 | `rosalind/mask.py` | Masks our private Rosalind solutions for the site: the lines that do the work are hidden, the rest is shown |
 | `formats` | File formats, intervals and a known human genome, against samtools, bcftools, bedtools and Biopython |
 | `formats/sdks.py` | Reads the same files with every published package and in a browser, with the programs in `formats/sdks` |
+| `formats/test_harness.py` | Tests of the tests: damages results in every way it knows, and requires each one to fail |
 | `results/<version>` | The results of each release |
 | `site` | Builds conformance.biolang.dev from the results: `node site/build.mjs` |
 

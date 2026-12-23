@@ -54,11 +54,16 @@ def main():
     d = json.loads(r.stdout)
     d["intervals"] = [{"name": k, **v} for k, v in d["intervals"].items()]
     rows = []
-    for line in (HERE / "genome-expected.tsv").read_text().splitlines():
+    expected = (HERE / "genome-expected.tsv").read_text().splitlines()
+    for part, cols in COLUMNS.items():
+        got, want = sorted(x[cols[0]] for x in d[part]), sorted(l.split("\t")[1] for l in expected if l.split("\t")[0] == part)
+        if got != want:
+            raise SystemExit(f"{part}: rows for {got}, expected {want}")
+    for line in expected:
         part, name, *want = line.split("\t")
         cols = COLUMNS[part]
         got = next(x for x in d[part] if x[cols[0]] == name)
-        for c, w in zip(cols[1:], want):
+        for c, w in zip(cols[1:], want, strict=True):
             rows.append([part, name, c, int(got[c]), int(w), "pass" if int(got[c]) == int(w) else "fail"])
     with open(a.out + ".csv", "w", newline="") as h:
         w = csv.writer(h, lineterminator="\n")

@@ -12,7 +12,7 @@ downloaded at a fixed commit. A SAM or VCF file states its own values; a CRAM
 file has a SAM file beside it with its content. BAM and CRAM 3.1 files are
 compared with what samtools 1.25 printed for them (expected.json).
 """
-import argparse, csv, hashlib, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile, urllib.request, warnings
+import argparse, csv, hashlib, io, json, os, re, shutil, stat, subprocess, sys, tarfile, tempfile, urllib.request, warnings
 from collections import Counter
 from pathlib import Path
 
@@ -25,6 +25,27 @@ SOURCES = {
 # formats of their own (fasta-blast, fasta-pearson).
 OTHER_DIALECTS = {"aster_blast.pro", "aster_pearson.pro"}
 INTS = {1, 3, 4, 7, 8}
+SAM = ["QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT", "PNEXT", "TLEN", "SEQ", "QUAL"]
+FIELDS = {"sam": SAM, "bam": SAM, "cram": SAM, "vcf": ["CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER", "INFO"],
+          "fasta": ["id", "description", "sequence"], "fastq": ["id", "description", "sequence", "quality"]}
+MARK = ".biolang-conformance"
+
+
+def new_folder(path):
+    """An empty folder, so that nothing of an earlier run can be read as a
+    result of this one. Only deletes a folder that an earlier run made."""
+    path = Path(path)
+    if path.exists() and any(path.iterdir()):
+        if not (path / MARK).exists():
+            raise SystemExit(f"{path} has files that this program did not make. Name another folder.")
+
+        def writable(do, name, _):  # Go saves its modules read-only
+            os.chmod(name, stat.S_IWRITE | stat.S_IREAD | stat.S_IEXEC)
+            do(name)
+        shutil.rmtree(path, **{"onexc" if sys.version_info >= (3, 12) else "onerror": writable})
+    path.mkdir(parents=True, exist_ok=True)
+    (path / MARK).write_text("Made by biolang-conformance, which empties this folder at every run.\n")
+    return path
 
 
 def fetch(name, cache):
@@ -60,7 +81,12 @@ def expected_sam(path):
 
 
 def number(x):
-    return "missing" if x in (".", None, "", "nil") else str(float(x))
+    if x in (".", None, "", "nil"):
+        return "missing"
+    try:
+        return str(float(x))
+    except ValueError:  # not a number: never what the file says
+        return x
 
 
 def expected_vcf(path):
@@ -124,6 +150,8 @@ def jobs(hts, bio):
 def read_all(command, todo, work, env={}):
     """One run of the program reads every file; after a crash it goes on with the next."""
     left = list(range(len(todo)))
+    for i in left:
+        (work / f"{i}.json").unlink(missing_ok=True)
     env = {**os.environ, "BIOLANG_NO_UPDATE_CHECK": "1", **env}
     while left:
         lines = [f"{todo[i][0]}\t{todo[i][1].as_posix()}\t{i}.json\t{todo[i][4].as_posix() if todo[i][4] else '-'}" for i in left]
@@ -131,6 +159,8 @@ def read_all(command, todo, work, env={}):
         r = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
         missing = [i for i in left if not (work / f"{i}.json").exists()]
         if not missing:
+            if r.returncode:
+                raise SystemExit(f"{command} read every file and then failed: {(r.stderr or r.stdout)[-1500:]}")
             return
         if len(missing) == len(todo):
             raise SystemExit(f"{command} read nothing: {(r.stderr or r.stdout)[-1500:]}")
@@ -148,14 +178,25 @@ def undefined(name, got, want):
     return name == "QUAL" and isinstance(want, str) and "??????????" in want and len(got) == len(want) and all(w in ("?", g) for g, w in zip(got, want))
 
 
+def incomplete(kind, rows):
+    """What a row lacks, or None. Every row has each field of its format, and no other."""
+    if not isinstance(rows, list):
+        return "the result is not a list of records"
+    for n, r in enumerate(rows, 1):
+        if not isinstance(r, list) or len(r) != len(FIELDS[kind]):
+            return f"record {n} has {len(r) if isinstance(r, list) else 'no'} fields, expected {len(FIELDS[kind])}"
+        for i, name in enumerate(FIELDS[kind]):
+            if name in ("FLAG", "POS", "MAPQ", "PNEXT", "TLEN") and type(r[i]) is not int:
+                return f"record {n}, {name}: {str(r[i])[:60]!r} is not a whole number"
+    return None
+
+
 def same(kind, got, want):
     """The first difference, or None."""
     if len(got) != len(want):
         return f"{len(got)} records, expected {len(want)}"
-    names = {"vcf": ["CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER", "INFO"], "fasta": ["id", "description", "sequence"],
-             "fastq": ["id", "description", "sequence", "quality"]}.get(kind, ["QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT", "PNEXT", "TLEN", "SEQ", "QUAL"])
-    for n, (g, w) in enumerate(zip(got, want), 1):
-        for name, a, b in zip(names, g, w):
+    for n, (g, w) in enumerate(zip(got, want, strict=True), 1):
+        for name, a, b in zip(FIELDS[kind], g, w, strict=True):
             if a != b and not undefined(name, a, b):
                 at = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), 0) if isinstance(a, str) and isinstance(b, str) else 0
                 if len(str(b)) > 60 and at:
@@ -182,6 +223,8 @@ def judge(d, kind, path, valid, name, recorded):
         result, note = ("refused", d["error"]) if "error" in d else ("read", "")
     elif "error" in d:
         result, note = "fail", d["error"]
+    elif incomplete(kind, d["rows"]):
+        result, note = "fail", incomplete(kind, d["rows"])
     else:
         got = shape(kind, d["rows"])
         twin = path.with_suffix(".sam")
@@ -204,14 +247,15 @@ def main():
     ap.add_argument("--bl", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default=str(Path.home() / ".cache/biolang-conformance"))
-    ap.add_argument("--keep")
+    ap.add_argument("--keep", help="a new folder for what the program printed")
     a = ap.parse_args()
+    if a.keep and Path(a.keep).exists() and any(Path(a.keep).iterdir()):
+        raise SystemExit(f"{a.keep} is not empty. Name a new folder, so that earlier results stay as they are.")
     cache = Path(a.cache).resolve()
     cache.mkdir(parents=True, exist_ok=True)
     hts, bio = fetch("hts-specs", cache), fetch("biopython", cache)
     todo = list(jobs(hts, bio))
-    work = Path(a.keep or tempfile.mkdtemp())
-    work.mkdir(parents=True, exist_ok=True)
+    work = new_folder(a.keep or tempfile.mkdtemp())
     shutil.copy(HERE / "read.bl", work / "read.bl")
     read_all([a.bl, "run", "read.bl"], todo, work)
     recorded = json.loads((HERE / "expected.json").read_text()) if (HERE / "expected.json").exists() else {}

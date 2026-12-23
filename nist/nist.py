@@ -73,7 +73,7 @@ REFUSED = {"BoxBOD": "flat region", "MGH10": "no minimum found"}
 
 
 def digits(got, certified, most=15.0):
-    if got is None or not math.isfinite(got):
+    if isinstance(got, bool) or not isinstance(got, (int, float)) or not math.isfinite(got):
         return 0.0
     if got == certified:
         return most
@@ -161,6 +161,8 @@ println(json_stringify([m, stdev(y), above / below]))
     if error:
         return sha, len(y), [failed("mean", error)]
     names = [("mean", "ybar:"), ("standard deviation", "s:"), ("lag-1 autocorrelation", "r(1):")]
+    if len(got) != len(names):
+        return sha, len(y), [failed("mean", f"{len(got)} values, expected {len(names)}")]
     return sha, len(y), [score(q, g, certified(p), r)
                          for (q, p), g, r in zip(names, got, UNIV[name])]
 
@@ -231,7 +233,7 @@ println(json_stringify([fit.coefficients, fit.std_errors, fit.r_squared, fit.f_s
     if need[1] is not None:  # an exact fit has standard errors of zero
         out.append(score("standard errors", got[1], errors, need[1]))
     out.append(score("R squared", got[2], r2, need[2]))
-    if got[3] is not None and f is not None and need[1] is not None:
+    if not name.startswith("NoInt") and name != "Norris" and f is not None and need[1] is not None:
         out.append(score("F statistic", got[3], f, min(need[0], need[1])))
     return sha, len(y), out
 
