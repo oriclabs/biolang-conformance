@@ -11,7 +11,7 @@
 | Rosalind problems | Rosalind's published sample answers | 275 of 275 answers; 278 problems run | [Every problem](rosalind.csv) |
 | SAM, BAM and CRAM files | The files' own SAM text, and samtools | 145 of 153 valid files | Linux [CSV](formats-linux-x86_64.csv), Windows [CSV](formats-windows-x86_64.csv) |
 | VCF files | The files' own text | 76 of 76 valid files | Linux [CSV](formats-linux-x86_64.csv), Windows [CSV](formats-windows-x86_64.csv) |
-| The same files through every SDK and the browser | The files' own text, samtools and Biopython | 1960 of 2288 readings | Linux [CSV](formats-sdks-linux-x86_64.csv), Windows [CSV](formats-sdks-windows-x86_64.csv) |
+| The same files through every SDK and the browser | The files' own text, samtools and Biopython | 1966 of 2288 readings | Linux [CSV](formats-sdks-linux-x86_64.csv), Windows [CSV](formats-sdks-windows-x86_64.csv) |
 | FASTA and FASTQ files | Biopython | 40 of 57 valid files | Linux [CSV](formats-linux-x86_64.csv), Windows [CSV](formats-windows-x86_64.csv) |
 | BED and GFF intervals | bedtools | 24 of 33 tests | Linux [CSV](intervals-linux-x86_64.csv), Windows [CSV](intervals-windows-x86_64.csv) |
 | Variants of a known human genome | bcftools and bedtools | 164 of 180 numbers | Linux [CSV](genome-linux-x86_64.csv), Windows [CSV](genome-windows-x86_64.csv) |
