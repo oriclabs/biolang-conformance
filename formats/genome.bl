@@ -3,11 +3,17 @@
 let calls = "HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz"
 let chroms = range(1, 23) |> map(|n| "chr" + str(n))
 
+# From 1.10 on, variant_stats counts a replacement such as AC by T under other
+# when asked, as bcftools does. The program tries whether this version can.
+let has_indels = try { variant_stats(table([{ref: "A", alt: "C"}]), {indels: "bcftools"})
+  true } catch e { false }
+let stats = |v| if has_indels { variant_stats(v, {indels: "bcftools"}) } else { variant_stats(v) }
+
 let variants = chroms |> par_map(|chrom| {
   let v = read_vcf(calls, chrom)
   # SNPs and indels are counted where there is one other allele. With several,
   # bcftools trims each allele before it names it, and BioLang does not.
-  let s = variant_stats(v |> filter(|x| !is_multiallelic(x)))
+  let s = stats(v |> filter(|x| !is_multiallelic(x)))
   {chrom: chrom, variants: len(v), several_alts: len(v) - s.total, snps: s.snp, indels: s.indel,
    transitions: s.transitions, transversions: s.transversions, heterozygous: v |> filter(|x| is_het(x)) |> len()}
 })
