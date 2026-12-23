@@ -31,7 +31,8 @@ const HOW = {
 };
 
 // The languages of nist/code/, their names and the name of each one's program.
-const LANGUAGES = { biolang: ["BioLang", "biolang.bl"], python: ["Python", "python.py"], r: ["R", "r.R"], javascript: ["JavaScript", "javascript.mjs"], dotnet: [".NET", "dotnet.cs"], go: ["Go", "go.go"], dart: ["Dart", "dart.dart"], c: ["C", "c.c"] };
+// The browser runs the JavaScript one.
+const LANGUAGES = { biolang: ["BioLang", "biolang.bl"], python: ["Python", "python.py"], r: ["R", "r.R"], javascript: ["JavaScript", "javascript.mjs"], browser: ["Browser", null], dotnet: [".NET", "dotnet.cs"], go: ["Go", "go.go"], dart: ["Dart", "dart.dart"], c: ["C", "c.c"] };
 
 function shell(title, description, path, body) {
   return `<!doctype html>
@@ -94,7 +95,7 @@ function nistPrograms(version, folder) {
   return { runs, suite: {
     id: "nist-sdks", area: "SDKs", title: "NIST datasets in every language", with: "NIST's certified values",
     agree: `${cells.filter((c) => c === "Pass").length} of ${cells.length} programs`,
-    about: `One short program for each of the 58 datasets in each language, with the same pass marks as the <a href="/${version}/nist/">NIST datasets</a>. Open a dataset for its programs, what they printed and their scores.${equal.length ? ` ${list(equal.map((l) => LANGUAGES[l][0]))} print exactly the values BioLang does.` : ""}`,
+    about: `One short program for each of the 58 datasets in each language, and the JavaScript ones again in a page in Chromium, with the same pass marks as the <a href="/${version}/nist/">NIST datasets</a>. Open a dataset for its programs, what they printed and their scores.${equal.length ? ` ${list(equal.map((l) => LANGUAGES[l][0]))} print exactly the values BioLang does.` : ""}`,
     how: `The published packages of ${version}, on ${list(runs.map((x) => x.name))}.`,
     links: [...runs.map((x) => [`nist-sdks-${x.id}.json`, `${x.name} JSON`]), [`${GITHUB}/tree/main/nist/code`, "Programs and data"], [`${GITHUB}/blob/main/nist/sdks.py`, "<code>sdks.py</code>"]],
     failures: read(join(folder, "summary.json")).nist_sdk_failures || [],
@@ -195,12 +196,12 @@ function datasetPage(r, d) {
     more = `<h2 id="languages">Scores in every language</h2>
 <p>The digits that agree with the certified value.${both}</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Scores in every language"><table class="results">
-${head([["Quantity"], ["Pass mark", "number"], ...Object.entries(LANGUAGES).map(([lang, [name]]) => [`<a href="#${lang}">${name}</a>`, "number"])])}<tbody>
+${head([["Quantity"], ["Pass mark", "number"], ...Object.entries(LANGUAGES).map(([lang, [name]]) => [`<a href="#${lang === "browser" ? "javascript" : lang}">${name}</a>`, "number"])])}<tbody>
 ${d.checks.map((c) => `<tr><th scope="row">${html(c.quantity)}</th><td class="number dim">${value(c.required)}</td>${Object.keys(LANGUAGES).map((lang) => cell(lang, c.quantity)).join("")}</tr>`).join("\n")}
 </tbody></table></div>
 <h2 id="programs">The programs</h2>
-<p>These are the files that ran, unchanged, beside <a href="${GITHUB}/blob/main/nist/code/${d.dataset}/${d.dataset}.csv">${d.dataset}.csv</a>. <a href="https://biolang.dev/docs/getting-started/index.html">Install BioLang ${version}</a> or its package for your language, or run them all with <a href="${GITHUB}/blob/main/nist/sdks.py"><code>sdks.py</code></a>. The output is from ${shown.name}.</p>
-${Object.entries(LANGUAGES).map(([lang, [name, file]]) => `<details class="program" id="${lang}"${lang === "biolang" ? " open" : ""}><summary>${name}</summary>
+<p>These are the files that ran, unchanged, beside <a href="${GITHUB}/blob/main/nist/code/${d.dataset}/${d.dataset}.csv">${d.dataset}.csv</a>. <a href="https://biolang.dev/docs/getting-started/index.html">Install BioLang ${version}</a> or its package for your language, or run them all with <a href="${GITHUB}/blob/main/nist/sdks.py"><code>sdks.py</code></a>. The output is from ${shown.name}. The browser column is the JavaScript program in a page, in Chromium.</p>
+${Object.entries(LANGUAGES).filter(([, [, file]]) => file).map(([lang, [name, file]]) => `<details class="program" id="${lang}"${lang === "biolang" ? " open" : ""}><summary>${name}</summary>
 <pre tabindex="0"><code>${html(source(file).trimEnd())}</code></pre>
 <p class="dim">It prints</p>
 <pre tabindex="0"><code>${html(shown.report.printed[lang][d.dataset])}</code></pre></details>`).join("\n")}`;

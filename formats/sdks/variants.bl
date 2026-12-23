@@ -1,0 +1,1 @@
+fn variant_rows(variants) { variants |> map(|v| [v.chrom, v.pos, v.id, v.ref, v.alt, v.qual, v.filter, v.info]) }
