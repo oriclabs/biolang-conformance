@@ -43,7 +43,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default=str(Path.home() / ".cache/biolang-conformance"))
     a = ap.parse_args()
-    folder = Path(a.cache) / "giab"
+    folder = Path(a.cache).resolve() / "giab"
     folder.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda n: get(folder, n), FILES))

@@ -104,8 +104,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default=str(Path.home() / ".cache/biolang-conformance"))
     a = ap.parse_args()
-    Path(a.cache).mkdir(parents=True, exist_ok=True)
-    root = formats.fetch("bedtools2", Path(a.cache)) / "test"
+    a.cache = Path(a.cache).resolve()
+    a.cache.mkdir(parents=True, exist_ok=True)
+    root = formats.fetch("bedtools2", a.cache) / "test"
     found = []
     for c in COMMANDS:
         for name, line, want in tests(root / c, c):
@@ -125,6 +126,8 @@ def main():
     for i, (c, name, line, job, want, _) in enumerate(run):
         d = json.loads((work / f"{i}.json").read_text(encoding="utf-8"))
         want = [l.split("\t") for l in want.split("\n") if l.strip() and not l.startswith("#")]
+        if "cannot open" in d.get("error", ""):
+            raise SystemExit(d["error"])
         if "error" in d:
             result, note = "fail", d["error"].replace(root.as_posix() + "/", "")
         else:

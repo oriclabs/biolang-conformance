@@ -178,7 +178,7 @@ def main():
     ap.add_argument("--cache", default=str(Path.home() / ".cache/biolang-conformance"))
     ap.add_argument("--keep")
     a = ap.parse_args()
-    cache = Path(a.cache)
+    cache = Path(a.cache).resolve()
     cache.mkdir(parents=True, exist_ok=True)
     hts, bio = fetch("hts-specs", cache), fetch("biopython", cache)
     todo = list(jobs(hts, bio))
@@ -189,6 +189,8 @@ def main():
     rows = []
     for i, (kind, path, valid, name, _) in enumerate(todo):
         d = json.loads((work / f"{i}.json").read_text(encoding="utf-8", errors="surrogateescape"))
+        if "cannot open" in d.get("error", ""):
+            raise SystemExit(d["error"])
         if "crash" in d:
             result, note = "crashed", d["crash"]
         elif not valid:
