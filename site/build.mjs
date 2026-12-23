@@ -156,17 +156,23 @@ ${switcher(r, all, s.id)}
 <dl><dt>Agree</dt><dd class="agree">${s.agree}</dd><dt>Compared with</dt><dd>${s.with}</dd><dt>Run</dt><dd>${s.how}</dd><dt>Files</dt><dd>${s.links.map(linker(`/${r.version}/`)).join(", ")}</dd></dl>
 ${s.failures.length ? `<h2 id="failures">Failures</h2>\n${s.failures.map((f) => `<p>${f}</p>`).join("\n")}` : ""}`;
 
+/** A link to the programs of a row, for the reader who came for the code. */
+const codeLink = (href, name, text = "Code") => `<td><a href="${html(href)}" aria-label="${text} for ${html(name)}">${text}</a></td>`;
+
 function suitePage(r, all, s) {
   const isFail = (row) => row.some((c) => /^Fail/.test(c));
   const rows = [...s.rows].sort((a, b) => isFail(b) - isFail(a));
   const cell = (c) => (c.href ? `<a href="${html(c.href)}">${html(c.text)}</a>` : html(c));
+  // Suites whose cases have a page with programs: the last column goes to them.
+  const code = { "nist-sdks": "Code", rosalind: "Masked code", "rosalind-sdks": "Masked code" }[s.id];
+  const program = (c) => (code && c.href?.startsWith("/") ? codeLink(c.href.replace(/#.*/, "") + (s.id === "nist-sdks" ? "#programs" : "#program"), c.text, code) : code ? "<td></td>" : "");
   const look = (c) => (c === "Pass" ? "" : /^Fail/.test(c) ? ' class="fail"' : ' class="dim"');
   return shell(`${s.title}, BioLang ${r.version}`, `${s.title}: BioLang ${r.version} compared with ${s.with}. ${s.agree} agree.`, `/${r.version}/${s.id}/`, `${opening(r, all, s)}
 <h2 id="cases">Every case</h2>
 <div class="find" data-for="table" hidden></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Every case"><table class="results" id="table">
-${head(s.columns.map((c) => [c]))}<tbody>
-${rows.map((row) => `<tr${isFail(row) ? " data-fail" : ""}><th scope="row">${cell(row[0])}</th>${row.slice(1).map((c) => `<td${look(c)}>${cell(c)}</td>`).join("")}</tr>`).join("\n")}
+${head([...s.columns, ...(code ? ["Programs"] : [])].map((c) => [c]))}<tbody>
+${rows.map((row) => `<tr${isFail(row) ? " data-fail" : ""}><th scope="row">${cell(row[0])}</th>${row.slice(1).map((c) => `<td${look(c)}>${cell(c)}</td>`).join("")}${program(row[0])}</tr>`).join("\n")}
 </tbody></table></div>`);
 }
 
@@ -176,8 +182,8 @@ function nistPage(r, all, s) {
   const table = (suite) => `<h3>${suite}</h3>
 <p class="dim">${HOW[suite]}</p>
 <div class="scroll" tabindex="0" role="region" aria-label="${suite}"><table class="results">
-${head([["Dataset"], ["Observations", "number"], ["Lowest score", "number"], ["Pass mark", "number"], ["Where"], ["Result"]])}<tbody>
-${datasets.filter((d) => d.suite === suite).map((d) => `<tr id="${anchor(d)}"><th scope="row"><a href="/${version}/nist/${anchor(d)}/">${d.dataset}</a></th><td class="number dim">${d.observations.toLocaleString("en-US")}</td><td class="number">${d.lowest.digits.toFixed(1)}</td><td class="number dim">${d.lowest.required}</td><td class="dim">${html(d.lowest.quantity)}, ${d.lowest.platform}</td><td${d.status === "Pass" ? "" : ' class="fail"'}>${d.status}${d.refused ? `, <a href="#refused">far start refused</a>` : ""}</td></tr>`).join("\n")}
+${head([["Dataset"], ["Observations", "number"], ["Lowest score", "number"], ["Pass mark", "number"], ["Where"], ["Result"], ...(r.programs ? [["Programs"]] : [])])}<tbody>
+${datasets.filter((d) => d.suite === suite).map((d) => `<tr id="${anchor(d)}"><th scope="row"><a href="/${version}/nist/${anchor(d)}/">${d.dataset}</a></th><td class="number dim">${d.observations.toLocaleString("en-US")}</td><td class="number">${d.lowest.digits.toFixed(1)}</td><td class="number dim">${d.lowest.required}</td><td class="dim">${html(d.lowest.quantity)}, ${d.lowest.platform}</td><td${d.status === "Pass" ? "" : ' class="fail"'}>${d.status}${d.refused ? `, <a href="#refused">far start refused</a>` : ""}</td>${r.programs ? codeLink(`/${version}/nist/${anchor(d)}/#programs`, d.dataset) : ""}</tr>`).join("\n")}
 </tbody></table></div>`;
   return shell(`${s.title}, BioLang ${version}`, `The 58 NIST Statistical Reference Datasets: each certified value, what BioLang ${version} gives, and the digits that agree.`, `/${version}/nist/`, `${opening(r, all, s)}
 <h2 id="datasets">The lowest score of each dataset</h2>
@@ -220,7 +226,7 @@ ${tabs("Language", Object.entries(LANGUAGES).filter(([, [, file]]) => file).map(
   }
   return shell(`${d.dataset}, NIST datasets, BioLang ${version}`, `NIST's ${d.dataset}: the certified values, what BioLang ${version} gives, and the program in every language.`, at, `<p><a href="/${version}/nist/">NIST datasets, BioLang ${version}</a></p>
 <h1>${d.dataset}</h1>
-<p>${d.suite}, ${d.observations.toLocaleString("en-US")} observations. <a href="${GITHUB}/blob/main/nist/data/${d.file}">NIST's file</a></p>
+<p>${d.suite}, ${d.observations.toLocaleString("en-US")} observations. <a href="${GITHUB}/blob/main/nist/data/${d.file}">NIST's file</a>${programs ? `, <a href="#programs">the code in every language</a>` : ""}</p>
 <h2 id="values">Certified values and BioLang's</h2>
 <p>Where a quantity has several values, such as the coefficients of a model, the row shows the one that agrees least.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Certified values and BioLang's"><table class="results">

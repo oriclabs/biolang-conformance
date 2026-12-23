@@ -54,6 +54,14 @@ test("every valid file is counted in every language", () => {
   assert.ok(readFileSync(join(here, "../results/1.9.2/README.md"), "utf8").includes(s.agree));
 });
 
+test("every row of a table of programs links to its code", () => {
+  for (const [page, count, anchor] of [["nist", 58, "programs"], ["nist-sdks", 58, "programs"], ["rosalind", 278, "program"], ["rosalind-sdks", 65, "program"]]) {
+    const links = [...pages.get(`1.9.2/${page}/index.html`).matchAll(/<td><a href="\/([^"#]+)#(\w+)" aria-label="(?:Masked code|Code) for/g)];
+    assert.equal(links.length, count, page);
+    for (const [, to, id] of links) { assert.equal(id, anchor); assert.ok(pages.get(`${to}index.html`).includes(`id="${id}"`), to); }
+  }
+});
+
 test("Rosalind programs hide every call that does the work", () => {
   const masked = JSON.parse(readFileSync(join(here, "../results/1.9.2/rosalind-masked.json"), "utf8"));
   const plain = new Set(readFileSync(join(here, "../rosalind/mask.py"), "utf8").match(/PLAIN = set\("""([^"]+)"""/)[1].split(/\s+/));
