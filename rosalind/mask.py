@@ -101,7 +101,8 @@ def mask_sdk(text, lang):
     into = r"\bs\.([A-Z]\w*)" if lang == "go" else r"\bbl[.$]([A-Za-z]\w*)"
     does = lambda s: {x.lower().replace("_", "") for x in re.findall(into, s)} - READING
     head = re.compile(r"\s*(import |package |using |namespace |library|\[Problem|public static|func |def |Object |export |const biolang|solve <-|[{}\])]*[,;]?\s*$|\"|if err|return nil, err|return err)")
-    work = [i for i, x in enumerate(lines) if x.strip() and not head.match(x)]
+    given = lambda x: lang == "javascript" and re.fullmatch(r"(const|let) [\w\s,=:{}\[\].;-]*", re.sub(r"'[^']*'", "", x).strip())  # an input
+    work = [i for i, x in enumerate(lines) if x.strip() and not head.match(x) and not given(x)]
     hidden = {i for i, x in enumerate(lines) if does(x)}
     for i in sorted(work, key=lambda i: -logic(lines[i])):
         if hidden and len(hidden) * 4 >= len(work):
@@ -118,7 +119,7 @@ def mask_sdk(text, lang):
 
 
 def add_sdks(found, private, branch):
-    folders = {"armory": "Armory", "stronghold": "Bioinformatics Stronghold", "textbook": "Textbook Track"}
+    folders = {"armory": "Armory", "heights": "Algorithmic Heights", "stronghold": "Bioinformatics Stronghold", "textbook": "Textbook Track"}
     files = zipfile.ZipFile(io.BytesIO(subprocess.run(["git", "-C", private, "archive", "--format=zip", branch, "sdk"], capture_output=True, check=True).stdout))
     for lang, ext in SDKS.items():
         results = json.loads(files.read(next(n for n in files.namelist() if re.fullmatch(rf"sdk/results-[\d.]+/{lang}\.json", n))))[lang]
@@ -128,6 +129,8 @@ def add_sdks(found, private, branch):
             entry = found[f"{folders[track]}/{problem.upper()}"].setdefault("sdks", {})[lang] = {"result": "Pass" if passed else "Fail"}
             if passed:
                 data = files.read(path)
+                if lang == "javascript":  # plain JavaScript where BioLang has no function for it
+                    entry["biolang"] = bool(re.search(r"\bbl\.\w", data.decode("utf-8")))
                 code, masked = mask_sdk(data.decode("utf-8"), lang)
                 entry.update(sha256=hashlib.sha256(data).hexdigest(), masked=masked, code=code)
 
