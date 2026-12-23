@@ -1,13 +1,13 @@
-name: NIST datasets in every language
+name: NIST datasets and files in every language
 
-# Runs the programs of nist/code/ in all eight languages with the published
-# packages of a release. Fails when a result differs from the recorded one.
+# Runs the programs of nist/code/ and formats/sdks/ in all eight languages and
+# a browser with the published packages of a release. Fails when a result differs from the recorded one.
 on:
   push:
     branches: [main]
-    paths: ['nist/**', '.github/workflows/nist-sdks.yml']
+    paths: ['nist/**', 'formats/**', '.github/workflows/nist-sdks.yml']
   pull_request:
-    paths: ['nist/**', '.github/workflows/nist-sdks.yml', 'results/**']
+    paths: ['nist/**', 'formats/**', '.github/workflows/nist-sdks.yml', 'results/**']
   workflow_dispatch:
     inputs:
       version:
@@ -47,7 +47,13 @@ jobs:
         with: {dotnet-version: 8.0.x}
       - uses: dart-lang/setup-dart@v1
       - uses: r-lib/actions/setup-r@v2
-        with: {r-version: '4.5'}
+        with: {r-version: '4.5', use-public-rspm: true}
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: official-files-${{ hashFiles('formats/*.py') }}
+          restore-keys: official-files-
+          enableCrossOsArchive: true
       - name: Get the released files
         run: |
           mkdir release && cd release
@@ -67,7 +73,8 @@ jobs:
             echo "BIOLANG_LIBRARY=$library"
             echo "BIOLANG_C_DIR=$(dirname "$(dirname "$library")")"
           } >> "$GITHUB_ENV"
-          python -m pip install -q "biolang==$VERSION"
+          python -m pip install -q "biolang==$VERSION" biopython==1.87
+          Rscript -e 'install.packages("jsonlite", repos = "https://cloud.r-project.org")'
           case "$RUNNER_OS" in
             Windows) R CMD INSTALL "biolang_$VERSION.zip" ;;
             *) R CMD INSTALL "biolang_${VERSION}_R_x86_64-pc-linux-gnu.tar.gz" ;;
@@ -80,8 +87,15 @@ jobs:
         run: |
           recorded="results/$VERSION/nist-sdks-$NAME.json"
           python -X utf8 nist/sdks.py --version "$VERSION" --out "nist-sdks-$NAME" $([ -f "$recorded" ] && echo "--compare $recorded")
+      - name: Read the files and compare with the recorded results
+        if: always()
+        run: |
+          recorded="results/$VERSION/formats-sdks-$NAME.csv"
+          python -X utf8 formats/sdks.py --version "$VERSION" --out "formats-sdks-$NAME" --cache cache $([ -f "$recorded" ] && echo "--compare $recorded")
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: nist-sdks-${{ matrix.name }}
-          path: nist-sdks-${{ matrix.name }}.json
+          path: |
+            nist-sdks-${{ matrix.name }}.json
+            formats-sdks-${{ matrix.name }}.csv

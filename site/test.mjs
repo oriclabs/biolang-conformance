@@ -30,7 +30,7 @@ test("the front page is the newest release and says what its files say", () => {
     assert.equal(page.match(/<details class="program"/g).length, 8, dataset);
     for (const c of checks) assert.ok(page.includes(c.got === null ? "Refused: " : `>${c.got}<`), `${dataset} ${c.quantity}`);
   }
-  assert.ok(pages.get("index.html").includes("461 of 464 programs"));
+  assert.ok(pages.get("index.html").includes("516 of 522 programs"));
 });
 
 test("the format, interval and genome suites count what their rows say", () => {
@@ -43,6 +43,14 @@ test("the format, interval and genome suites count what their rows say", () => {
     for (const row of s.rows) assert.equal(row.length, s.columns.length, `${id} ${JSON.stringify(row[0])}`);
     assert.ok(readFileSync(join(here, "../results/1.9.2/README.md"), "utf8").includes(s.agree), id);
   }
+});
+
+test("every valid file is counted in every language", () => {
+  const s = JSON.parse(readFileSync(join(here, "../results/1.9.2/suites/formats-sdks.json"), "utf8"));
+  const cells = s.rows.flatMap((r) => r.slice(2));
+  assert.equal(cells.length, 286 * 8);
+  assert.equal(s.agree, `${cells.filter((c) => c === "Pass").length} of ${cells.length} readings`);
+  assert.ok(readFileSync(join(here, "../results/1.9.2/README.md"), "utf8").includes(s.agree));
 });
 
 test("the totals of a suite are those of its cases, and every failure is explained", () => {

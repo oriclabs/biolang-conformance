@@ -22,23 +22,10 @@ from pathlib import Path
 
 import nist
 from programs import ANOVA, LANGS, LM, NAMES, NLS
+from sdks_common import EXE, WINDOWS, c_library, found, sh
 
 HERE = Path(__file__).resolve().parent
 NUMBER = re.compile(r"-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
-WINDOWS = os.name == "nt"
-EXE = ".exe" if WINDOWS else ""
-
-
-def found(program):
-    """The full path. Dart looks for dart.EXE.exe when it is started as dart.EXE."""
-    return re.sub(r"\.EXE$", ".exe", shutil.which(program) or program)
-
-
-def sh(*command, cwd=None):
-    done = subprocess.run([found(command[0]), *map(str, command[1:])], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if done.returncode:
-        raise SystemExit(f"{' '.join(map(str, command))}\n{done.stdout[-3000:]}{done.stderr[-3000:]}")
-    return done.stdout
 
 
 def message(text):
@@ -81,7 +68,7 @@ class Printed(nist.Runner):
 
 def prepare(lang, work, version, names):
     """Installs the package and compiles; gives the command of a dataset."""
-    code, lib = work / "code", os.environ.get("BIOLANG_C_DIR", "")
+    code = work / "code"
     if lang == "biolang":
         return lambda n: [os.environ.get("BL", "bl"), "run", "biolang.bl"]
     if lang == "python":
@@ -92,6 +79,12 @@ def prepare(lang, work, version, names):
         (work / "package.json").write_text('{"private": true, "type": "module"}')
         sh("npm", "install", "--silent", f"biolang@{version}", cwd=work)
         return lambda n: ["node", "javascript.mjs"]
+    if lang == "browser":  # the JavaScript programs, in a page
+        (work / "package.json").write_text('{"private": true, "type": "module"}')
+        sh("npm", "install", "--silent", f"biolang@{version}", "playwright", cwd=work)
+        sh("npx", "playwright", "install", "chromium", cwd=work)
+        answers = json.loads(sh("node", HERE / "browser.mjs", code, work, *names))
+        return lambda n: subprocess.CompletedProcess([], bool(answers["results"][n]["error"]), answers["results"][n]["output"], answers["results"][n]["error"])
     if lang == "go":
         to = work / "go"
         for n in names:
@@ -118,10 +111,10 @@ def prepare(lang, work, version, names):
     if lang == "c":
         to = work / "c"
         to.mkdir(exist_ok=True)
-        flags = ["-O2", f"-I{HERE / 'c'}", f"-I{lib}/include"]
+        include, library = c_library()
+        flags = ["-O2", f"-I{HERE / 'c'}", f"-I{include}"]
         for f in ("json", "sample"):
             sh("gcc", *flags, "-c", HERE / "c" / f"{f}.c", "-o", to / f"{f}.o")
-        library = next(p for p in Path(lib, "lib").iterdir() if p.name in ("biolang.dll", "libbiolang.so", "libbiolang.dylib"))
         with ThreadPoolExecutor(4) as pool:
             list(pool.map(lambda n: sh("gcc", *flags, code / n / "c.c", to / "sample.o", to / "json.o", library, "-lm", f"-Wl,-rpath,{library.parent}", "-o", to / (n + EXE)), names))
         if WINDOWS:
@@ -146,7 +139,7 @@ def prepare(lang, work, version, names):
 def main():
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ask.add_argument("--version", required=True)
-    ask.add_argument("--only", default=",".join(LANGS))
+    ask.add_argument("--only", default=",".join([*LANGS, "browser"]))
     ask.add_argument("--work", default="nist-work")
     ask.add_argument("--out", default="nist-sdks")
     ask.add_argument("--compare", help="recorded results: succeeds when these are the same")
@@ -166,9 +159,12 @@ def main():
         def one(job):
             suite, kind, check, name = job
             at = work / "code" / name
-            line = [str(c) for c in command(name)]
-            line[0] = found(line[0])
-            done = subprocess.run(line, cwd=at, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+            line = command(name)
+            if isinstance(line, subprocess.CompletedProcess):
+                done = line
+            else:
+                line = [found(str(line[0])), *map(str, line[1:])]
+                done = subprocess.run(line, cwd=at, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
             refused = name in nist.REFUSED
             said = message(done.stderr) if done.returncode else ""
             printed.setdefault(lang, {})[name] = "\n".join([*done.stdout.strip().splitlines(), *([said] if said else [])])
@@ -183,7 +179,7 @@ def main():
         failures = [(n, c) for n, r in report[lang].items() for c in r if c["status"] == "fail"]
         bad += len(failures)
         passed = sum(all(c["status"] != "fail" for c in r) for r in results)
-        print(f"{NAMES[lang]}: {passed} of {len(names)} datasets ({ready - began:.0f} s to prepare, {time.time() - ready:.0f} s to run)", flush=True)
+        print(f"{NAMES.get(lang, "Browser")}: {passed} of {len(names)} datasets ({ready - began:.0f} s to prepare, {time.time() - ready:.0f} s to run)", flush=True)
         for f in failures[:5]:
             print("  FAIL", *f)
     system = {"Darwin": "macOS"}.get(platform.system(), platform.system())
@@ -191,7 +187,7 @@ def main():
         json.dump({"biolang": options.version, "system": system, "languages": report, "printed": printed}, f, indent=1)
         f.write("\n")
     if recorded:  # the last digits depend on the machine's mathematical functions
-        different = [f"{NAMES[lang]}, {n}, {c['quantity']}: {c['got']} ({c['status']}), recorded {r['got']} ({r['status']})"
+        different = [f"{NAMES.get(lang, "Browser")}, {n}, {c['quantity']}: {c['got']} ({c['status']}), recorded {r['got']} ({r['status']})"
                      for lang, results in report.items() for n, checks in results.items()
                      for c, r in zip(checks, recorded["languages"][lang][n], strict=True)
                      if c["status"] != r["status"] or c["quantity"] != r["quantity"]

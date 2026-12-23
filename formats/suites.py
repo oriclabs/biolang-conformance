@@ -1,5 +1,5 @@
 """Writes the suites of the site, results/<version>/suites/*.json, from the
-CSV files of formats.py, intervals.py and genome.py.
+CSV files of formats.py, sdks.py, intervals.py and genome.py.
 
   python formats/suites.py 1.9.2 "23 December 2026"
 """
@@ -55,6 +55,29 @@ def main(version, date):
         if left:
             raise SystemExit(f"no explanation for {left}")
         return out
+
+    NAMES = {"python": "Python", "r": "R", "javascript": "JavaScript", "browser": "Browser", "dotnet": ".NET", "go": "Go", "dart": "Dart", "c": "C"}
+    runs = [list(csv.DictReader(open(folder / f"formats-sdks-{s}.csv", encoding="utf-8"))) for s in SYSTEMS]
+    for x, y in zip(*runs, strict=True):
+        if [x[k] for k in ("file", *NAMES)] != [y[k] for k in ("file", *NAMES)]:
+            raise SystemExit(f"formats-sdks: Linux and Windows differ\n{x}\n{y}")
+    valid = [(r, f) for r, f in zip(runs[0], files, strict=True) if r["file_is"] == "valid"]
+    assert all(r["file"] == f["file"] for r, f in valid)
+    rows = [[r["file"], r["format"], *("Pass" if r[k] == "pass" else "Fail" for k in NAMES)] for r, _ in valid]
+    # Where a package does not do what the program bl does with a valid file.
+    other = [(k, r["format"], f["result"]) for r, f in valid for k in NAMES if (r[k] == "pass") != (f["result"] == "pass")]
+    if {(k, kind) for k, kind, _ in other} != {("javascript", "CRAM"), ("browser", "CRAM")}:
+        raise SystemExit(f"no explanation for {set(other)}")
+    crams = sum(r["format"] == "CRAM" for r, _ in valid)
+    same = len(valid) - sum(f["result"] == "pass" for _, f in valid)
+    save("formats-sdks", area="File formats", title="The same files through every SDK and the browser", **{"with": "The files' own text, samtools and Biopython"},
+         agree=f"{sum(r[k] == 'pass' for r, _ in valid for k in NAMES)} of {len(valid) * len(NAMES)} readings",
+         about=f"The {len(valid)} valid files of the SAM, BAM, CRAM, VCF, FASTA and FASTQ tests, read by one short program for each package and compared in the same way. The browser is a page in Chromium, which runs the JavaScript program's code. Python, R, .NET, Go, Dart and C agree on the files that <code>bl</code> agrees on, and no other. The files in the CSV that are not valid are there to see which are refused.",
+         how=f"The published packages of {version}, on Linux and Windows, {date}. Both gave the same results.",
+         links=[*links("formats-sdks"), [f"{REPO}/tree/main/formats/sdks", "Programs"], [f"{REPO}/blob/main/formats/sdks.py", "<code>sdks.py</code>"]],
+         failures=[f"JavaScript, in Node and in the browser: the npm package of {version} has no CRAM reader, so all {crams} CRAM files fail.",
+                   f"Every other failure is one of BioLang itself, in all the languages: {same} files, explained at <a href=\"/{version}/alignment-files/\">SAM, BAM and CRAM files</a> and <a href=\"/{version}/sequence-files/\">FASTA and FASTQ files</a>."],
+         columns=["File", "Format", *NAMES.values()], rows=rows)
 
     code = lambda f: [f"{REPO}/blob/main/formats/{f}", f"<code>{f}</code>"]
     file_suite("alignment-files", {"SAM", "BAM", "CRAM"}, lambda v: expect(v, [

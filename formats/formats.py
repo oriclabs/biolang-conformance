@@ -121,18 +121,19 @@ def jobs(hts, bio):
             yield "fasta", p, True, p.name, None
 
 
-def read_all(bl, todo, work):
-    """One run of bl reads every file; after a crash it goes on with the next."""
+def read_all(command, todo, work, env={}):
+    """One run of the program reads every file; after a crash it goes on with the next."""
     left = list(range(len(todo)))
-    env = {**os.environ, "BIOLANG_NO_UPDATE_CHECK": "1"}
-    shutil.copy(HERE / "read.bl", work / "read.bl")
+    env = {**os.environ, "BIOLANG_NO_UPDATE_CHECK": "1", **env}
     while left:
         lines = [f"{todo[i][0]}\t{todo[i][1].as_posix()}\t{i}.json\t{todo[i][4].as_posix() if todo[i][4] else '-'}" for i in left]
         (work / "jobs.txt").write_text("\n".join(lines), encoding="utf-8", newline="\n")
-        r = subprocess.run([bl, "run", "read.bl"], cwd=work, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+        r = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
         missing = [i for i in left if not (work / f"{i}.json").exists()]
         if not missing:
             return
+        if len(missing) == len(todo):
+            raise SystemExit(f"{command} read nothing: {(r.stderr or r.stdout)[-1500:]}")
         said = re.search(r"panicked at .*?\n(.*)", r.stderr or "")
         (work / f"{missing[0]}.json").write_text(json.dumps({"crash": said[1] if said else (r.stderr or r.stdout)[-300:]}), encoding="utf-8")
         left = missing[1:]
@@ -171,6 +172,33 @@ def shape(kind, rows):
     return [[x or "" for x in r] for r in rows]
 
 
+def judge(d, kind, path, valid, name, recorded):
+    """pass, fail, read, refused or crashed, and what differed."""
+    if "cannot open" in d.get("error", ""):
+        raise SystemExit(d["error"])
+    if "crash" in d:
+        result, note = "crashed", d["crash"]
+    elif not valid:
+        result, note = ("refused", d["error"]) if "error" in d else ("read", "")
+    elif "error" in d:
+        result, note = "fail", d["error"]
+    else:
+        got = shape(kind, d["rows"])
+        twin = path.with_suffix(".sam")
+        if name in recorded:
+            note = None if digest(got) == recorded[name]["sha256"] else f"{len(got)} records; samtools gives {recorded[name]['records']} with other values"
+        elif kind in ("sam", "cram") and (kind == "sam" or twin.exists()):
+            note = same(kind, got, expected_sam(twin))
+        elif kind == "vcf":
+            note = same(kind, got, expected_vcf(path))
+        elif kind in ("fasta", "fastq"):
+            note = same(kind, got, expected_biopython(path, kind))
+        else:
+            note = "no recorded answer"
+        result = "fail" if note else "pass"
+    return result, " ".join((note or "").replace(str(path), path.name).replace(path.as_posix(), path.name).split())[:300]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bl", required=True)
@@ -184,34 +212,14 @@ def main():
     todo = list(jobs(hts, bio))
     work = Path(a.keep or tempfile.mkdtemp())
     work.mkdir(parents=True, exist_ok=True)
-    read_all(a.bl, todo, work)
+    shutil.copy(HERE / "read.bl", work / "read.bl")
+    read_all([a.bl, "run", "read.bl"], todo, work)
     recorded = json.loads((HERE / "expected.json").read_text()) if (HERE / "expected.json").exists() else {}
     rows = []
     for i, (kind, path, valid, name, _) in enumerate(todo):
         d = json.loads((work / f"{i}.json").read_text(encoding="utf-8", errors="surrogateescape"))
-        if "cannot open" in d.get("error", ""):
-            raise SystemExit(d["error"])
-        if "crash" in d:
-            result, note = "crashed", d["crash"]
-        elif not valid:
-            result, note = ("refused", d["error"]) if "error" in d else ("read", "")
-        elif "error" in d:
-            result, note = "fail", d["error"]
-        else:
-            got = shape(kind, d["rows"])
-            twin = path.with_suffix(".sam")
-            if name in recorded:
-                note = None if digest(got) == recorded[name]["sha256"] else f"{len(got)} records; samtools gives {recorded[name]['records']} with other values"
-            elif kind in ("sam", "cram") and (kind == "sam" or twin.exists()):
-                note = same(kind, got, expected_sam(twin))
-            elif kind == "vcf":
-                note = same(kind, got, expected_vcf(path))
-            elif kind in ("fasta", "fastq"):
-                note = same(kind, got, expected_biopython(path, kind))
-            else:
-                note = "no recorded answer"
-            result = "fail" if note else "pass"
-        rows.append([kind.upper(), name, "valid" if valid else "invalid", result, " ".join((note or "").replace(str(path), path.name).replace(path.as_posix(), path.name).split())[:300]])
+        result, note = judge(d, kind, path, valid, name, recorded)
+        rows.append([kind.upper(), name, "valid" if valid else "invalid", result, note])
     with open(a.out + ".csv", "w", newline="", encoding="utf-8", errors="replace") as h:
         w = csv.writer(h, lineterminator="\n")
         w.writerow(["format", "file", "file_is", "result", "note"])
