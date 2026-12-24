@@ -91,13 +91,16 @@ function release(version) {
   const rosalind = existsSync(masked) ? read(masked) : {};
   const place = (key) => [{ text: key.split("/")[1], href: `/${version}/rosalind/${key.split("/")[1].toLowerCase()}/#program` }, key.split("/")[0]];
   const inJavascript = Object.entries(rosalind).filter(([, x]) => x.sdks?.javascript);
-  if (inJavascript.length) {
+  const main = suites.find((s) => s.id === "rosalind");
+  if (main && inJavascript.length) {
     const passed = inJavascript.filter(([, x]) => x.sdks.javascript.result === "Pass");
-    suites.push({ id: "rosalind-javascript", area: "Algorithms", title: "Rosalind problems in JavaScript", with: "Rosalind's published sample answers", agree: `${passed.length} of ${inJavascript.length} programs`,
-      about: `Every <a href="/${version}/rosalind/">Rosalind problem</a> but MEME, which BioLang solves only in part. ${passed.filter(([, x]) => x.sdks.javascript.biolang).length} programs call the BioLang package. The others are plain JavaScript, where BioLang has no function for the problem or needs none, so they say nothing about the package. Where Rosalind accepts more than one answer, a separate check in Python decides whether ours is right. Open a problem for its program, with its key lines masked.`,
-      how: `The published npm package of ${version}, on Windows, 23 December 2026. The four problems that read NCBI or UniProt used recorded answers.`,
-      links: [["https://rosalind.info/", "Rosalind"]], failures: ["MPRT has no JavaScript program: the npm package of 1.9.2 has no UniProt reader."],
-      columns: ["Problem", "Track", "Calls BioLang", "Result"], rows: inJavascript.map(([key, x]) => [...place(key), x.sdks.javascript.biolang === undefined ? "No program" : x.sdks.javascript.biolang ? "Yes" : "No", x.sdks.javascript.result]) });
+    main.rest = `JavaScript: ${passed.length} of ${inJavascript.length} programs`;
+    main.about += ` The JavaScript column covers every problem but MEME. ${passed.filter(([, x]) => x.sdks.javascript.biolang).length} of its programs call the BioLang package. The others are plain JavaScript, where BioLang has no function for the problem or needs none, so they say nothing about the package.`;
+    main.how += ` The JavaScript programs ran with the published npm package of ${version}, on Windows, 23 December 2026. The four that read NCBI or UniProt used recorded answers.`;
+    main.failures = [...main.failures, "MPRT has no JavaScript program: the npm package of 1.9.2 has no UniProt reader."];
+    const script = (row) => rosalind[`${row[1]}/${row[0].text}`]?.sdks?.javascript;
+    main.columns = [...main.columns.slice(0, 2), "BioLang", "JavaScript"];
+    main.rows = main.rows.map((row) => { const js = script(row); return [...row, !js ? "No program" : js.result === "Pass" && !js.biolang ? "Pass, without BioLang" : js.result]; });
   }
   const solved = Object.entries(rosalind).filter(([, x]) => x.sdks && Object.keys(x.sdks).length > 1);
   if (solved.length) {
@@ -105,7 +108,7 @@ function release(version) {
     const rows = solved.map(([key, x]) => [...place(key), ...langs.map((l) => x.sdks[l].result)]);
     const cells = rows.flatMap((row) => row.slice(2));
     suites.push({ id: "rosalind-sdks", area: "SDKs", title: "Rosalind problems through the SDKs", with: "Rosalind's published sample answers", agree: `${cells.filter((c) => c === "Pass").length} of ${cells.length} programs`,
-      about: `${solved.length} of the <a href="/${version}/rosalind/">Rosalind problems</a>, those that BioLang's biology functions solve, in ${langs.length} languages. The others are <a href="/${version}/rosalind-javascript/">in JavaScript only</a>. Open a problem for its programs, with their key lines masked.`,
+      about: `${solved.length} of the <a href="/${version}/rosalind/">Rosalind problems</a>, those that BioLang's biology functions solve, in ${langs.length} languages. The others have a JavaScript program only. Open a problem for its programs, with their key lines masked.`,
       how: `The published packages of ${version}, on Windows, 23 December 2026. The four problems that read NCBI or UniProt used recorded answers.`,
       links: [["https://rosalind.info/", "Rosalind"]], failures: ["MPRT has no JavaScript program: the npm package of 1.9.2 has no UniProt reader."],
       columns: ["Problem", "Track", ...langs.map((l) => LANGUAGES[l][0])], rows });
@@ -138,7 +141,7 @@ function nistPrograms(version, folder) {
 }
 
 const anchor = (d) => d.dataset.toLowerCase();
-const AREAS = ["Statistics", "Algorithms", "Language", "SDKs", "File formats", "Variants"];
+const AREAS = ["Statistics", "Single cells", "Bioinformatics problems", "Language", "SDKs", "File formats", "Variants"];
 const linker = (at) => ([to, text]) => `<a href="${/^(https:|#)/.test(to) ? to : at + to}">${text}</a>`;
 
 /** The other releases: the same suite where they have it, else their front page. */
@@ -185,17 +188,23 @@ function suitePage(r, all, s) {
   const rows = [...s.rows].sort((a, b) => isFail(b) - isFail(a));
   const cell = (c) => (c.href ? `<a href="${html(c.href)}">${html(c.text)}</a>` : html(c));
   // Suites whose cases have a page with programs: the last column goes to them.
-  const code = { "nist-sdks": "Code", rosalind: "Masked code", "rosalind-sdks": "Masked code", "rosalind-javascript": "Masked code" }[s.id];
+  const code = { "nist-sdks": "Code", rosalind: "Masked code", "rosalind-sdks": "Masked code" }[s.id];
   const program = (c) => (code && c.href?.startsWith("/") ? codeLink(c.href.replace(/#.*/, "") + (s.id === "nist-sdks" ? "#programs" : "#program"), c.text, code) : code ? "<td></td>" : "");
-  const look = (c) => (c === "Pass" ? "" : /^(Fail|Differs)/.test(c) ? ' class="fail"' : ' class="dim"');
+  const look = (c) => (/^Pass/.test(c) ? "" : /^(Fail|Differs)/.test(c) ? ' class="fail"' : ' class="dim"');
   return shell(`${s.title}, BioLang ${r.version}`, `${s.title}: BioLang ${r.version} compared with ${s.with}. ${s.agree} agree.`, `/${r.version}/${s.id}/`, `${opening(r, all, s)}
 <h2 id="cases">Every case</h2>
 <div class="find" data-for="table" hidden></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Every case"><table class="results" id="table">
 ${head([...s.columns, ...(code ? ["Programs"] : [])].map((c) => [c]))}<tbody>
-${rows.map((row) => `<tr${isFail(row) ? " data-fail" : ""}><th scope="row">${cell(row[0])}</th>${row.slice(1).map((c) => `<td${look(c)}>${cell(c)}</td>`).join("")}${program(row[0])}</tr>`).join("\n")}
-</tbody></table></div>`);
+${rows.map((row) => `<tr${isFail(row) ? " data-fail" : ""}><th scope="row">${cell(row[0])}</th>${row.slice(1).map((c) => `<td${look(c)}${String(c).length > 50 ? ' style="white-space:normal;min-width:24rem"' : ""}>${cell(c)}</td>`).join("")}${program(row[0])}</tr>`).join("\n")}
+</tbody></table></div>${s.pictures ? drawings(r, s) : ""}`);
 }
+
+/** Two drawings of each plot side by side. */
+const drawings = (r, s) => `
+<h2 id="pictures">The plots side by side</h2>
+<p>Seurat's drawing is on the left, BioLang's on the right. The share is of pixels that differ by more than 100 of 255. Most are edges of letters, and dots that both spread at random. The data are from 10x Genomics (CC BY 4.0).</p>
+${s.pictures.map((p) => `<figure><figcaption>${html(p.name)}: ${html(p.percent)}% of the pixels differ. ${html(p.data)}</figcaption><img src="/${r.version}/${html(p.file)}" width="${p.width}" height="${p.height}" loading="lazy" alt="${html(p.name)} drawn by Seurat, left, and BioLang, right"></figure>`).join("\n")}`;
 
 function nistPage(r, all, s) {
   const { version, runs, datasets } = r;
@@ -379,11 +388,14 @@ export function build({ drafts = false } = {}) {
       pages.set(`${at}javascript.run.mjs`, own("javascript.mjs").replace('from "biolang"', `from "${address}"`));
       pages.set(`${at}run.mjs`, `self.biolangPackage = "${address}";\nimport "/run/worker.mjs";\n`);
     }
+    for (const s of r.suites) for (const p of s.pictures ?? []) pages.set(`${r.version}/${p.file}`, readFileSync(join(r.folder, p.file)));
     for (const f of readdirSync(r.folder)) if (/\.(csv|txt)$|^nist-.*\.json$/.test(f)) pages.set(`${r.version}/${f}`, readFileSync(join(r.folder, f), "utf8").replace(/\r\n/g, "\n"));
   }
   for (const r of all) if (r.draft) for (const [path, text] of pages) if (path.startsWith(`${r.version}/`) && path.endsWith(".html")) pages.set(path, asDraft(text, r.draft));
   pages.set("nist.py", readFileSync(join(root, "nist/nist.py"), "utf8").replace(/\r\n/g, "\n"));
   pages.set("404.html", shell("Not found", "This page does not exist.", "/", `<h1>There is no page here</h1><p><a href="/">See the newest results</a></p>`));
+  // One page until 24 December 2026, now a column of the other.
+  pages.set("_redirects", "/1.9.2/rosalind-javascript/* /1.9.2/rosalind/ 301\n");
   pages.set("robots.txt", "User-agent: *\nAllow: /\n");
   return pages;
 }

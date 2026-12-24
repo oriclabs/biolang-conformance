@@ -63,32 +63,71 @@ const opened = () => { const id = location.hash.slice(1); if (choose.has(id)) { 
 addEventListener("hashchange", opened);
 opened();
 
+// Run and Copy lie over the top right corner of a program, as on biolang.dev.
+const small = (text, act) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = text;
+  button.addEventListener("click", act);
+  return button;
+};
+const corner = (pre) => {
+  const box = document.createElement("div"), buttons = document.createElement("div");
+  box.className = "code";
+  buttons.className = "corner";
+  const copy = small("Copy", async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = "Copied"; } catch { copy.textContent = "Not copied"; }
+    setTimeout(() => { copy.textContent = "Copy"; }, 1500);
+  });
+  pre.replaceWith(box);
+  buttons.append(copy);
+  box.append(buttons, pre);
+  return box;
+};
+const programs = new Map([...document.querySelectorAll(".programs pre:first-of-type")].map((pre) => [pre.parentElement, corner(pre)]));
+
 // The JavaScript and BioLang programs run here, in a worker, with the release's npm package.
-for (const box of document.querySelectorAll(".run")) {
-  const { lang, version } = box.dataset;
-  box.innerHTML = `<button type="button">Run</button> <span class="dim" role="status">Runs in your browser with BioLang ${version}, a download of about 5 MB the first time.</span><pre tabindex="0" hidden><code></code></pre>`;
-  box.hidden = false;
-  const [run, says, printed] = box.children;
+// What they print opens under the program.
+for (const hint of document.querySelectorAll(".run")) {
+  const { lang, version } = hint.dataset;
+  hint.innerHTML = `<span class="dim">Runs in your browser with BioLang ${version}, a download of about 5 MB the first time.</span>`;
+  hint.hidden = false;
+  const program = programs.get(hint.parentElement);
+  const output = document.createElement("section");
+  output.className = "output";
+  output.hidden = true;
+  output.setAttribute("aria-label", "Output");
+  output.innerHTML = '<div class="bar"><span>Output</span><span role="status"></span></div><pre tabindex="0"><code></code></pre>';
+  const says = output.querySelector("[role=status]"), printed = output.querySelector("code");
+  const close = small("\u00d7", () => { output.hidden = true; program.classList.remove("ran"); run.focus(); });
+  close.setAttribute("aria-label", "Close the output");
+  says.after(close);
+  corner(printed.parentElement);
+  program.append(output);
   let worker = null;
-  const end = (text) => { worker.terminate(); worker = null; run.textContent = "Run"; says.textContent = text; };
-  run.addEventListener("click", () => {
-    if (worker) return end("Stopped.");
+  const end = (text) => { worker.terminate(); worker = null; run.textContent = "\u25b6 Run"; says.textContent = text; close.hidden = false; };
+  const run = small("\u25b6 Run", () => {
+    if (worker) return end("Stopped");
     const began = performance.now(), lines = [];
     run.textContent = "Stop";
     says.textContent = "Running";
-    printed.hidden = true;
-    printed.firstChild.textContent = "";
+    printed.textContent = "";
+    close.hidden = true;
+    hint.hidden = true;
+    output.hidden = false;
+    program.classList.add("ran");
     worker = new Worker(new URL("run.mjs", location.href), { type: "module" });
-    worker.onerror = () => end("BioLang could not be loaded. Check the connection and try again.");
+    worker.onerror = () => { end("Failed"); printed.textContent = "BioLang could not be loaded. Check the connection and try again."; };
     worker.onmessage = ({ data }) => {
       if (data.text !== undefined) lines.push(data.text);
       if (data.error) lines.push(data.error);
-      printed.hidden = !lines.length;
-      printed.firstChild.textContent = lines.join("\n");
-      if (data.done) end(`${data.error ? "Stopped with an error" : "Done"} after ${((performance.now() - began) / 1000).toFixed(1)} seconds, in your browser.`);
+      printed.textContent = lines.join("\n");
+      if (data.done) end(`${data.error ? "Stopped with an error, " : ""}${((performance.now() - began) / 1000).toFixed(3)} s`);
     };
     worker.postMessage({ lang, base: new URL(".", location.href).href });
   });
+  run.className = "go";
+  program.querySelector(".corner").prepend(run);
 }
 
 for (const find of document.querySelectorAll(".find")) {

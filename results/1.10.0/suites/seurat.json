@@ -1,0 +1,1944 @@
+{
+ "id": "seurat",
+ "area": "Single cells",
+ "title": "Seurat's functions",
+ "with": "Seurat 6.0.1",
+ "agree": "116 of 118 functions compared by numbers",
+ "rest": "22 more compared as pictures, 54 not measured",
+ "about": "<a href=\"https://satijalab.org/seurat/\">Seurat</a> is the R package most used for single-cell data. It exports 311 functions. 64 are only needed in R and are left out here. Pass means the same cells, genes, groups and order, and numbers within 0.00001. Picture: both drew the plot and the pixels were compared, without a pass mark. In lessons: the tables were compared in lessons of the Harvard single-cell course. Own test: BioLang tests the function, but nobody compared it with Seurat. The data column says how much was compared; where it says made-up, no real data were used. The people behind Seurat have no part in this.",
+ "how": "A build that is not released, engine commit 910b858d, on Windows, against Seurat 6.0.1 in R 4.6.1, 25 December 2026.",
+ "failures": [
+  "TrajDETest: the p-values of genes whose counts lie almost all in one cell differ by up to 0.16.",
+  "RunMoransI: Moran's I is the same, but its p-value comes from the formula. Seurat gets it by shuffling, so its smallest is 0.001."
+ ],
+ "links": [
+  [
+   "https://github.com/oriclabs/biolang-conformance/tree/main/seurat",
+   "Lists and script"
+  ]
+ ],
+ "columns": [
+  "Function",
+  "Group",
+  "Result",
+  "What came out",
+  "Data"
+ ],
+ "rows": [
+  [
+   "Read10X",
+   "Reading data",
+   "Pass",
+   "All genes and cells in the same order",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "Read10X_h5",
+   "Reading data",
+   "Pass",
+   "All counts and names equal",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "ReadMtx",
+   "Reading data",
+   "Own test",
+   "Has a test in the package (reading_tests.bl)",
+   ""
+  ],
+  [
+   "ReadParseBio",
+   "Reading data",
+   "Pass",
+   "All counts equal",
+   "made-up Parse output"
+  ],
+  [
+   "ReadSTARsolo",
+   "Reading data",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "CreateSeuratObject",
+   "Reading data",
+   "Own test",
+   "Has a test in the package (checks_tests.bl)",
+   ""
+  ],
+  [
+   "CreateAssayObject",
+   "Reading data",
+   "Own test",
+   "Has a test in the package (checks_tests.bl)",
+   ""
+  ],
+  [
+   "AddAzimuthResults",
+   "Reading data",
+   "Own test",
+   "Has a test in the package (reading_tests.bl)",
+   ""
+  ],
+  [
+   "PercentageFeatureSet",
+   "Quality checks",
+   "Own test",
+   "Has a test in the package (seurat_reference.bl)",
+   ""
+  ],
+  [
+   "CalculateBarcodeInflections",
+   "Quality checks",
+   "Pass",
+   "Same barcodes and ranks",
+   "test data made for this"
+  ],
+  [
+   "SubsetByBarcodeInflections",
+   "Quality checks",
+   "Own test",
+   "Has a test in the package (tools_tests.bl)",
+   ""
+  ],
+  [
+   "SampleUMI",
+   "Quality checks",
+   "Pass",
+   "All 18,400 counts equal",
+   "test data made for this"
+  ],
+  [
+   "HTODemux",
+   "Quality checks",
+   "Own test",
+   "Has a test in the package (transfer_tests.bl)",
+   ""
+  ],
+  [
+   "MULTIseqDemux",
+   "Quality checks",
+   "Pass",
+   "600 of 600 cells alike",
+   "made-up hashtags, 600 cells"
+  ],
+  [
+   "PercentAbove",
+   "Quality checks",
+   "Own test",
+   "Has a test in the package (tools_tests.bl)",
+   ""
+  ],
+  [
+   "NormalizeData",
+   "Normalising",
+   "Pass",
+   "Largest difference 4e-16 in the genes compared",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "LogNormalize",
+   "Normalising",
+   "Pass",
+   "Largest difference 4e-16 in the genes compared",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "RelativeCounts",
+   "Normalising",
+   "Pass",
+   "Equal to 11 digits or more",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "SCTransform",
+   "Normalising",
+   "Pass",
+   "Compared table by table in the lessons of the Harvard single-cell course; Same 3,000 variable genes; corrected values of a gene equal; dispersions equal to 6 digits; 2,695 of 2,695 spots in the same cluster afterwards",
+   "Harvard course data; mouse brain slice, 2,695 spots"
+  ],
+  [
+   "FetchResiduals",
+   "Normalising",
+   "Pass",
+   "8 genes; largest difference 3.4e-8",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "GetResidual",
+   "Normalising",
+   "Pass",
+   "8 genes; largest difference 3.4e-8",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "NormalizeChiSquared",
+   "Normalising",
+   "Pass",
+   "Difference 0.0",
+   "test data made for this"
+  ],
+  [
+   "ScaleData",
+   "Normalising",
+   "Pass",
+   "Largest difference 4e-16 in the genes compared",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "FastRowScale",
+   "Normalising",
+   "Own test",
+   "Has a test in the package (seurat_more_tests.bl)",
+   ""
+  ],
+  [
+   "FindVariableFeatures",
+   "Choosing genes",
+   "Pass",
+   "The same 2,000 genes in the same order",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "VST",
+   "Choosing genes",
+   "Pass",
+   "The same 2,000 genes in the same order",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "LogVMR",
+   "Choosing genes",
+   "Own test",
+   "Has a test in the package (tools_tests.bl)",
+   ""
+  ],
+  [
+   "ExpMean",
+   "Choosing genes",
+   "Own test",
+   "Has a test in the package (tools_tests.bl)",
+   ""
+  ],
+  [
+   "ExpSD",
+   "Choosing genes",
+   "Pass",
+   "Equal to 15 digits",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "ExpVar",
+   "Choosing genes",
+   "Own test",
+   "Has a test in the package (tools_tests.bl)",
+   ""
+  ],
+  [
+   "SelectIntegrationFeatures",
+   "Choosing genes",
+   "In lessons",
+   "Compared table by table in the lessons of the Harvard single-cell course",
+   "Harvard course data"
+  ],
+  [
+   "SelectIntegrationFeatures5",
+   "Choosing genes",
+   "Own test",
+   "Has a test in the package (seurat_more_tests.bl)",
+   ""
+  ],
+  [
+   "SelectSCTIntegrationFeatures",
+   "Choosing genes",
+   "Own test",
+   "Has a test in the package (seurat_more_tests.bl)",
+   ""
+  ],
+  [
+   "TopFeatures",
+   "Choosing genes",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "TopCells",
+   "Choosing genes",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "CaseMatch",
+   "Choosing genes",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "MetaFeature",
+   "Choosing genes",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "AddModuleScore",
+   "Choosing genes",
+   "Pass",
+   "Equal to 11 digits or more",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "CellCycleScoring",
+   "Choosing genes",
+   "In lessons",
+   "Compared table by table in the lessons of the Harvard single-cell course",
+   "Harvard course data"
+  ],
+  [
+   "VariableFeatures",
+   "Choosing genes",
+   "Pass",
+   "The same 2,000 genes in the same order",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "HVFInfo",
+   "Choosing genes",
+   "Pass",
+   "The same 2,000 genes in the same order",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "RunPCA",
+   "Components",
+   "Pass",
+   "Largest difference 8e-14",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "RunSPCA",
+   "Components",
+   "Pass",
+   "Largest difference 1e-11",
+   "test data made for this"
+  ],
+  [
+   "RunSLSI",
+   "Components",
+   "Pass",
+   "Largest difference 1e-11",
+   "test data made for this"
+  ],
+  [
+   "RunICA",
+   "Components",
+   "Pass",
+   "Largest difference 7e-14",
+   "test data made for this"
+  ],
+  [
+   "RunPLS",
+   "Components",
+   "Pass",
+   "Largest difference 8e-13 over five models",
+   "test data made for this"
+  ],
+  [
+   "RunGraphLaplacian",
+   "Components",
+   "Pass",
+   "Largest difference 7e-14",
+   "test data made for this"
+  ],
+  [
+   "RunLDA",
+   "Components",
+   "Pass",
+   "Largest difference 7e-14",
+   "test data made for this"
+  ],
+  [
+   "ProjectDim",
+   "Components",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "JackStraw",
+   "Components",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "ScoreJackStraw",
+   "Components",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "PCASigGenes",
+   "Components",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "Embeddings",
+   "Components",
+   "Pass",
+   "Within 0.000005 after SCTransform; to 13 digits after NormalizeData on pbmc3k",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "Loadings",
+   "Components",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Stdev",
+   "Components",
+   "Pass",
+   "Within 0.0000003 after SCTransform",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "kernelpls",
+   "Components",
+   "Pass",
+   "Largest difference 8e-13 over five models",
+   "test data made for this"
+  ],
+  [
+   "cppls_ondisk",
+   "Components",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "L2Dim",
+   "Components",
+   "Own test",
+   "Has a test in the package (transfer_tests.bl)",
+   ""
+  ],
+  [
+   "L2CCA",
+   "Components",
+   "In lessons",
+   "Compared table by table in the lessons of the Harvard single-cell course",
+   "Harvard course data"
+  ],
+  [
+   "FindNeighbors",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "2,638 of 2,638 cells in the same cluster",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "FindClusters",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "2,638 of 2,638 cells in the same cluster",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "RunLeiden",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Same group and number for every cell, seeds 1 to 10",
+   "Harvard course data, 29,629 cells"
+  ],
+  [
+   "FindSubCluster",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "RunUMAP",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Difference 0.0",
+   "pbmc3k, 2,638 cells; Harvard course data, 29,629 cells"
+  ],
+  [
+   "RunTSNE",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Difference 0.0 from the same components. A change of 1e-14 in one number moves the map, in Seurat as well",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "BuildClusterTree",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "All 18 branches equal, three ways of measuring",
+   "test data made for this"
+  ],
+  [
+   "ReorderIdent",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Equal; Seurat ignores reverse = TRUE, BioLang does not",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "RenameIdents",
+   "Neighbours, clusters and maps",
+   "Own test",
+   "Has a test in the package (tools_tests.bl)",
+   ""
+  ],
+  [
+   "RegroupIdents",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "TopNeighbors",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "MixingMetric",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "LocalStruct",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "CollapseEmbeddingOutliers",
+   "Neighbours, clusters and maps",
+   "Own test",
+   "Has a test in the package (tools_tests.bl)",
+   ""
+  ],
+  [
+   "CustomDistance",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "Equal to 12 digits",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "FindmmNN",
+   "Neighbours, clusters and maps",
+   "Pass",
+   "All links equal; weights to 1e-15",
+   "test data made for this"
+  ],
+  [
+   "FindsmNN",
+   "Neighbours, clusters and maps",
+   "Own test",
+   "Has a test in the package (transfer_tests.bl)",
+   ""
+  ],
+  [
+   "Distances",
+   "Neighbours, clusters and maps",
+   "Own test",
+   "Has a test in the package (seurat_reference.bl)",
+   ""
+  ],
+  [
+   "Indices",
+   "Neighbours, clusters and maps",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "FindMarkers",
+   "Markers and testing",
+   "Pass",
+   "The same 11,629 markers; p-values equal to 11 digits, fold changes to 5e-14",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "FindAllMarkers",
+   "Markers and testing",
+   "Pass",
+   "The same 11,629 markers; p-values equal to 11 digits, fold changes to 5e-14",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "FindConservedMarkers",
+   "Markers and testing",
+   "In lessons",
+   "Compared table by table in the lessons of the Harvard single-cell course",
+   "Harvard course data"
+  ],
+  [
+   "FoldChange",
+   "Markers and testing",
+   "Own test",
+   "Has a test in the package (seurat_reference.bl)",
+   ""
+  ],
+  [
+   "PrepSCTFindMarkers",
+   "Markers and testing",
+   "Pass",
+   "18,000 of 18,000 counts equal",
+   "test data made for this"
+  ],
+  [
+   "TrajDETest",
+   "Markers and testing",
+   "Differs",
+   "p within 0.012 in a design with one variable; with two, up to 0.16 for genes whose counts lie almost all in one cell",
+   "made-up counts, 400 genes"
+  ],
+  [
+   "AverageExpression",
+   "Markers and testing",
+   "Pass",
+   "Equal to 11 digits or more",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "AggregateExpression",
+   "Markers and testing",
+   "Pass",
+   "Equal to 11 digits or more",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "PseudobulkExpression",
+   "Markers and testing",
+   "Pass",
+   "Equal to 11 digits or more",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "GroupCorrelation",
+   "Markers and testing",
+   "Pass",
+   "220 of 220 genes in the same group; largest difference 6e-16",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "SetQuantile",
+   "Markers and testing",
+   "Pass",
+   "Equal",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "RunCCA",
+   "Joining and mapping",
+   "In lessons",
+   "Compared table by table in the lessons of the Harvard single-cell course",
+   "Harvard course data"
+  ],
+  [
+   "FindIntegrationAnchors",
+   "Joining and mapping",
+   "In lessons",
+   "Compared table by table in the lessons of the Harvard single-cell course",
+   "Harvard course data"
+  ],
+  [
+   "IntegrateData",
+   "Joining and mapping",
+   "In lessons",
+   "Compared table by table in the lessons of the Harvard single-cell course",
+   "Harvard course data"
+  ],
+  [
+   "IntegrateLayers",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 8e-13",
+   "test data made for this"
+  ],
+  [
+   "CCAIntegration",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 8e-13",
+   "test data made for this"
+  ],
+  [
+   "RPCAIntegration",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 8e-13",
+   "test data made for this"
+  ],
+  [
+   "JointPCAIntegration",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 8e-13",
+   "test data made for this"
+  ],
+  [
+   "FastRPCAIntegration",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 7e-15 in the moved cells",
+   "test data made for this"
+  ],
+  [
+   "HarmonyIntegration",
+   "Joining and mapping",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "AnnotateAnchors",
+   "Joining and mapping",
+   "Pass",
+   "1,425 of 1,425 anchors annotated alike",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "PrepSCTIntegration",
+   "Joining and mapping",
+   "In lessons",
+   "Compared table by table in the lessons of the Harvard single-cell course",
+   "Harvard course data"
+  ],
+  [
+   "FindTransferAnchors",
+   "Joining and mapping",
+   "Pass",
+   "483 of 483 pairs, equal scores",
+   "test data made for this"
+  ],
+  [
+   "TransferData",
+   "Joining and mapping",
+   "Pass",
+   "800 of 800 labels; values to 9e-15",
+   "test data made for this"
+  ],
+  [
+   "GetTransferPredictions",
+   "Joining and mapping",
+   "Own test",
+   "Has a test in the package (transfer_tests.bl)",
+   ""
+  ],
+  [
+   "MapQuery",
+   "Joining and mapping",
+   "Pass",
+   "All 800 cells in the same place",
+   "test data made for this"
+  ],
+  [
+   "ProjectUMAP",
+   "Joining and mapping",
+   "Pass",
+   "All 800 cells in the same place",
+   "test data made for this"
+  ],
+  [
+   "MappingScore",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 1e-14",
+   "test data made for this"
+  ],
+  [
+   "ProjectCellEmbeddings",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 2e-13",
+   "test data made for this"
+  ],
+  [
+   "ProjectDimReduc",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 2e-13",
+   "test data made for this"
+  ],
+  [
+   "IntegrateEmbeddings",
+   "Joining and mapping",
+   "Pass",
+   "Largest difference 2e-13",
+   "test data made for this"
+  ],
+  [
+   "FindMultiModalNeighbors",
+   "Several kinds of data",
+   "Pass",
+   "All links equal; weights to 1e-15",
+   "test data made for this"
+  ],
+  [
+   "PredictAssay",
+   "Several kinds of data",
+   "Pass",
+   "800 of 800 labels; values to 9e-15",
+   "test data made for this"
+  ],
+  [
+   "PrepareBridgeReference",
+   "Several kinds of data",
+   "Pass",
+   "Largest difference 7e-12",
+   "test data made for this"
+  ],
+  [
+   "FindBridgeTransferAnchors",
+   "Several kinds of data",
+   "Pass",
+   "4,576 of 4,576 pairs, equal scores",
+   "test data made for this"
+  ],
+  [
+   "FindBridgeIntegrationAnchors",
+   "Several kinds of data",
+   "Pass",
+   "9,152 of 9,152 pairs with the direct method; with \"cca\" Seurat depends on arbitrary signs, so it cannot be compared",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "BridgeCellsRepresentation",
+   "Several kinds of data",
+   "Pass",
+   "Largest difference 7e-12",
+   "test data made for this"
+  ],
+  [
+   "CollapseSpeciesExpressionMatrix",
+   "Several kinds of data",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "CalcPerturbSig",
+   "Knock-out screens",
+   "Own test",
+   "Has a test in the package (seurat_more_tests.bl)",
+   ""
+  ],
+  [
+   "RunMixscape",
+   "Knock-out screens",
+   "Own test",
+   "Has a test in the package (seurat_more_tests.bl)",
+   ""
+  ],
+  [
+   "MixscapeLDA",
+   "Knock-out screens",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "PrepLDA",
+   "Knock-out screens",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "LeverageScore",
+   "Very large data",
+   "Pass",
+   "5e-9 with few cells, where Seurat estimates; 2e-15 with many",
+   "test data made for this"
+  ],
+  [
+   "SketchData",
+   "Very large data",
+   "Pass",
+   "The same cells",
+   "test data made for this"
+  ],
+  [
+   "SketchDataByGroup",
+   "Very large data",
+   "Pass",
+   "The same cells",
+   "test data made for this"
+  ],
+  [
+   "ProjectData",
+   "Very large data",
+   "Pass",
+   "900 of 900 labels",
+   "test data made for this"
+  ],
+  [
+   "TransferSketchLabels",
+   "Very large data",
+   "Pass",
+   "900 of 900 labels",
+   "test data made for this"
+  ],
+  [
+   "UnSketchEmbeddings",
+   "Very large data",
+   "Pass",
+   "Largest difference 2e-12",
+   "test data made for this"
+  ],
+  [
+   "ProjectIntegration",
+   "Very large data",
+   "Pass",
+   "Largest difference 2e-12",
+   "test data made for this"
+  ],
+  [
+   "CountSketch",
+   "Very large data",
+   "Own test",
+   "Has a test in the package (seurat_more_tests.bl)",
+   ""
+  ],
+  [
+   "GaussianSketch",
+   "Very large data",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "GenerateSampleObject",
+   "Very large data",
+   "Pass",
+   "Difference 0.0",
+   "test data made for this"
+  ],
+  [
+   "PrepareSampleObject",
+   "Very large data",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "RowMergeSparseMatrices",
+   "Very large data",
+   "Own test",
+   "Has a test in the package (seurat_reference.bl)",
+   ""
+  ],
+  [
+   "Load10X_Spatial",
+   "Spatial",
+   "Pass",
+   "All 2,695 spots and 32,285 genes read; the values of a gene equal",
+   "mouse brain slice"
+  ],
+  [
+   "LoadXenium",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadVizgen",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadNanostring",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadAkoya",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadHuBMAPCODEX",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadCurioSeeker",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "ReadSlideSeq",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "FilterSlideSeq",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "GetTissueCoordinates",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "FindSpatiallyVariableFeatures",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "RunMoransI",
+   "Spatial",
+   "Differs",
+   "Moran's I equal to 14 digits. The p-value comes from the formula; Seurat shuffles, so its smallest is 0.001",
+   "600 spots, 30 genes"
+  ],
+  [
+   "RunMarkVario",
+   "Spatial",
+   "Pass",
+   "Equal to 12 digits",
+   "600 spots, 30 genes"
+  ],
+  [
+   "BuildNicheAssay",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "LoadAtera",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "ReadAtera",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadAteraMolecules",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadAteraCodewords",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadAteraSegmentations",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "LoadSTARmap",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "ReadAkoya",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "ReadNanostring",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "ReadVitessce",
+   "Spatial",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "ReadVizgen",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "ReadXenium",
+   "Spatial",
+   "Pass",
+   "Counts, names and places equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "Read10X_Coordinates",
+   "Spatial",
+   "Pass",
+   "All spots equal",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "Read10X_Image",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "Read10X_ScaleFactors",
+   "Spatial",
+   "Pass",
+   "Equal",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "Read10X_HD_GeoJson",
+   "Spatial",
+   "Pass",
+   "Outlines and centres equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "Read10X_Segmentations",
+   "Spatial",
+   "Pass",
+   "Outlines and centres equal",
+   "made-up files in the maker's format"
+  ],
+  [
+   "Read10X_probe_metadata",
+   "Spatial",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "GetImage",
+   "Spatial",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Images",
+   "Spatial",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Radius",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "ScaleFactors",
+   "Spatial",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "scalefactors",
+   "Spatial",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "SpatiallyVariableFeatures",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "SVFInfo",
+   "Spatial",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "DimPlot",
+   "Plots of cells",
+   "Picture",
+   "3.6% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "UMAPPlot",
+   "Plots of cells",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "PCAPlot",
+   "Plots of cells",
+   "Picture",
+   "3.9% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "TSNEPlot",
+   "Plots of cells",
+   "Picture",
+   "9.8% of the pixels differ clearly; the map itself moves with the last digit of its input",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "FeaturePlot",
+   "Plots of cells",
+   "Picture",
+   "0.8% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "CellScatter",
+   "Plots of cells",
+   "Picture",
+   "1.5% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "NNPlot",
+   "Plots of cells",
+   "Picture",
+   "1.1% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "ColorDimSplit",
+   "Plots of cells",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "LabelPoints",
+   "Plots of cells",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "LabelClusters",
+   "Plots of cells",
+   "Picture",
+   "1.2% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "SingleDimPlot",
+   "Plots of cells",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "VlnPlot",
+   "Plots of genes",
+   "Picture",
+   "2.9% of the pixels differ clearly; the dots are spread at random",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "RidgePlot",
+   "Plots of genes",
+   "Picture",
+   "4.7% of the pixels differ clearly; letter and line edges",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "DotPlot",
+   "Plots of genes",
+   "Picture",
+   "3.9% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "FeatureScatter",
+   "Plots of genes",
+   "Picture",
+   "1.7% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "DoHeatmap",
+   "Plots of genes",
+   "Picture",
+   "11.1% of the pixels differ clearly; the two pictures show different cells where several share a pixel",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "VariableFeaturePlot",
+   "Plots of genes",
+   "Picture",
+   "6.7% of the pixels differ clearly; names are placed by another rule",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "SingleExIPlot",
+   "Plots of genes",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "SingleCorPlot",
+   "Plots of genes",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "SingleRasterMap",
+   "Plots of genes",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "ElbowPlot",
+   "Plots of components",
+   "Picture",
+   "0.8% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "JackStrawPlot",
+   "Plots of components",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "VizDimLoadings",
+   "Plots of components",
+   "Picture",
+   "6.4% of the pixels differ clearly; letter edges",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "DimHeatmap",
+   "Plots of components",
+   "Picture",
+   "2.2% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "PCHeatmap",
+   "Plots of components",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "SingleImageMap",
+   "Plots of components",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "PlotClusterTree",
+   "Plots of clusters",
+   "Picture",
+   "2.0% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "BarcodeInflectionsPlot",
+   "Plots for quality checks",
+   "Picture",
+   "0.6% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "GroupCorrelationPlot",
+   "Plots for quality checks",
+   "Picture",
+   "0.4% of the pixels differ clearly; edges of dots and letters",
+   "pbmc3k, 2,638 cells"
+  ],
+  [
+   "HTOHeatmap",
+   "Plots for quality checks",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "PlotPerturbScore",
+   "Plots of screens",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "MixscapeHeatmap",
+   "Plots of screens",
+   "Picture",
+   "16.7% of the pixels differ clearly; the cells are thin lines",
+   "made-up screen"
+  ],
+  [
+   "SpatialDimPlot",
+   "Spatial plots",
+   "Picture",
+   "0.5% of the pixels differ clearly",
+   "mouse brain slice"
+  ],
+  [
+   "SpatialFeaturePlot",
+   "Spatial plots",
+   "Picture",
+   "Has a test in the package (fields_of_view.bl); 0.1% of the pixels differ clearly",
+   "mouse brain slice"
+  ],
+  [
+   "SpatialPlot",
+   "Spatial plots",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "ImageDimPlot",
+   "Spatial plots",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "ImageFeaturePlot",
+   "Spatial plots",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "PolyDimPlot",
+   "Spatial plots",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "PolyFeaturePlot",
+   "Spatial plots",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "SingleSpatialPlot",
+   "Spatial plots",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "SingleImagePlot",
+   "Spatial plots",
+   "Own test",
+   "Has a test in the package (fields_of_view.bl)",
+   ""
+  ],
+  [
+   "DiscretePalette",
+   "Colours",
+   "Pass",
+   "Equal",
+   "pbmc_small, 80 cells"
+  ],
+  [
+   "BlackAndWhite",
+   "Colours",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "BlueAndRed",
+   "Colours",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "PurpleAndYellow",
+   "Colours",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "CustomPalette",
+   "Colours",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "BGTextColor",
+   "Colours",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Luminance",
+   "Colours",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Intensity",
+   "Colours",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Cells",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Idents",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Idents<-",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "SetIdent",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "StashIdent",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "WhichCells",
+   "The object",
+   "Own test",
+   "Has a test in the package (marker_tests.bl)",
+   ""
+  ],
+  [
+   "CellsByIdentities",
+   "The object",
+   "Pass",
+   "All 16 groups equal in size",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "SplitObject",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "AddMetaData",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "FetchData",
+   "The object",
+   "Pass",
+   "Equal for 5 genes after SCTransform",
+   "mouse brain slice, 2,695 spots"
+  ],
+  [
+   "GetAssayData",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "SetAssayData",
+   "The object",
+   "Own test",
+   "Has a test in the package (checks_tests.bl)",
+   ""
+  ],
+  [
+   "RenameCells",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "VariableFeatures<-",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Project",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "Reductions",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "CreateDimReducObject",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "CreateCategoryMatrix",
+   "The object",
+   "Pass",
+   "Equal",
+   "test data made for this"
+  ],
+  [
+   "DietSeurat",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "as.Seurat",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "as.SingleCellExperiment",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "as.sparse",
+   "The object",
+   "Own test",
+   "Has a test in the package (checks_tests.bl)",
+   ""
+  ],
+  [
+   "UpdateSeuratObject",
+   "The object",
+   "Not measured",
+   "",
+   ""
+  ],
+  [
+   "RunDiffusionMap",
+   "Not in BioLang yet",
+   "Not in BioLang yet",
+   "",
+   ""
+  ],
+  [
+   "GeneSymbolThesarus",
+   "Not in BioLang yet",
+   "Not in BioLang yet",
+   "",
+   ""
+  ],
+  [
+   "UpdateSymbolList",
+   "Not in BioLang yet",
+   "Not in BioLang yet",
+   "",
+   ""
+  ],
+  [
+   "DEenrichRPlot",
+   "Not in BioLang yet",
+   "Not in BioLang yet",
+   "",
+   ""
+  ],
+  [
+   "PlotAnnotatedHeatmap",
+   "Not in BioLang yet",
+   "Not in BioLang yet",
+   "",
+   ""
+  ]
+ ],
+ "pictures": [
+  {
+   "name": "BarcodeInflectionsPlot",
+   "percent": "0.6",
+   "width": "1420",
+   "height": "700",
+   "data": "2,638 blood cells",
+   "file": "seurat/BarcodeInflectionsPlot.webp"
+  },
+  {
+   "name": "CellScatter",
+   "percent": "1.5",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/CellScatter.webp"
+  },
+  {
+   "name": "DimHeatmap",
+   "percent": "2.2",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/DimHeatmap.webp"
+  },
+  {
+   "name": "DimPlot",
+   "percent": "3.6",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/DimPlot.webp"
+  },
+  {
+   "name": "DoHeatmap",
+   "percent": "11.1",
+   "width": "1620",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/DoHeatmap.webp"
+  },
+  {
+   "name": "DotPlot",
+   "percent": "3.9",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/DotPlot.webp"
+  },
+  {
+   "name": "ElbowPlot",
+   "percent": "0.8",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/ElbowPlot.webp"
+  },
+  {
+   "name": "FeaturePlot-several",
+   "percent": "4.5",
+   "width": "1620",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/FeaturePlot-several.webp"
+  },
+  {
+   "name": "FeaturePlot",
+   "percent": "0.8",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/FeaturePlot.webp"
+  },
+  {
+   "name": "FeatureScatter",
+   "percent": "1.7",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/FeatureScatter.webp"
+  },
+  {
+   "name": "GroupCorrelationPlot",
+   "percent": "0.4",
+   "width": "1420",
+   "height": "700",
+   "data": "2,638 blood cells",
+   "file": "seurat/GroupCorrelationPlot.webp"
+  },
+  {
+   "name": "LabelClusters",
+   "percent": "1.2",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/LabelClusters.webp"
+  },
+  {
+   "name": "NNPlot",
+   "percent": "1.1",
+   "width": "1420",
+   "height": "700",
+   "data": "2,638 blood cells",
+   "file": "seurat/NNPlot.webp"
+  },
+  {
+   "name": "PCAPlot",
+   "percent": "3.9",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/PCAPlot.webp"
+  },
+  {
+   "name": "PlotClusterTree",
+   "percent": "2.0",
+   "width": "1420",
+   "height": "700",
+   "data": "2,638 blood cells",
+   "file": "seurat/PlotClusterTree.webp"
+  },
+  {
+   "name": "RidgePlot",
+   "percent": "4.7",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/RidgePlot.webp"
+  },
+  {
+   "name": "SpatialDimPlot",
+   "percent": "0.5",
+   "width": "1420",
+   "height": "500",
+   "data": "Mouse brain slice",
+   "file": "seurat/SpatialDimPlot.webp"
+  },
+  {
+   "name": "SpatialFeaturePlot",
+   "percent": "0.1",
+   "width": "1420",
+   "height": "500",
+   "data": "Mouse brain slice",
+   "file": "seurat/SpatialFeaturePlot.webp"
+  },
+  {
+   "name": "TSNEPlot",
+   "percent": "9.8",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/TSNEPlot.webp"
+  },
+  {
+   "name": "VariableFeaturePlot",
+   "percent": "6.7",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/VariableFeaturePlot.webp"
+  },
+  {
+   "name": "VizDimLoadings",
+   "percent": "6.4",
+   "width": "1420",
+   "height": "700",
+   "data": "2,638 blood cells",
+   "file": "seurat/VizDimLoadings.webp"
+  },
+  {
+   "name": "VlnPlot-quality",
+   "percent": "9.6",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/VlnPlot-quality.webp"
+  },
+  {
+   "name": "VlnPlot",
+   "percent": "2.9",
+   "width": "1420",
+   "height": "500",
+   "data": "2,638 blood cells",
+   "file": "seurat/VlnPlot.webp"
+  }
+ ]
+}

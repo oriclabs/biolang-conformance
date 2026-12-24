@@ -9,8 +9,7 @@
 | Analysis tasks through 5 SDKs | Biopython or Bioconductor | 14 of 14 in each | The same log |
 | Samples in every language | Biopython and Bioconductor | 359 of 359 runs | [Every sample](https://biolang.dev/docs/examples/sdk-validation.html) |
 | Rosalind problems through the SDKs | Rosalind's published sample answers | 389 of 390 programs | [Masked programs](rosalind-masked.json) |
-| Rosalind problems in JavaScript | Rosalind's published sample answers | 276 of 277 programs | [Masked programs](rosalind-masked.json) |
-| Rosalind problems | Rosalind's published sample answers | 275 of 275 answers; 278 problems run | [Every problem](rosalind.csv) |
+| Rosalind problems | Rosalind's published sample answers | 275 of 275 answers; 278 problems run; JavaScript: 276 of 277 programs | [Every problem](rosalind.csv) |
 | SAM, BAM and CRAM files | The files' own SAM text, and samtools | 145 of 153 valid files | Linux [CSV](formats-linux-x86_64.csv), Windows [CSV](formats-windows-x86_64.csv) |
 | VCF files | The files' own text | 76 of 76 valid files | Linux [CSV](formats-linux-x86_64.csv), Windows [CSV](formats-windows-x86_64.csv) |
 | The same files through every SDK and the browser | The files' own text, samtools and Biopython | 1966 of 2288 readings | Linux [CSV](formats-sdks-linux-x86_64.csv), Windows [CSV](formats-sdks-windows-x86_64.csv) |

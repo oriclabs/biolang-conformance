@@ -40,9 +40,9 @@ for (const version of Object.keys(JSON.parse(readFileSync(join(root, "site/packa
       const [name, lang] = next;
       await page.goto("about:blank");
       await page.goto(`http://127.0.0.1:${server.address().port}/${version}/nist/${name.toLowerCase()}/#${lang}`);
-      const box = page.locator(`.run[data-lang=${lang}]`);
-      await box.locator("button").click();
-      await box.locator("[role=status]", { hasText: /seconds|could not/ }).waitFor({ timeout: 60000 });
+      const box = page.locator(`#${lang} .output`);
+      await page.locator(`#${lang} .go`).click();
+      await box.locator("[role=status]", { hasText: / s$|Failed/ }).waitFor({ timeout: 60000 });
       const got = (await box.locator("code").textContent()).trim(), want = printed[lang === "javascript" ? "browser" : lang][name].trim();
       const a = numbers(got), b = numbers(want);
       ran += 1;
