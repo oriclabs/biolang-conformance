@@ -63,12 +63,35 @@ const opened = () => { const id = location.hash.slice(1); if (choose.has(id)) { 
 addEventListener("hashchange", opened);
 opened();
 
+// Run and Copy lie over the top right corner of a program, as on biolang.dev.
+const corner = (pre) => {
+  const box = document.createElement("div"), buttons = document.createElement("div"), copy = document.createElement("button");
+  box.className = "code";
+  buttons.className = "corner";
+  copy.type = "button";
+  copy.textContent = "Copy";
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = "Copied"; } catch { copy.textContent = "Not copied"; }
+    setTimeout(() => { copy.textContent = "Copy"; }, 1500);
+  });
+  pre.replaceWith(box);
+  buttons.append(copy);
+  box.append(buttons, pre);
+  return buttons;
+};
+const corners = new Map([...document.querySelectorAll(".programs pre:first-of-type")].map((pre) => [pre.parentElement, corner(pre)]));
+
 // The JavaScript and BioLang programs run here, in a worker, with the release's npm package.
 for (const box of document.querySelectorAll(".run")) {
   const { lang, version } = box.dataset;
-  box.innerHTML = `<button type="button">Run</button> <span class="dim" role="status">Runs in your browser with BioLang ${version}, a download of about 5 MB the first time.</span><pre tabindex="0" hidden><code></code></pre>`;
+  box.innerHTML = `<span class="dim" role="status">Runs in your browser with BioLang ${version}, a download of about 5 MB the first time.</span><pre tabindex="0" hidden><code></code></pre>`;
   box.hidden = false;
-  const [run, says, printed] = box.children;
+  const [says, printed] = box.children;
+  const run = document.createElement("button");
+  run.type = "button";
+  run.className = "go";
+  run.textContent = "Run";
+  corners.get(box.parentElement).prepend(run);
   let worker = null;
   const end = (text) => { worker.terminate(); worker = null; run.textContent = "Run"; says.textContent = text; };
   run.addEventListener("click", () => {

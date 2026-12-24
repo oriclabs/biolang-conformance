@@ -38,5 +38,11 @@ footer { border-top: 1px solid var(--bl-border); padding: 1.2rem; text-align: ce
 .hash { overflow-wrap: anywhere; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 1.2rem; border-bottom: 1px solid var(--bl-border); margin-top: 1rem; }
 .tabs button { padding: 0.5rem 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.code { position: relative; }
+.corner { position: absolute; top: 0.5rem; right: 0.5rem; display: flex; }
+.corner button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.7rem; cursor: pointer; color: var(--bl-text); background: var(--bl-panel); border: 1px solid var(--bl-border-strong); border-radius: var(--bl-radius); }
+.corner .go { font-weight: 700; color: var(--bl-panel); background: var(--bl-accent); border-color: var(--bl-accent); border-radius: var(--bl-radius) 0 0 var(--bl-radius); }
+.corner .go + button { border-left: 0; border-radius: 0 var(--bl-radius) var(--bl-radius) 0; }
+@media (max-width: 42rem) { .code pre { padding-top: 3rem; } }
 .run { margin: 0.8rem 0 1.2rem; } .run pre { margin-top: 0.7rem; }
 .tabs button[aria-selected="true"] { border-bottom-color: currentColor; font-weight: 700; }
