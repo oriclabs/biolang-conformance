@@ -1,0 +1,1711 @@
+{
+ "id": "intervals",
+ "area": "File formats",
+ "title": "BED and GFF intervals",
+ "with": "bedtools",
+ "agree": "81 of 81 tests",
+ "rest": "198 more tests not run",
+ "about": "bedtools' own tests of <code>intersect</code>, <code>subtract</code>, <code>merge</code>, <code>closest</code>, <code>flank</code> and <code>genomecov</code>: a command and the output it must give. BioLang can do 81 of the 279. 33 use one function, and 48 take a few lines around it: a filter or a count of the rows it returns, or a run for each strand. The others use an option BioLang has no function for, read BAM or a pipe, or test an error message. For <code>merge</code> only the positions are compared: BioLang also gives the name, score and strand of the first interval, which bedtools leaves out. The <a href=\"/1.10.0/genome/\">human genome</a> page has the same operations on a million real intervals.",
+ "how": "A build that is not released, engine commit bc764e05, on Windows, 24 December 2026.",
+ "failures": [],
+ "links": [
+  [
+   "intervals-windows-x86_64.csv",
+   "Windows CSV"
+  ],
+  [
+   "https://github.com/arq5x/bedtools2/tree/v2.31.1/test",
+   "bedtools' tests"
+  ],
+  [
+   "https://github.com/oriclabs/biolang-conformance/blob/main/formats/intervals.py",
+   "<code>intervals.py</code>"
+  ],
+  [
+   "https://github.com/oriclabs/biolang-conformance/blob/main/formats/intervals.bl",
+   "<code>intervals.bl</code>"
+  ]
+ ],
+ "columns": [
+  "Test",
+  "Command",
+  "BioLang",
+  "Result"
+ ],
+ "rows": [
+  [
+   "intersect intersect.t01",
+   "bedtools intersect -a a.bed -b a.bed",
+   "One function",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t02",
+   "bedtools intersect -a a.bed -b a.bed -v",
+   "One function",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t03",
+   "bedtools intersect -a a.bed -b b.bed -c",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t04",
+   "bedtools intersect -a a.bed -b b.bed -c -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t05",
+   "bedtools intersect -a a.bed -b b.bed -c -s -f 0.1",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t06",
+   "bedtools intersect -a a.bed -b b.bed",
+   "One function",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t07",
+   "bedtools intersect -a a.bed -b b.bed -wa",
+   "One function",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t08",
+   "bedtools intersect -a a.bed -b b.bed -wa -wb",
+   "One function",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t09",
+   "bedtools intersect -a a.bed -b b.bed -wo",
+   "One function",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t10",
+   "bedtools intersect -a a.bed -b b.bed -wao",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t11",
+   "bedtools intersect -a a.bed -b b.bed -wo -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t12",
+   "bedtools intersect -a a.bed -b b.bed -wao -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t43",
+   "bedtools intersect -a bug187_a.bed -b bug187_b.bed -wao",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t52",
+   "bedtools intersect -a x.bed -b y.bed -f 0.2",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t53",
+   "bedtools intersect -a x.bed -b y.bed -f 0.21",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t54",
+   "bedtools intersect -a x.bed -b y.bed -F 0.21 -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t55",
+   "bedtools intersect -a x.bed -b y.bed -f 0.21 -F 0.21 -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t56",
+   "bedtools intersect -a x.bed -b y.bed -f 0.21 -r -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t57",
+   "bedtools intersect -a x.bed -b y.bed -f 0.19 -r -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t58",
+   "bedtools intersect -a x.bed -b y.bed -F 0.50 -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t59",
+   "bedtools intersect -a x.bed -b y.bed -f 0.19 -F 0.21 -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t60",
+   "bedtools intersect -a x.bed -b y.bed -f 0.19 -F 0.21 -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t61",
+   "bedtools intersect -a x.bed -b y.bed -f 0.19 -F 0.50 -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t62",
+   "bedtools intersect -a x.bed -b y.bed -f 0.19 -F 0.51 -wa -wb",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t68",
+   "bedtools intersect -a x.bed -b y.bed -f 0.21 -F 0.21 -wa -wb -e",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t83",
+   "bedtools intersect -wa -a issue-919.bed -b issue-919.region.bed",
+   "One function",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t1",
+   "bedtools subtract -a a.bed -b b.bed",
+   "One function",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t4",
+   "bedtools subtract -a a.bed -b b.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t5",
+   "bedtools subtract -a a.bed -b b.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t6",
+   "bedtools subtract -a a.bed -b b.bed -A",
+   "One function",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t7",
+   "bedtools subtract -a a.bed -b b.bed -A -f 0.5",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t8",
+   "bedtools subtract -a a.bed -b b.bed -A -f 0.1",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t11",
+   "bedtools subtract -a a.bed -b b.bed -sorted",
+   "One function",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t14",
+   "bedtools subtract -a a.bed -b b.bed -s -sorted",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t15",
+   "bedtools subtract -a a.bed -b b.bed -S -sorted",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t16",
+   "bedtools subtract -a a.bed -b b.bed -A  -sorted",
+   "One function",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t17",
+   "bedtools subtract -a a.bed -b b.bed -A -f 0.5  -sorted",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "subtract subtract.t18",
+   "bedtools subtract -a a.bed -b b.bed -A -f 0.1  -sorted",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "merge merge.t1",
+   "bedtools merge -i a.bed",
+   "One function",
+   "Pass"
+  ],
+  [
+   "merge merge.t14",
+   "bedtools merge -i a.gff",
+   "One function",
+   "Pass"
+  ],
+  [
+   "merge merge.t15",
+   "bedtools merge -i mixedStrands.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "merge merge.t16",
+   "bedtools merge -i mixedStrands.bed -S +",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "merge merge.t17",
+   "bedtools merge -i mixedStrands.bed -S -",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "merge merge.t20",
+   "bedtools merge -i b.bed",
+   "One function",
+   "Pass"
+  ],
+  [
+   "merge merge.t21",
+   "bedtools merge -i a.full.bed",
+   "One function",
+   "Pass"
+  ],
+  [
+   "merge merge.t43",
+   "bedtools merge -i expFormat.bed",
+   "One function",
+   "Pass"
+  ],
+  [
+   "merge merge.t48",
+   "bedtools merge -i bug254_d.bed -s -d 200",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "merge merge.t49",
+   "bedtools merge -i bug254_e.bed -s -d 200",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t1",
+   "bedtools closest -a a.bed -b b.bed -d",
+   "One function",
+   "Pass"
+  ],
+  [
+   "closest closest.t2",
+   "bedtools closest -a b.bed -b a.bed -d",
+   "One function",
+   "Pass"
+  ],
+  [
+   "closest closest.t3",
+   "bedtools closest -a a.bed -b b-one-bp-closer.bed -d",
+   "One function",
+   "Pass"
+  ],
+  [
+   "closest closest.t4",
+   "bedtools closest -a b-one-bp-closer.bed -b a.bed -d",
+   "One function",
+   "Pass"
+  ],
+  [
+   "closest closest.t5",
+   "bedtools closest -a a.names.bed -b b.names.bed -d",
+   "One function",
+   "Pass"
+  ],
+  [
+   "closest closest.t7",
+   "bedtools closest -a strand-test-a.bed -b strand-test-b.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t8",
+   "bedtools closest -a strand-test-a.bed -b strand-test-b.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t20",
+   "bedtools closest -a mq1.bed -b mdb1.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t21",
+   "bedtools closest -a mq1.bed -b mdb1.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t49",
+   "bedtools closest -a a2.bed -b b2.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t50",
+   "bedtools closest -a a2.bed -b b2.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t52",
+   "bedtools closest -a strand-test-c.bed -b strand-test-d.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t53",
+   "bedtools closest -a strand-test-c.bed -b strand-test-d.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t60",
+   "bedtools closest -a bug281_a.medium.bed -b bug281_b.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t61",
+   "bedtools closest -a bug281_a.medium.bed -b bug281_b.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t62",
+   "bedtools closest -a bug281_a.flip.medium.bed -b bug281_b.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t63",
+   "bedtools closest -a bug281_a.flip.medium.bed -b bug281_b.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t64",
+   "bedtools closest -a bug281_a.medium.bed -b bug281_b.flip.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t65",
+   "bedtools closest -a bug281_a.medium.bed -b bug281_b.flip.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t66",
+   "bedtools closest -a bug281_a.flip.medium.bed -b bug281_b.flip.bed -s",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "closest closest.t67",
+   "bedtools closest -a bug281_a.flip.medium.bed -b bug281_b.flip.bed -S",
+   "A function and a few lines",
+   "Pass"
+  ],
+  [
+   "flank flank.t1",
+   "bedtools flank -i a.bed -b 5 -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t2",
+   "bedtools flank -i a.bed -l 5 -r 5 -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t3",
+   "bedtools flank -i a.bed -l 5 -r 0 -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t4",
+   "bedtools flank -i a.bed -l 0 -r 5 -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t5",
+   "bedtools flank -i a.bed -l 5 -r 0 -s -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t6",
+   "bedtools flank -i a.bed -l 0 -r 5 -s -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t7",
+   "bedtools flank -i a.bed -b 5 -s -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t8",
+   "bedtools flank -i a.bed -b 200 -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t9",
+   "bedtools flank -i a.bed -l 0 -r 1000 -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t10",
+   "bedtools flank -i a.bed -b 2000 -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "flank flank.t11",
+   "bedtools flank -i a.bed -b 2000 -s -g tiny.genome",
+   "One function",
+   "Pass"
+  ],
+  [
+   "genomecov genomecov.t12",
+   "bedtools genomecov -i y.bed -g genome.txt -bg",
+   "One function",
+   "Pass"
+  ],
+  [
+   "intersect intersect.t13",
+   "cat a.bed | bedtools intersect -a - -b b.bed",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t14",
+   "cat a.bed | bedtools intersect -a stdin -b b.bed",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t15",
+   "cat b.bed | bedtools intersect -a a.bed -b -",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t16",
+   "cat b.bed | bedtools intersect -a a.bed -b stdin",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t17",
+   "bedtools intersect -abam three_blocks.bam -b three_blocks_nomatch.bed | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t18",
+   "bedtools intersect -abam three_blocks.bam -b three_blocks_nomatch.bed -split | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t19",
+   "bedtools intersect -abam three_blocks.bam -b three_blocks_match.bed -split | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t20",
+   "bedtools intersect -abam three_blocks.bam -b three_blocks_match.bed -split -s | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t21",
+   "bedtools intersect -abam three_blocks.bam -b three_blocks_match_1bp.bed -split | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t22",
+   "bedtools intersect -abam three_blocks.bam -b three_blocks_match_1bp.bed -split -f 0.1 | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t22.a",
+   "bedtools intersect -a three_blocks_match.bed -b d.bed -split -wo",
+   "",
+   "Not run: no function for -split -wo"
+  ],
+  [
+   "intersect intersect.t22.b",
+   "bedtools intersect -a three_blocks_match.bam -b d.bed -split -wo -bed",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.c",
+   "bedtools intersect -a three_blocks_match.bed -b two_blocks_partial.bed -split -wo",
+   "",
+   "Not run: no function for -split -wo"
+  ],
+  [
+   "intersect intersect.t22.d",
+   "bedtools intersect -a three_blocks_match.bam -b two_blocks_partial.bed -split -wo -bed",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.e",
+   "bedtools intersect -a three_blocks_match.bed -b three_blocks_nomatch.bed -split -wo",
+   "",
+   "Not run: no function for -split -wo"
+  ],
+  [
+   "intersect intersect.t22.f",
+   "bedtools intersect -a three_blocks_match.bam -b three_blocks_nomatch.bed -split -wo -bed",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.g",
+   "bedtools intersect -a bug150_a.bed -b bug150_b.bed -s -split -wo",
+   "",
+   "Not run: no function for -s -split -wo"
+  ],
+  [
+   "intersect intersect.t22.h",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.5 -bed -split -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.i",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.5 -bed -split -u",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.j",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.7 -bed -split -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.j",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.7 -bed -split -wao",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.k",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.7 -bed -split -u",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.l",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.5 -bed -split -wo -r",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.m",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.1 -bed -split -r -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.n",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -F 0.5 -bed -split -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.o",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -F 0.31 -bed -split -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.p",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -F 0.30 -bed -split -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.q",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -F 0.20 -bed -split -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.r",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -F 0.10 -bed -split -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.s",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.5 -bed -split -wo -s",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.t",
+   "bedtools intersect -a split.issue750.bam -b exons.issue750.bed  -f 0.5 -bed -split -wo -S",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t22.u",
+   "bedtools intersect -a issue_773_b.bed -b issue_773_y.bed  -f 0.5 -split -wo",
+   "",
+   "Not run: no function for -f -split -wo"
+  ],
+  [
+   "intersect intersect.t22.v",
+   "bedtools intersect -a issue_773_b.bed -b issue_773_y.bed  -f 0.6 -split -wo",
+   "",
+   "Not run: no function for -f -split -wo"
+  ],
+  [
+   "intersect intersect.t22.w",
+   "bedtools intersect -a issue_773_b.bed -b issue_773_y.bed  -f 0.6 -split -wao",
+   "",
+   "Not run: no function for -f -split -wao"
+  ],
+  [
+   "intersect intersect.t23",
+   "$htsutil samtobam mapped_and_unmapped.sam | bedtools intersect -abam - -b a.bed | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t24",
+   "$htsutil samtobam mapped_and_unmapped.sam | bedtools intersect -abam - -b a.bed -v | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t25",
+   "bedtools intersect -abam one_block.bam -b c.bed -c -bed",
+   "",
+   "Not run: no function for -abam -bed -c"
+  ],
+  [
+   "intersect intersect.t26",
+   "bedtools intersect -abam one_block.bam -b c.bed -wo -bed",
+   "",
+   "Not run: no function for -abam -bed -wo"
+  ],
+  [
+   "intersect intersect.t27",
+   "bedtools intersect -abam one_block.bam -b c.bed -wo -bed",
+   "",
+   "Not run: no function for -abam -bed -wo"
+  ],
+  [
+   "intersect intersect.t28",
+   "bedtools intersect -a bed3.bed -b bed3.bed -wa -wb | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t29",
+   "bedtools intersect -a bed4.bed -b bed3.bed -wa -wb | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t30",
+   "bedtools intersect -a bed5.bed -b bed3.bed -wa -wb | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t31",
+   "bedtools intersect -a bed6.bed -b bed3.bed -wa -wb | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t32",
+   "bedtools intersect -a bed6.strand.bed -b bed3.bed -wa -wb | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t33",
+   "bedtools intersect -a bedplus.bed -b bed3.bed -wa -wb | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t34",
+   "bedtools intersect -a bed6.bed -b bed6.strand.bed -wa -wb | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t35",
+   "bedtools intersect -a bed6.strand.bed -b bed6.strand2.bed -wa -wb -s | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t36",
+   "bedtools intersect -a bed6.strand.bed -b bed6.strand2.bed -wa -wb -S | cat -t",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t37",
+   "bedtools intersect -a a.bed -b a.bam",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t38",
+   "bedtools intersect -wao  -f 1 -split -a splitBug155_a.bed -b splitBug155_b.bed",
+   "",
+   "Not run: no function for -f -split -wao"
+  ],
+  [
+   "intersect intersect.t39",
+   "bedtools intersect -a a.bed -b b.bed -f 0.0 2>&1 > /dev/null | cat - |  tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t40",
+   "bedtools intersect -a a.bed -b b.bed -f 1.00001 2>&1 > /dev/null | cat - |  tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t41",
+   "bedtools intersect -a bug167_strandSweep.bed -b bug167_strandSweep.bed -sorted -s -wa -wb | wc -l | sed 's/^[ \\t]*//'",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t42",
+   "bedtools intersect -a bug167_strandSweep.bed -b bug167_strandSweep.bed -sorted -S -wa -wb | wc -l | sed 's/^[ \\t]*//'",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t44",
+   "bedtools intersect -a nonamecheck_a.bed -b nonamecheck_b.bed 2>&1 > /dev/null | cat - | head -2",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t45",
+   "bedtools intersect -a nonamecheck_a.bed -b nonamecheck_b.bed -sorted 2>&1 > /dev/null | cat - | head -2",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t46",
+   "bedtools intersect -a nonamecheck_a.bed -b nonamecheck_b.bed -sorted -nonamecheck 2>&1 > /dev/null | cat -",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t47",
+   "bedtools intersect -a bug223_sv1_a.vcf -b bug223_sv1_b.vcf | cut -f1-6",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t48",
+   "bedtools intersect -a bug223_d.vcf -b bug223_d.vcf | cut -f1-6",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t49",
+   "bedtools intersect -a bug223_e.vcf -b bug223_e.vcf | cut -f1-6",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t50",
+   "bedtools intersect -a bug223_f.vcf -b bug223_f.vcf | cut -f1-6",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t51",
+   "bedtools intersect -a bug44_a.vcf.gz -b bug44_b.bed -wa -wb",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t63",
+   "bedtools intersect -a x.bam -b y.bed -f 0.21 -F 0.21 -wa | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t64",
+   "bedtools intersect -a x.bam -b y.bed -f 0.19 -F 0.21 -wa | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t65",
+   "bedtools intersect -a x.bam -b y.bed -f 0.19 -F 0.21 -wa | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t66",
+   "bedtools intersect -a x.bam -b y.bed -f 0.19 -F 0.50 -wa | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t67",
+   "bedtools intersect -a x.bam -b y.bed -f 0.19 -F 0.51 -wa | $htsutil viewbamrecords",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "intersect intersect.t69",
+   "bedtools intersect  -a blocks.bed12 -b blocks.bed12 -split",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t70",
+   "bedtools intersect -a a.issue311.bed -b b.issue311.vcf -wb",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t71",
+   "bedtools intersect -a a.issue311.bed -b b.issue311.gff -wb",
+   "",
+   "Not run: no function for -wb"
+  ],
+  [
+   "intersect intersect.t72",
+   "bedtools intersect -a <(echo -e  \"1\\t.\\t.\\t10\\t20\\t.\\t-\\t.\\t.\") -b <(echo -e  \"1\\t15\\t25\")",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t73",
+   "bedtools intersect -a <(echo -e  \"1\\t15\\t25\") -b <(echo -e  \"1\\t.\\t.\\t10\\t20\\t.\\t-\\t.\\t.\")",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t74",
+   "bedtools intersect -a <(echo -e  \"1\\t.\\t.\\t15\\t25\\t.\\t-\\t.\\t.\") -b <(echo -e  \"1\\t10\\t20\")",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t75",
+   "bedtools intersect  -a <(echo -e  \"1\\t15\\t25\") -b <(echo -e  \"1\\t.\\t.\\t10\\t20\\t.\\t-\\t.\\t.\")",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t76",
+   "bedtools intersect -a <(echo -e  \"1\\t.\\t.\\t15\\t20\\t.\\t-\\t.\\t.\") -b <(echo -e  \"1\\t10\\t25\")",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t77",
+   "bedtools intersect -a <(echo -e \"1\\t15\\t20\") -b <(echo -e \"1\\t.\\t.\\t10\\t25\\t.\\t-\\t.\\t.\")",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t78",
+   "bedtools intersect -a <(echo -e \"1\\t.\\t.\\t10\\t25\\t.\\t-\\t.\\t.\") -b <(echo -e \"1\\t15\\t20\")",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t79",
+   "bedtools intersect -a <(echo -e \"1\\t10\\t25\") -b <(echo -e \"1\\t.\\t.\\t15\\t20\\t.\\t-\\t.\\t.\")",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t80",
+   "bedtools intersect -a jim.vcf -b jim.bed -wo",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t81",
+   "bedtools intersect -a a -b b",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "intersect intersect.t82",
+   "bedtools intersect -a a -b b",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "subtract subtract.t2",
+   "bedtools subtract -a a.bed -b b.bed -f 0.5",
+   "",
+   "Not run: no function for -f"
+  ],
+  [
+   "subtract subtract.t3",
+   "bedtools subtract -a a.bed -b b.bed -f 0.1",
+   "",
+   "Not run: no function for -f"
+  ],
+  [
+   "subtract subtract.t9",
+   "bedtools subtract -a c.bed -b d.bed -N -f 0.4",
+   "",
+   "Not run: no function for -N -f"
+  ],
+  [
+   "subtract subtract.t10",
+   "bedtools subtract -a c.bed -b d.bed -N -f 0.39",
+   "",
+   "Not run: no function for -N -f"
+  ],
+  [
+   "subtract subtract.t12",
+   "bedtools subtract -a a.bed -b b.bed -f 0.5  -sorted",
+   "",
+   "Not run: no function for -f"
+  ],
+  [
+   "subtract subtract.t13",
+   "bedtools subtract -a a.bed -b b.bed -f 0.1  -sorted",
+   "",
+   "Not run: no function for -f"
+  ],
+  [
+   "subtract subtract.t19",
+   "bedtools subtract -a a.bed -b b.bed b2.bed",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "subtract subtract.t20",
+   "bedtools subtract -a a.bed -b b.bed b2.bed -f 0.8",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "subtract subtract.t21",
+   "bedtools subtract -a a.bed -b b.bed b2.bed -f 0.6 -N",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "merge merge.t2",
+   "bedtools merge -i a.bed -n 2>&1 > /dev/null | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t3",
+   "bedtools merge -i a.bed -c 1 -o count",
+   "",
+   "Not run: no function for -c -o"
+  ],
+  [
+   "merge merge.t4",
+   "bedtools merge -i a.bed -nms 2>&1 > /dev/null  | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t5",
+   "bedtools merge -i a.names.bed -c 4 -o collapse",
+   "",
+   "Not run: no function for -c -o"
+  ],
+  [
+   "merge merge.t6",
+   "bedtools merge -i a.full.bed -c 4,5  -o collapse,sum",
+   "",
+   "Not run: no function for -c -o"
+  ],
+  [
+   "merge merge.t7",
+   "bedtools merge -i a.full.bed -c 5 -o count,sum",
+   "",
+   "Not run: no function for -c -o"
+  ],
+  [
+   "merge merge.t8",
+   "bedtools merge -i a.full.bed -c 4,5,4 -o collapse,sum,count",
+   "",
+   "Not run: no function for -c -o"
+  ],
+  [
+   "merge merge.t9a",
+   "bedtools merge -i a.full.bed -s -c 4,5,6 -o collapse,sum,count",
+   "",
+   "Not run: no function for -c -o -s"
+  ],
+  [
+   "merge merge.t9b",
+   "bedtools merge -i a.full.bed -s -c 4,5,6 -o collapse,sum,collapse",
+   "",
+   "Not run: no function for -c -o -s"
+  ],
+  [
+   "merge merge.t10",
+   "bedtools merge -i a.names.bed -delim \"|\" -c 4 -o collapse",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t11",
+   "bedtools merge -i $VCF_FILE -s 2>&1 > /dev/null | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t12",
+   "#bedtools merge -i fullFields.bam -c 12 -o sum 2>&1 > /dev/null | head -3 | tail -1 > obs ; bedtools merge -i testA.vcf",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t18",
+   "bedtools merge -i mixedStrands.bed -S . -c 6 -o distinct 2>&1 > /dev/null | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t19",
+   "bedtools merge -i unsorted.bed 2>&1 > /dev/null | tail -2",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t22",
+   "bedtools merge -i precisionTest.bed -c 5 -o mean",
+   "",
+   "Not run: no function for -c -o"
+  ],
+  [
+   "merge merge.t23a",
+   "bedtools merge -i a.names.bed -c 4 -o sum 2>&1 > obsOut | cat - > obsErr",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t23b",
+   "",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t24",
+   "bedtools merge -i fullFields.bam -c 1 -o collapse",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t25",
+   "bedtools merge -i fullFields.bam -c 2 -o collapse 2>&1 > /dev/null | head -3 | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t26",
+   "bedtools merge -i fullFields.bam -c 3 -o collapse",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t27",
+   "bedtools merge -i fullFields.bam -c 4 -o mean",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t28",
+   "bedtools merge -i fullFields.bam -c 5 -o mean",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t29",
+   "bedtools merge -i fullFields.bam -c 6 -o collapse",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t30",
+   "bedtools merge -i fullFields.bam -c 7 -o collapse",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t31",
+   "bedtools merge -i fullFields.bam -c 8 -o mean",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t32",
+   "bedtools merge -i fullFields.bam -c 9 -o mean",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t33",
+   "bedtools merge -i fullFields.bam -c 10 -o collapse",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t34",
+   "bedtools merge -i fullFields.bam -c 11 -o collapse",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t35",
+   "bedtools merge -i fullFields.bam -c 12 -o sum 2>&1 > /dev/null | head -3 | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t36",
+   "bedtools merge -i a.full.bam  -c 7 -o collapse",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t37",
+   "bedtools merge -i a.bed -iobuf 2>&1 > /dev/null |  tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t38",
+   "bedtools merge -i a.bed -iobuf 20L 2>&1 > /dev/null | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t39",
+   "bedtools merge -i a.bed -iobuf 7 2>&1 > /dev/null | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t40",
+   "bedtools merge -i a.bed -iobuf beerM 2>&1 > /dev/null | tail -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t41",
+   "bedtools merge -i a.bed -iobuf 128M",
+   "",
+   "Not run: no function for -iobuf"
+  ],
+  [
+   "merge merge.t42",
+   "bedtools merge -i a.bed -iobuf 8192",
+   "",
+   "Not run: no function for -iobuf"
+  ],
+  [
+   "merge merge.t44a",
+   "bedtools merge -i vcfSVtest.vcf",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t44b",
+   "bedtools merge -i vcfSVtest.2.vcf",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "merge merge.t45",
+   "cat a.bed | bedtools merge",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "merge merge.t46",
+   "bedtools merge -i precisionTest2.bed -c 8 -o sum",
+   "",
+   "Not run: no function for -c -o"
+  ],
+  [
+   "merge merge.t47",
+   "bedtools merge -i precisionTest2.bed -c 8 -o sum -prec 5",
+   "",
+   "Not run: no function for -c -o -prec"
+  ],
+  [
+   "merge merge.t50",
+   "bedtools merge -i chained.bed.gz",
+   "",
+   "Not run: reads BAM, VCF or a compressed file here"
+  ],
+  [
+   "closest closest.t6",
+   "bedtools closest -a a.names.bed -b b.names.bed -d -N",
+   "",
+   "Not run: no function for -N -d"
+  ],
+  [
+   "closest closest.t9",
+   "bedtools closest -a close-a.bed -b close-b.bed",
+   "",
+   "Not run: no function for it"
+  ],
+  [
+   "closest closest.t10",
+   "bedtools closest -a close-a.bed -b close-b.bed -t first",
+   "",
+   "Not run: no function for -t"
+  ],
+  [
+   "closest closest.t11",
+   "bedtools closest -a close-a.bed -b close-b.bed -t last",
+   "",
+   "Not run: no function for -t"
+  ],
+  [
+   "closest closest.t13",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed mdb3.bed",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t14",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed mdb3.bed -names a b c",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t15",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed mdb3.bed -filenames",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t16",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed mdb3.bed -mdb all",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t17",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed -t all",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t18",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed -mdb all -t first",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t19",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed -mdb all -t last",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t22",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed -t all -mdb all -s",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t23",
+   "bedtools closest -a mq1.bed -b mdb1.bed mdb2.bed -t all -mdb all -S",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t24",
+   "bedtools closest -a d_q1.bed -b d_d1F.bed -D ref",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t25",
+   "bedtools closest -a d_q1.bed -b d_d1F.bed -D a",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t26",
+   "bedtools closest -a d_q1.bed -b d_d1F.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t27",
+   "bedtools closest -a d_q1.bed -b d_d1R.bed -D ref",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t28",
+   "bedtools closest -a d_q1.bed -b d_d1R.bed -D a",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t29",
+   "bedtools closest -a d_q1.bed -b d_d1R.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t30",
+   "bedtools closest -a d_q2.bed -b d_d1F.bed -D ref",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t31",
+   "bedtools closest -a d_q2.bed -b d_d1F.bed -D a",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t32",
+   "bedtools closest -a d_q2.bed -b d_d1F.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t33",
+   "bedtools closest -a d_q2.bed -b d_d1R.bed -D ref",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t34",
+   "bedtools closest -a d_q2.bed -b d_d1R.bed -D a",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t35",
+   "bedtools closest -a d_q2.bed -b d_d1R.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t36",
+   "bedtools closest -a d_q1.bed -b d_d2F.bed -D ref",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t37",
+   "bedtools closest -a d_q1.bed -b d_d2F.bed -D a",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t38",
+   "bedtools closest -a d_q1.bed -b d_d2F.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t39",
+   "bedtools closest -a d_q1.bed -b d_d2R.bed -D ref",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t40",
+   "bedtools closest -a d_q1.bed -b d_d2R.bed -D a",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t41",
+   "bedtools closest -a d_q1.bed -b d_d2R.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t42",
+   "bedtools closest -a d_q2.bed -b d_d2F.bed -D ref",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t43",
+   "bedtools closest -a d_q2.bed -b d_d2F.bed -D a",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t44",
+   "bedtools closest -a d_q2.bed -b d_d2F.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t45",
+   "bedtools closest -a d_q2.bed -b d_d2R.bed -D ref",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t46",
+   "bedtools closest -a d_q2.bed -b d_d2R.bed -D a",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t47",
+   "bedtools closest -a d_q2.bed -b d_d2R.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t48",
+   "bedtools closest -a a2.bed -b b2.bed",
+   "",
+   "Not run: no function for it"
+  ],
+  [
+   "closest closest.t51",
+   "bedtools closest -a d_q2.bed -b d_d2R.bed -D b",
+   "",
+   "Not run: no function for -D"
+  ],
+  [
+   "closest closest.t54",
+   "bedtools closest -a d.bed -b d_iu.bed -D ref -iu",
+   "",
+   "Not run: no function for -D -iu"
+  ],
+  [
+   "closest closest.t55",
+   "bedtools closest -a d.bed -b d_id.bed -D ref -id",
+   "",
+   "Not run: no function for -D -id"
+  ],
+  [
+   "closest closest.t56",
+   "bedtools closest -a bug157_a.bed -b bug157_b.bed",
+   "",
+   "Not run: no function for it"
+  ],
+  [
+   "closest closest.t57",
+   "bedtools closest -a bug157_a.bed -b bug157_b.bed -D ref -iu",
+   "",
+   "Not run: no function for -D -iu"
+  ],
+  [
+   "closest closest.t58",
+   "bedtools closest -a bug157_a.bed -b bug157_b.bed -D ref -id",
+   "",
+   "Not run: no function for -D -id"
+  ],
+  [
+   "closest closest.t59",
+   "bedtools closest -a a.bed -b b.bed -header",
+   "",
+   "Not run: no function for -header"
+  ],
+  [
+   "closest closest.t68",
+   "bedtools closest -a null_a.bed -b null_b.bed null_c.bed -names b c",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t69",
+   "bedtools closest -a dmr.bed -b islands.bed tfbs.bed shores.bed -filenames -d -mdb all",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t70",
+   "bedtools closest -a dmr.bed -b islands.2.bed tfbs.bed shores.bed -filenames -d -mdb all",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "closest closest.t71",
+   "bedtools closest -a dmr.bed -b islands.2.bed tfbs.bed shores.bed -filenames -d -mdb each",
+   "",
+   "Not run: several files at once"
+  ],
+  [
+   "genomecov genomecov.t1",
+   "bedtools genomecov -ibam three_blocks.bam -bg",
+   "",
+   "Not run: no function for -bg -ibam"
+  ],
+  [
+   "genomecov genomecov.t2",
+   "bedtools genomecov -ibam three_blocks.bam -bg -split",
+   "",
+   "Not run: no function for -bg -ibam -split"
+  ],
+  [
+   "genomecov genomecov.t3",
+   "bedtools genomecov -ibam three_blocks.bam -bga -split",
+   "",
+   "Not run: no function for -bga -ibam -split"
+  ],
+  [
+   "genomecov genomecov.t4",
+   "cat merged.bam | bedtools genomecov -ibam - -bga",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "genomecov genomecov.t5",
+   "bedtools genomecov -ibam merged.bam -bga -split",
+   "",
+   "Not run: no function for -bga -ibam -split"
+  ],
+  [
+   "genomecov genomecov.t6",
+   "bedtools genomecov -ibam three_blocks.bam -dz -split",
+   "",
+   "Not run: no function for -dz -ibam -split"
+  ],
+  [
+   "genomecov genomecov.t7",
+   "bedtools genomecov -ibam sam-w-del.bam -bg",
+   "",
+   "Not run: no function for -bg -ibam"
+  ],
+  [
+   "genomecov genomecov.t8",
+   "bedtools genomecov -ibam y.bam",
+   "",
+   "Not run: no function for -ibam"
+  ],
+  [
+   "genomecov genomecov.t9",
+   "bedtools genomecov -ibam y.bam -bg",
+   "",
+   "Not run: no function for -bg -ibam"
+  ],
+  [
+   "genomecov genomecov.t10",
+   "bedtools genomecov -ibam y.bam -bga",
+   "",
+   "Not run: no function for -bga -ibam"
+  ],
+  [
+   "genomecov genomecov.t11",
+   "bedtools genomecov -i y.bed -g genome.txt",
+   "",
+   "Not run: no function for it"
+  ],
+  [
+   "genomecov genomecov.t13",
+   "bedtools genomecov -i y.bed -g genome.txt -bga",
+   "",
+   "Not run: no function for -bga"
+  ],
+  [
+   "genomecov genomecov.t14",
+   "bedtools genomecov -ibam pair-chip.bam -bg -pc",
+   "",
+   "Not run: no function for -bg -ibam -pc"
+  ],
+  [
+   "genomecov genomecov.t15",
+   "bedtools genomecov -ibam chip.bam -bg -fs 100",
+   "",
+   "Not run: no function for -bg -fs -ibam"
+  ],
+  [
+   "genomecov genomecov.t16",
+   "bedtools genomecov -ibam empty.bam",
+   "",
+   "Not run: no function for -ibam"
+  ],
+  [
+   "genomecov genomecov.t17",
+   "CRAM_REFERENCE=test_ref.fa bedtools genomecov -ibam empty.cram",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ],
+  [
+   "genomecov genomecov.t18",
+   "bedtools genomecov -d -ibam deep.sam | head -1",
+   "",
+   "Not run: reads from a pipe, or tests an error message"
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+name	percent	width	height	data
+BarcodeInflectionsPlot	0.6	1420	700	2,638 blood cells
+CellScatter	1.5	1420	500	2,638 blood cells
+DimHeatmap	2.2	1420	500	2,638 blood cells
+DimPlot	3.6	1420	500	2,638 blood cells
+DoHeatmap	11.1	1620	500	2,638 blood cells
+DotPlot	3.9	1420	500	2,638 blood cells
+ElbowPlot	0.8	1420	500	2,638 blood cells
+FeaturePlot-several	4.5	1620	500	2,638 blood cells
+FeaturePlot	0.8	1420	500	2,638 blood cells
+FeatureScatter	1.7	1420	500	2,638 blood cells
+GroupCorrelationPlot	0.4	1420	700	2,638 blood cells
+LabelClusters	1.2	1420	500	2,638 blood cells
+NNPlot	1.1	1420	700	2,638 blood cells
+PCAPlot	3.9	1420	500	2,638 blood cells
+PlotClusterTree	2.0	1420	700	2,638 blood cells
+RidgePlot	4.7	1420	500	2,638 blood cells
+SpatialDimPlot	0.5	1420	500	Mouse brain slice
+SpatialFeaturePlot	0.1	1420	500	Mouse brain slice
+TSNEPlot	9.8	1420	500	2,638 blood cells
+VariableFeaturePlot	6.7	1420	500	2,638 blood cells
+VizDimLoadings	6.4	1420	700	2,638 blood cells
+VlnPlot-quality	9.6	1420	500	2,638 blood cells
+VlnPlot	2.9	1420	500	2,638 blood cells

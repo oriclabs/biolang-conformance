@@ -1,0 +1,14 @@
+{
+ "draft": {
+  "name": "1.10",
+  "commit": "bc764e05",
+  "date": "2026-12-24",
+  "prints": "1.9.2"
+ },
+ "untested": [],
+ "changes": {
+  "sequence-files": "1.10 can read FASTQ sequences wrapped over several lines, and leaves lower-case letters as they are when asked with <code>{case: \"keep\"}</code>. The files were read with that option, which 1.9.2 does not have.",
+  "intervals": "Two of the fixes are options that 1.9.2 does not have: <code>closest</code> counts as bedtools does with <code>{distance: \"bedtools\"}</code>, and <code>flank</code> takes the sizes of the chromosomes. The {added} tests that were not run on 1.9.2 are not a change in BioLang: the script now also tries options that take a few lines around a function. The released 1.9.2 passes these {added} too, on Windows: <a href=\"/1.10.0/intervals-1.9.2-same-tests-windows-x86_64.csv\">its results</a>.",
+  "genome": "The indels were counted with <code>{indels: \"bcftools\"}</code>, an option that 1.9.2 does not have. It files a replacement such as AC by T under other. Without it 1.10 counts them as 1.9.2 does."
+ }
+}

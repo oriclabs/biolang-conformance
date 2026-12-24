@@ -3,7 +3,10 @@
 // the newest one also as the front page, and a page for each suite. It gets the
 // npm packages in packages.json for the Run buttons.
 //
-//   node site/build.mjs [folder]      default: site/dist
+//   node site/build.mjs [folder] [--drafts]      default: site/dist
+//
+// Results whose summary.json says "draft" are of a version that is not released.
+// They are built only with --drafts, never for the published site.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -62,7 +65,9 @@ function release(version) {
   const runs = Object.entries(PLATFORMS).map(([id, name]) => ({ id, name, file: join(folder, `nist-${id}.json`) }))
     .filter((r) => existsSync(r.file)).map((r) => ({ ...r, report: read(r.file) }));
   if (!runs.length) throw new Error(`no NIST results for ${version}`);
-  same([version, ...runs.map((r) => r.report.biolang)], "version");
+  const summary = read(join(folder, "summary.json")), { draft } = summary;
+  // A build before a release still prints the number of the last one: a draft says which.
+  same([draft ? draft.prints : version, ...runs.map((r) => r.report.biolang)], "version");
   // One dataset with its report from each platform.
   const datasets = runs[0].report.datasets.map((d, i) => {
     const all = runs.map((r) => r.report.datasets[i]);
@@ -75,7 +80,7 @@ function release(version) {
   const nist = {
     id: "nist", area: "Statistics", title: "NIST datasets", with: "NIST's certified values", agree: `${passed} of ${datasets.length} datasets`,
     about: `NIST's <a href="https://www.itl.nist.gov/div898/strd/">Statistical Reference Datasets</a> exist to test statistics software: means, ANOVA, linear and nonlinear regression.`,
-    how: `The released program, on ${list(runs.map((x) => x.name))}, ${day(runs.map((x) => x.report.date).sort().at(-1))}. ${runs.map((x) => `${x.name}: ${x.report.checks.pass} results agree, ${x.report.checks.fail || "none"} fail.`).join(" ")}`,
+    how: `${draft ? `A build that is not released, engine commit ${draft.commit}` : "The released program"}, on ${list(runs.map((x) => x.name))}, ${day(runs.map((x) => x.report.date).sort().at(-1))}. ${runs.map((x) => `${x.name}: ${x.report.checks.pass} results agree, ${x.report.checks.fail || "none"} fail.`).join(" ")}`,
     links: [...runs.flatMap((x) => [[`nist-${x.id}.csv`, `${x.name} CSV`], [`nist-${x.id}.json`, `${x.name} JSON`]]), ["https://github.com/oriclabs/biolang-conformance/tree/main/nist", "Data and script"]],
     failures: runs.flatMap((x) => x.report.datasets.filter((d) => d.status !== "pass").map((d) => `${d.dataset} on ${x.name}.`)),
   };
@@ -108,7 +113,7 @@ function release(version) {
       links: [["https://rosalind.info/", "Rosalind"]], failures: ["MPRT has no JavaScript program: the npm package of 1.9.2 has no UniProt reader."],
       columns: ["Problem", "Track", ...langs.map((l) => LANGUAGES[l][0])], rows });
   }
-  return { version, folder, runs, datasets, programs, suites, rosalind, summary: read(join(folder, "summary.json")) };
+  return { version, folder, runs, datasets, programs, suites, rosalind, summary, draft };
 }
 
 /** The programs of nist/code/ in every language: their scores, and a suite of them. */
@@ -136,35 +141,35 @@ function nistPrograms(version, folder) {
 }
 
 const anchor = (d) => d.dataset.toLowerCase();
-const AREAS = ["Statistics", "Bioinformatics problems", "Language", "SDKs", "File formats", "Variants"];
+const AREAS = ["Statistics", "Single cells", "Bioinformatics problems", "Language", "SDKs", "File formats", "Variants"];
 const linker = (at) => ([to, text]) => `<a href="${/^(https:|#)/.test(to) ? to : at + to}">${text}</a>`;
 
 /** The other releases: the same suite where they have it, else their front page. */
 const switcher = (r, all, id) => all.length < 2 ? "" : `<nav class="releases" aria-label="Release">Release ${all.map((x) => x.version === r.version
-  ? `<b aria-current="page">${x.version}</b>` : `<a href="/${x.version}/${id && x.suites.some((s) => s.id === id) ? `${id}/` : ""}">${x.version}</a>`).join(" ")}</nav>`;
+  ? `<b aria-current="page">${x.version}${x.draft ? " (draft)" : ""}</b>` : `<a href="/${x.version}/${id && x.suites.some((s) => s.id === id) ? `${id}/` : ""}">${x.version}${x.draft ? " (draft)" : ""}</a>`).join(" ")}</nav>`;
 
 function reportPage(r, all, path) {
-  const { version, suites, summary } = r;
+  const { version, suites, summary, draft } = r;
   const area = (name) => {
     const rows = [
       ...suites.filter((s) => s.area === name).map((s) => `<tr><th scope="row"><a href="/${version}/${s.id}/">${s.title}</a></th><td class="dim">${s.with}</td><td class="agree">${s.agree}${s.rest ? `<br><span class="dim">${s.rest}</span>` : ""}</td></tr>`),
-      ...summary.untested.filter((u) => u.area === name).map((u) => `<tr><th scope="row">${u.title}</th><td class="dim">${u.with}</td><td class="dim">Not tested yet</td></tr>`),
+      ...summary.untested.filter((u) => u.area === name).map((u) => `<tr><th scope="row">${u.title}</th><td class="dim">${u.with}</td><td class="dim">${r.draft ? "Not measured" : "Not tested yet"}</td></tr>`),
     ];
     return rows.length ? `<tbody><tr class="area"><th colspan="3" scope="rowgroup">${name}</th></tr>\n${rows.join("\n")}\n</tbody>` : "";
   };
   const failed = suites.filter((s) => s.failures.length);
   return shell(`Conformance of BioLang ${version}`, `BioLang ${version} against NIST's certified statistics, Biopython, Bioconductor and Rosalind: every result, the failures, and what is not tested.`, path, `<h1>Conformance of BioLang ${version}</h1>
 ${switcher(r, all)}
-<p>What BioLang ${version} answers, compared with answers that do not come from BioLang. Open a row for every case, how it was run, and the files.</p>
+<p>What BioLang ${version} answers, compared with answers that do not come from BioLang. Open a row for every case, how it was run, and the files.</p>${draft ? `\n<p><a href="/${version}/changes/">What changed since ${draft.since}</a></p>` : ""}
 <p class="dim">We ran these tests ourselves. NIST certifies its reference values. It has not reviewed or certified BioLang, and neither has anyone else.</p>
 <table class="summary">${head([["Tested"], ["Compared with"], ["Agree"]])}
 ${AREAS.map(area).join("\n")}</table>
 <h2 id="failures">Failures</h2>
 ${failed.length ? failed.map((s) => s.failures.map((f) => `<p><a href="/${version}/${s.id}/">${s.title}</a>: ${f}</p>`).join("\n")).join("\n") : "<p>None.</p>"}
 <h2 id="run">Run it yourself</h2>
-<p>The NIST datasets need only <a href="https://biolang.dev/docs/getting-started/index.html">BioLang ${version}</a> and Python 3.9 or later. Download <a href="/nist.py">nist.py</a>, which fetches the data and takes under a minute:</p>
+${draft ? `<p>BioLang ${draft.name} cannot be installed yet. The scripts are <a href="${GITHUB}">on GitHub</a>.</p>` : `<p>The NIST datasets need only <a href="https://biolang.dev/docs/getting-started/index.html">BioLang ${version}</a> and Python 3.9 or later. Download <a href="/nist.py">nist.py</a>, which fetches the data and takes under a minute:</p>
 <pre tabindex="0"><code>python nist.py</code></pre>
-<p>All results are <a href="${GITHUB}">on GitHub</a>. One that differs from ours is worth <a href="${GITHUB}/issues">reporting</a>.</p>`);
+<p>All results are <a href="${GITHUB}">on GitHub</a>. One that differs from ours is worth <a href="${GITHUB}/issues">reporting</a>.</p>`}`);
 }
 
 /** What every suite's page starts with. */
@@ -179,21 +184,27 @@ ${s.failures.length ? `<h2 id="failures">Failures</h2>\n${s.failures.map((f) => 
 const codeLink = (href, name, text = "Code") => `<td><a href="${html(href)}" aria-label="${text} for ${html(name)}">${text}</a></td>`;
 
 function suitePage(r, all, s) {
-  const isFail = (row) => row.some((c) => /^Fail/.test(c));
+  const isFail = (row) => row.some((c) => /^(Fail|Differs)/.test(c));
   const rows = [...s.rows].sort((a, b) => isFail(b) - isFail(a));
   const cell = (c) => (c.href ? `<a href="${html(c.href)}">${html(c.text)}</a>` : html(c));
   // Suites whose cases have a page with programs: the last column goes to them.
   const code = { "nist-sdks": "Code", rosalind: "Masked code", "rosalind-sdks": "Masked code" }[s.id];
   const program = (c) => (code && c.href?.startsWith("/") ? codeLink(c.href.replace(/#.*/, "") + (s.id === "nist-sdks" ? "#programs" : "#program"), c.text, code) : code ? "<td></td>" : "");
-  const look = (c) => (/^Pass/.test(c) ? "" : /^Fail/.test(c) ? ' class="fail"' : ' class="dim"');
+  const look = (c) => (/^Pass/.test(c) ? "" : /^(Fail|Differs)/.test(c) ? ' class="fail"' : ' class="dim"');
   return shell(`${s.title}, BioLang ${r.version}`, `${s.title}: BioLang ${r.version} compared with ${s.with}. ${s.agree} agree.`, `/${r.version}/${s.id}/`, `${opening(r, all, s)}
 <h2 id="cases">Every case</h2>
 <div class="find" data-for="table" hidden></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Every case"><table class="results" id="table">
 ${head([...s.columns, ...(code ? ["Programs"] : [])].map((c) => [c]))}<tbody>
-${rows.map((row) => `<tr${isFail(row) ? " data-fail" : ""}><th scope="row">${cell(row[0])}</th>${row.slice(1).map((c) => `<td${look(c)}>${cell(c)}</td>`).join("")}${program(row[0])}</tr>`).join("\n")}
-</tbody></table></div>`);
+${rows.map((row) => `<tr${isFail(row) ? " data-fail" : ""}><th scope="row">${cell(row[0])}</th>${row.slice(1).map((c) => `<td${look(c)}${String(c).length > 50 ? ' style="white-space:normal;min-width:24rem"' : ""}>${cell(c)}</td>`).join("")}${program(row[0])}</tr>`).join("\n")}
+</tbody></table></div>${s.pictures ? drawings(r, s) : ""}`);
 }
+
+/** Two drawings of each plot side by side. */
+const drawings = (r, s) => `
+<h2 id="pictures">The plots side by side</h2>
+<p>Seurat's drawing is on the left, BioLang's on the right. The share is of pixels that differ by more than 100 of 255. Most are edges of letters, and dots that both spread at random. The data are from 10x Genomics (CC BY 4.0).</p>
+${s.pictures.map((p) => `<figure><figcaption>${html(p.name)}: ${html(p.percent)}% of the pixels differ. ${html(p.data)}</figcaption><img src="/${r.version}/${html(p.file)}" width="${p.width}" height="${p.height}" loading="lazy" alt="${html(p.name)} drawn by Seurat, left, and BioLang, right"></figure>`).join("\n")}`;
 
 function nistPage(r, all, s) {
   const { version, runs, datasets } = r;
@@ -206,7 +217,7 @@ ${datasets.filter((d) => d.suite === suite).map((d) => `<tr id="${anchor(d)}"><t
 </tbody></table></div>`;
   return shell(`${s.title}, BioLang ${version}`, `The 58 NIST Statistical Reference Datasets: each certified value, what BioLang ${version} gives, and the digits that agree.`, `/${version}/nist/`, `${opening(r, all, s)}
 <h2 id="datasets">The lowest score of each dataset</h2>
-<p>Open a dataset for its values and the program in each of eight languages. A score is the number of digits that agree with the certified value, at most 15. Pass marks were set in the release's tests, before these runs. The systems differ in the last digits, because their mathematical functions do.</p>
+<p>Open a dataset for its values${r.programs ? " and the program in each of eight languages" : ""}. A score is the number of digits that agree with the certified value, at most 15. Pass marks were set in the release's tests, before these runs.${runs.length > 1 ? " The systems differ in the last digits, because their mathematical functions do." : ""}</p>
 ${[...new Set(datasets.map((d) => d.suite))].map(table).join("\n")}
 <h3 id="refused">The two refused fits</h3>
 <p>NIST gives a far and a near starting point for each nonlinear dataset. From the far one, BoxBOD leads to a flat region and MGH10 finds no minimum in 1,000 steps. <code>nls</code> stops with an error that says so and returns no fit. It solves both from the near one.</p>`);
@@ -258,6 +269,49 @@ ${d.checks.map((c) => c.status === "refused" ? `<tr><th scope="row">${html(c.qua
 ${more}`);
 }
 
+/** What a draft changes, worked out from its results and those of the release before it. */
+const caseKey = (s, row) => row.slice(0, { intervals: 2, genome: 2 }[s.id] || 1).map((c) => c.text ?? c).join(": ");
+const cases = (r, s) => new Map(s.id === "nist" ? r.datasets.map((d) => [d.dataset, d.status]) : s.rows.map((row) => [caseKey(s, row), row.at(-1)]));
+
+export function changes(r, before) {
+  const ids = [...new Set([...before.suites, ...r.suites].map((s) => s.id))];
+  return ids.map((id) => {
+    const [old, now] = [before, r].map((x) => x.suites.find((s) => s.id === id));
+    if (!old || !now) return { id, old, now, changed: [], fixed: 0, worse: 0, added: 0 };
+    const was = cases(before, old), is = cases(r, now);
+    if (is.size !== was.size || [...is.keys()].some((k) => !was.has(k))) throw new Error(`${id}: the cases differ from those of ${before.version}`);
+    const changed = [...is].filter(([k, x]) => x !== was.get(k)).map(([k, x]) => [k, was.get(k), x]);
+    const count = (test) => changed.filter(([, a, b]) => test(a, b)).length;
+    return { id, old, now, changed, fixed: count((a, b) => /^Fail/.test(a) && b === "Pass"), worse: count((a, b) => /^(Pass|Refused)$/.test(a) || (/^Fail/.test(b) && !/^Fail/.test(a))), added: count((a, b) => /^Not run/.test(a) && b === "Pass") };
+  }).sort((a, b) => !a.now - !b.now || AREAS.indexOf((a.now || a.old).area) - AREAS.indexOf((b.now || b.old).area));
+}
+
+function changesPage(r, all, before) {
+  const found = changes(r, before), [old, now] = [before, r].map((x) => x.version);
+  const systems = (x) => list(x.runs.map((run) => run.name));
+  const total = (s, no) => (s ? `<a href="/${s === no.old ? old : now}/${s.id}/">${s.agree}</a>${s.rest ? `<br><span class="dim">${s.rest}</span>` : ""}` : `<span class="dim">Not measured</span>`);
+  const number = (x, n) => `<td class="number${n ? "" : " dim"}">${x.old && x.now ? n : ""}</td>`;
+  return shell(`What changed from BioLang ${old} to ${now}`, `The results of BioLang ${now} beside those of ${old}, for every suite and every case that changed.`, `/${now}/changes/`, `<p><a href="/${now}/">Conformance of BioLang ${now}</a></p>
+<h1>What changed since ${old}</h1>
+<p>Worked out by a script from the results of both versions. ${old} was measured on ${systems(before)}, ${r.draft.name} only on ${systems(r)}.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Every suite, before and after"><table>
+${head([["Tested"], [old], [`${r.draft.name} (draft)`], ["Fixed", "number"], ["Worse", "number"], ["Newly run", "number"]])}<tbody>
+${found.map((x) => `<tr><th scope="row">${x.changed.length ? `<a href="#${x.id}">${x.now.title}</a>` : (x.now || x.old).title}</th><td>${total(x.old, x)}</td><td>${total(x.now, x)}</td>${number(x, x.fixed)}${number(x, x.worse)}${number(x, x.added)}</tr>`).join("\n")}
+</tbody></table></div>
+<p class="dim">Fixed: failed before, passes now. Worse: passed before, or was refused as it should be, and does not now. Newly run: not run before, passes now.</p>
+${found.filter((x) => x.changed.length).map((x) => `<h2 id="${x.id}">${x.now.title}</h2>
+${r.summary.changes?.[x.id] ? `<p>${r.summary.changes[x.id].replaceAll("{added}", x.added)}</p>\n` : ""}<div class="scroll" tabindex="0" role="region" aria-label="${x.now.title}: what changed"><table class="results">
+${head([["Case"], [old], [r.draft.name]])}<tbody>
+${x.changed.map(([k, a, b]) => `<tr><th scope="row">${html(k)}</th><td class="${/^Fail/.test(a) ? "fail" : "dim"}">${html(a)}</td><td${/^Fail/.test(b) ? ' class="fail"' : ""}>${html(b)}</td></tr>`).join("\n")}
+</tbody></table></div>`).join("\n")}`);
+}
+
+/** A page of a draft says so at its top, and search engines are told to leave it out. */
+const asDraft = (page, { name, commit }) => page
+  .replace("<title>", "<title>Draft: ")
+  .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
+  .replace('<main id="view">\n', `<main id="view">\n<p class="draft" role="note" style="border:1px solid var(--bl-border-strong);padding:.6rem .9rem"><strong>Draft: BioLang ${name} is not released.</strong> These are results of a build from engine commit ${commit}. They can change before the release.</p>\n`);
+
 /** The npm package of a release, as published: its hash must be the one in packages.json. */
 async function unpack(version, integrity, to) {
   const answer = await fetch(`https://registry.npmjs.org/biolang/-/biolang-${version}.tgz`);
@@ -298,12 +352,20 @@ ${tabs("Language", [{ lang: "biolang", name: "BioLang", code, sha256, masked, re
 }
 
 /** Every file of the site: its path and its text, or the file to copy. */
-export function build() {
+export function build({ drafts = false } = {}) {
   const versions = readdirSync(join(root, "results")).sort(later);
   const pages = new Map();
-  const all = versions.map(release);
+  const all = versions.filter((v) => drafts || !read(join(root, "results", v, "summary.json")).draft).map(release);
+  const front = all.find((r) => !r.draft);
   for (const r of all) {
-    const newest = r === all[0];
+    const newest = r === front;
+    if (r.draft) {
+      const before = all.slice(all.indexOf(r) + 1).find((x) => !x.draft);
+      r.draft.since = before.version;
+      // What the release before it has and the draft does not.
+      r.summary.untested = before.suites.filter((s) => !r.suites.some((x) => x.id === s.id));
+      pages.set(`${r.version}/changes/index.html`, changesPage(r, all, before));
+    }
     if (newest) pages.set("index.html", reportPage(r, all, "/"));
     pages.set(`${r.version}/index.html`, reportPage(r, all, newest ? "/" : `/${r.version}/`));
     for (const s of r.suites) if (s.id === "rosalind" && Object.keys(r.rosalind).length) {
@@ -326,8 +388,10 @@ export function build() {
       pages.set(`${at}javascript.run.mjs`, own("javascript.mjs").replace('from "biolang"', `from "${address}"`));
       pages.set(`${at}run.mjs`, `self.biolangPackage = "${address}";\nimport "/run/worker.mjs";\n`);
     }
+    for (const s of r.suites) for (const p of s.pictures ?? []) pages.set(`${r.version}/${p.file}`, readFileSync(join(r.folder, p.file)));
     for (const f of readdirSync(r.folder)) if (/\.(csv|txt)$|^nist-.*\.json$/.test(f)) pages.set(`${r.version}/${f}`, readFileSync(join(r.folder, f), "utf8").replace(/\r\n/g, "\n"));
   }
+  for (const r of all) if (r.draft) for (const [path, text] of pages) if (path.startsWith(`${r.version}/`) && path.endsWith(".html")) pages.set(path, asDraft(text, r.draft));
   pages.set("nist.py", readFileSync(join(root, "nist/nist.py"), "utf8").replace(/\r\n/g, "\n"));
   pages.set("404.html", shell("Not found", "This page does not exist.", "/", `<h1>There is no page here</h1><p><a href="/">See the newest results</a></p>`));
   // One page until 24 December 2026, now a column of the other.
@@ -337,9 +401,10 @@ export function build() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const out = resolve(process.argv[2] || join(here, "dist"));
+  const args = process.argv.slice(2), drafts = args.includes("--drafts");
+  const out = resolve(args.find((a) => a !== "--drafts") || join(here, "dist"));
   rmSync(join(here, "dist"), { recursive: true, force: true });
-  for (const [path, text] of build()) {
+  for (const [path, text] of build({ drafts })) {
     mkdirSync(dirname(join(out, path)), { recursive: true });
     writeFileSync(join(out, path), text);
   }
